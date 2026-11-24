@@ -517,7 +517,7 @@
                 pengajuan Pemda.
 
                 Kabupaten/kota digunakan untuk menghubungkan fasilitas
-                dengan master wilayah DATIN.
+                dengan master wilayah IAS.
 
                 Koordinat harus menunjukkan lokasi fasilitas sebenarnya,
                 bukan titik pusat kabupaten/kota.
@@ -1010,7 +1010,7 @@
 
                     <p class="facility-help">
                         Fasilitas aktif dapat digunakan sebagai referensi
-                        pada Peta Geospasial DATIN.
+                        pada Peta Geospasial IAS.
                     </p>
 
                     @error('aktif')

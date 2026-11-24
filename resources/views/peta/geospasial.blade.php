@@ -559,7 +559,7 @@
 </div>
 <div class="gs-layout">
 <aside class="gs-sidebar">
-<div class="gs-eyebrow">DATIN / Geospatial Intelligence</div>
+<div class="gs-eyebrow">IAS / Geospatial Intelligence</div>
 <h2>Eksplorasi Fasilitas</h2>
 <p>Jelajahi sebaran simpul transportasi, pilih sumber data, dan analisis kebutuhan konektivitas regional.</p>
 <div class="gs-links">
@@ -663,7 +663,7 @@
 </svg>
 <div class="gs-mapbadge">
 <strong>Peta Fasilitas Indonesia</strong>
-<small>Referensi geospasial · DATIN</small>
+<small>Referensi geospasial · IAS</small>
 </div>
 <div class="gs-mapcontrols">
 <select id="gs-label-kota" aria-label="Tampilan label kota">

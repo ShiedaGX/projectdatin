@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Subsidi Transportasi') | Subsidi Transportasi</title>
+    <title>@yield('title', 'Integrasi Angkutan Subsidi (IAS)') | Integrasi Angkutan Subsidi (IAS)</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,8 +43,8 @@
             </span>
 
             <span>
-                <strong>Subsidi Transportasi</strong>
-                <small>Sistem Informasi Regional</small>
+                <strong>IAS</strong>
+                <small>Integrasi Angkutan Subsidi</small>
             </span>
         </a>
 

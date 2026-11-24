@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1830">
 
-    <title>@yield('title', 'Masuk') | INTRAM - Transportasi Bersubsidi</title>
+    <title>@yield('title', 'Masuk') | Integrasi Angkutan Subsidi (IAS)</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +178,7 @@
             {{-- FOOTER KIRI --}}
             <footer class="hero-footer">
                 <span>
-                    INTRAM · Sistem Informasi Transportasi Bersubsidi
+                    IAS · Integrasi Angkutan Subsidi
                 </span>
 
                 <span>
@@ -218,9 +218,9 @@
                     </span>
 
                     <span>
-                        <strong>INTRAM</strong>
+                        <strong>IAS</strong>
                         <small>
-                            Sistem Informasi Transportasi Bersubsidi
+                            Integrasi Angkutan Subsidi
                         </small>
                     </span>
 

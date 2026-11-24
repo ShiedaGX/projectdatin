@@ -21,9 +21,9 @@
 
     $waBase = 'https://wa.me/' . $wa;
 
-    $pesanLupa = "Halo Admin, saya lupa kata sandi akun Sistem Informasi Transportasi Bersubsidi INTRAM. Mohon bantuan untuk mengatur ulang kata sandi.";
+    $pesanLupa = "Halo Admin, saya lupa kata sandi akun Integrasi Angkutan Subsidi (IAS). Mohon bantuan untuk mengatur ulang kata sandi.";
 
-    $pesanAkun = "Halo Admin, saya belum memiliki akun Sistem Informasi Transportasi Bersubsidi INTRAM dan ingin meminta dibuatkan akun.\n\nNama:\nInstansi:\nEmail instansi:";
+    $pesanAkun = "Halo Admin, saya belum memiliki akun Integrasi Angkutan Subsidi (IAS) dan ingin meminta dibuatkan akun.\n\nNama:\nInstansi:\nEmail instansi:";
 @endphp
 
 {{-- JUDUL LOGIN --}}
@@ -40,7 +40,7 @@
 
     <p>
         Masuk menggunakan akun instansi Anda untuk mengakses
-        Sistem Informasi Transportasi Bersubsidi INTRAM.
+        Integrasi Angkutan Subsidi (IAS).
     </p>
 
 </div>

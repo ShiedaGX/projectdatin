@@ -1028,7 +1028,7 @@
         <div class="pk-panel-head">
 
             <div class="pk-eyebrow">
-                DATIN · GEOSPATIAL INTELLIGENCE
+                IAS · GEOSPATIAL INTELLIGENCE
             </div>
 
             <h2>Peta Kebutuhan Angkutan Bersubsidi</h2>
@@ -1037,7 +1037,7 @@
                 Data berstatus <strong>Verifikasi Final</strong>
                 sesuai hak akses akun yang sedang login.
                 Titik menggunakan koordinat kabupaten/kota
-                dalam database DATIN.
+                dalam database IAS.
             </p>
 
         </div>
