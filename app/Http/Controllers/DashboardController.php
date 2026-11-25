@@ -74,10 +74,6 @@ class DashboardController extends Controller
             $awal += $arc;
         }
 
-        // ---- 5 entri terbaru ----
-        $terbaru = DataPemda::with('kabKota.provinsi', 'kabKota.wilayah')
-            ->terbaru()->limit(5)->get();
-
         // Statistik konektivitas: mengikuti cakupan hak akses dan definisi
         // hubungan yang benar-benar tampil di Peta Konektivitas.
         $pengguna = auth()->user();
@@ -258,7 +254,7 @@ class DashboardController extends Controller
             'top_komoditas' => array_slice(array_values($peringkatKomoditas), 0, 5),
         ];
 
-        return view('dashboard', compact('kpi', 'distribusi', 'donat', 'totalPemda', 'terbaru', 'konektivitas'));
+        return view('dashboard', compact('kpi', 'distribusi', 'donat', 'totalPemda', 'konektivitas'));
     }
 
     /** Jarak garis lurus (km), bukan jarak jalan atau lintasan pelayaran/penerbangan. */
