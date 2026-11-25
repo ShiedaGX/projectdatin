@@ -356,6 +356,13 @@
     font-size: 12px;
 }
 
+.intram-dashboard .intram-legend-percent small {
+    color: #8796a8;
+    font-weight: 600;
+    font-size: 11px;
+    margin-left: 3px;
+}
+
 .intram-dashboard .intram-legend-percent {
     margin-left: auto;
     color: #18324d;
@@ -817,9 +824,10 @@
                                 fill="none"
                                 stroke="{{ $item['warna'] }}"
                                 stroke-width="25"
-                                stroke-dasharray="{{ $item['arc'] }} {{ 471.24 - (float) $item['arc'] }}"
-                                stroke-dashoffset="-{{ $item['awal'] }}"
-                            />
+                                pathLength="100"
+                                stroke-dasharray="{{ round((float) $item['arc'], 3) }} {{ round(100 - (float) $item['arc'], 3) }}"
+                                stroke-dashoffset="-{{ round((float) $item['awal'], 3) }}"
+                            ><title>{{ $item['label'] }}: {{ number_format($item['jumlah'], 0, ',', '.') }} data</title></circle>
                         @endforeach
 
                     </svg>
@@ -848,7 +856,8 @@
                             </span>
 
                             <strong class="intram-legend-percent">
-                                {{ $item['persen'] }}%
+                                {{ number_format($item['jumlah'], 0, ',', '.') }}
+                                <small>· {{ number_format($item['persen'], 1, ',', '.') }}%</small>
                             </strong>
 
                         </div>

@@ -66,7 +66,7 @@ class DashboardController extends Controller
             $donat[] = [
                 'label'  => $label,
                 'jumlah' => $n,
-                'persen' => (int) round($arc),
+                'persen' => round($arc, 1),
                 'warna'  => self::WARNA_KLASIFIKASI[$label],
                 'arc'    => $arc,
                 'awal'   => $awal,
