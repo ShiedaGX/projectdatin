@@ -583,6 +583,41 @@
 .intram-dashboard .intram-col-label{font-size:11px;font-weight:650;color:#40566e;text-align:center;line-height:1.3}
 .intram-dashboard .intram-col-pct{font-size:10.5px;color:#8796a8}
 @media(max-width:520px){.intram-dashboard .intram-cdonut{justify-content:center}.intram-dashboard .intram-cols{gap:6px}.intram-dashboard .intram-col-label{font-size:9.5px}}
+.intram-dashboard .ias-filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;background:#fff;border:1px solid #e5edf4;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 5px 20px rgba(19,49,79,.035)}
+.intram-dashboard .ias-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.intram-dashboard .ias-f.ias-grow{flex:1 1 220px}
+.intram-dashboard .ias-f-label{font-size:11px;font-weight:700;color:#73859a;letter-spacing:.03em;text-transform:uppercase}
+.intram-dashboard .ias-f select,.intram-dashboard .ias-f input{height:38px;border:1px solid #d9e3ec;border-radius:10px;background:#f8fafc;padding:0 11px;font:inherit;font-size:13px;color:#18324d;min-width:150px;width:100%}
+.intram-dashboard .ias-chips{display:flex;flex-wrap:wrap;gap:6px}
+.intram-dashboard .ias-chip{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border:1px solid #d9e3ec;border-radius:999px;background:#fff;color:#40566e;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.15s}
+.intram-dashboard .ias-chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.intram-dashboard .ias-chip:hover{border-color:var(--c)}
+.intram-dashboard .ias-chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.intram-dashboard .ias-chip[aria-pressed=true] i{background:#fff}
+.intram-dashboard .ias-status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:#53677e;min-height:28px}
+.intram-dashboard .ias-status b{color:#18324d}
+.intram-dashboard .ias-tag{display:inline-flex;gap:6px;align-items:center;border:1px solid #bfe3df;background:#e8f5f4;color:#0b6f73;border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.intram-dashboard .ias-tag:hover{background:#d4eeeb}
+.intram-dashboard .ias-link{border:0;background:none;color:#0b6f73;font:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px}
+.intram-dashboard .ias-gap{margin-top:18px}
+.intram-dashboard .ias-leg,.intram-dashboard .ias-colbtn,.intram-dashboard .ias-rank{font:inherit;background:none;border:0;text-align:left;cursor:pointer;width:100%}
+.intram-dashboard .ias-leg{border-bottom:1px solid #eef3f8;border-radius:8px;padding:9px 6px}
+.intram-dashboard .ias-leg:hover,.intram-dashboard .ias-rank:hover{background:#f4f8fb}
+.intram-dashboard .ias-leg.on,.intram-dashboard .ias-rank.on{background:#e8f5f4}
+.intram-dashboard .ias-leg.dim,.intram-dashboard .ias-colbtn.dim{opacity:.45}
+.intram-dashboard .ias-arc{cursor:pointer;transition:stroke-width .15s,opacity .15s}
+.intram-dashboard .ias-arc:hover{stroke-width:31}
+.intram-dashboard .ias-arc.dim{opacity:.3}
+.intram-dashboard .ias-colbtn{padding:4px 2px;border-radius:10px}
+.intram-dashboard .ias-colbtn:hover .intram-col-fill{filter:brightness(1.12)}
+.intram-dashboard .ias-colbtn.on .intram-col-track{box-shadow:0 0 0 2px #0d9488}
+.intram-dashboard .ias-rank{display:block;padding:8px 8px 10px;margin-bottom:4px;border-radius:10px}
+.intram-dashboard .ias-rank .intram-connect-row-head,.intram-dashboard .ias-rank .intram-connect-bar{display:flex;width:100%}
+.intram-dashboard .ias-rank .intram-connect-fill{display:block}
+.intram-dashboard .ias-more{margin-top:6px;border:0;background:none;color:#0b6f73;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:4px 8px}
+.intram-dashboard .ias-more:hover{text-decoration:underline}
+@media(max-width:700px){.intram-dashboard .ias-f{flex:1 1 100%}.intram-dashboard .ias-f select,.intram-dashboard .ias-f input{min-width:0}}
+@media(prefers-reduced-motion:reduce){.intram-dashboard .ias-chip,.intram-dashboard .ias-arc{transition:none}}
 @media(max-width:1100px){.intram-dashboard .intram-connect-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){.intram-dashboard .intram-connect-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.intram-dashboard .intram-connect-kpis{grid-template-columns:1fr 1fr;gap:9px}.intram-dashboard .intram-connect-kpi{padding:13px}.intram-dashboard .intram-connect-kpi strong{font-size:24px}}
@@ -876,235 +911,58 @@
          ANALISIS KONEKTIVITAS (VERIFIKASI FINAL)
          KPI dan grafik dashboard sebelumnya tetap utuh.
     ===================================== --}}
-    <section class="intram-connect-section" aria-labelledby="intram-connect-heading">
+    <section class="intram-connect-section" id="ias-section" aria-labelledby="intram-connect-heading">
         <div class="intram-connect-title">
             <div>
                 <h2 id="intram-connect-heading">Analisis Konektivitas Regional</h2>
-                <p>Ringkasan hubungan kebutuhan angkutan bersubsidi yang dapat dipetakan sesuai hak akses akun.</p>
+                <p>Ringkasan hubungan kebutuhan angkutan bersubsidi yang dapat dipetakan sesuai hak akses akun. Klik grafik atau gunakan filter untuk menelusuri data.</p>
             </div>
             <span class="intram-connect-pill">Verifikasi Final</span>
         </div>
 
-        @php
-            $kv = $konektivitas;
-            $warnaModaDari = static fn (string $nama): string => match (mb_strtolower($nama)) {
-                'darat' => '#e67e22', 'laut' => '#1688dc', 'udara' => '#8b5cf6', 'kereta api' => '#159b68', default => '#64748b',
-            };
-            $fmt = static fn ($n, int $d = 0): string => number_format((float) $n, $d, ',', '.');
-            $modaTop = $kv['moda'][0] ?? null;
-            $asalTop = $kv['top_asal'][0] ?? null;
-            $tujuanTop = $kv['top_tujuan'][0] ?? null;
-            $kelasTop = collect($kv['kelas_jarak'])->sortByDesc('jumlah')->first();
-            $maksKelas = max(1, (int) collect($kv['kelas_jarak'])->max('jumlah'));
-        @endphp
-
-        <div class="intram-connect-kpis">
-            <article class="intram-connect-kpi">
-                <span>Total Hubungan</span>
-                <strong>{{ $fmt($kv['hubungan']) }}</strong>
-                <small>Pasangan laporan dan tujuan</small>
-            </article>
-            <article class="intram-connect-kpi">
-                <span>Daerah Asal</span>
-                <strong>{{ $fmt($kv['asal']) }}</strong>
-                <small>Kabupaten/kota asal unik</small>
-            </article>
-            <article class="intram-connect-kpi">
-                <span>Simpul Tujuan</span>
-                <strong>{{ $fmt($kv['tujuan']) }}</strong>
-                <small>Kabupaten/kota tujuan unik</small>
-            </article>
-            <article class="intram-connect-kpi">
-                <span>Wilayah Terhubung</span>
-                <strong>{{ $fmt($kv['wilayah_unik']) }}</strong>
-                <small>Gabungan asal dan tujuan unik</small>
-            </article>
-            <article class="intram-connect-kpi">
-                <span>Rata-rata Jarak</span>
-                <strong>{{ $fmt($kv['jarak_rata']) }}<em> km</em></strong>
-                <small>Garis lurus, terjauh {{ $fmt($kv['jarak_maks']) }} km</small>
-            </article>
-            <article class="intram-connect-kpi">
-                <span>Hubungan per Daerah</span>
-                <strong>{{ $fmt($kv['rasio'], 1) }}</strong>
-                <small>Rata-rata tujuan tiap daerah asal</small>
-            </article>
+        <div class="ias-filters" id="ias-filters">
+            <div class="ias-f ias-f-moda"><span class="ias-f-label">Moda</span><div class="ias-chips" id="f-moda"></div></div>
+            <div class="ias-f"><label class="ias-f-label" for="f-prov">Provinsi asal</label><select id="f-prov"></select></div>
+            <div class="ias-f"><label class="ias-f-label" for="f-jarak">Jarak</label><select id="f-jarak"></select></div>
+            <div class="ias-f"><label class="ias-f-label" for="f-sektor">Sektor</label><select id="f-sektor"></select></div>
+            <div class="ias-f ias-grow"><label class="ias-f-label" for="f-q">Cari</label><input id="f-q" type="search" placeholder="Daerah, provinsi, atau komoditas…" autocomplete="off"></div>
         </div>
+        <div class="ias-status" id="ias-status" aria-live="polite"></div>
 
-        @if ($kv['hubungan'] > 0)
-            <div class="intram-insight">
-                <strong>Temuan utama</strong>
-                <ul>
-                    @if ($modaTop)<li>Moda dominan: <b>{{ $modaTop['nama'] }}</b> ({{ $fmt($modaTop['persen'], 1) }}% dari seluruh hubungan).</li>@endif
-                    @if ($asalTop)<li>Daerah asal teraktif: <b>{{ $asalTop['nama'] }}</b> dengan {{ $fmt($asalTop['jumlah']) }} hubungan.</li>@endif
-                    @if ($tujuanTop)<li>Simpul tujuan terbanyak dituju: <b>{{ $tujuanTop['nama'] }}</b> ({{ $fmt($tujuanTop['jumlah']) }} hubungan).</li>@endif
-                    @if ($kelasTop)<li>Sebagian besar hubungan berjarak <b>{{ $kelasTop['nama'] }}</b> ({{ $fmt($kelasTop['persen'], 1) }}%).</li>@endif
-                </ul>
+        <div id="ias-empty" class="intram-empty" hidden>Belum ada hubungan konektivitas Verifikasi Final yang dapat dipetakan untuk akun ini.</div>
+        <div id="ias-body">
+            <div class="intram-connect-kpis" id="ias-kpis"></div>
+            <div class="intram-insight" id="ias-insight"></div>
+
+            <div class="intram-connect-grid">
+                <article class="intram-card">
+                    <div class="intram-card-heading"><h2>Distribusi Moda Transportasi</h2><p>Klik bagian donut atau legenda untuk menyaring moda.</p></div>
+                    <div class="intram-cdonut" id="ias-donut"></div>
+                </article>
+                <article class="intram-card">
+                    <div class="intram-card-heading"><h2>Sebaran Jarak Hubungan</h2><p>Klik batang untuk menyaring kelas jarak garis lurus.</p></div>
+                    <div class="intram-cols" id="ias-jarak"></div>
+                </article>
             </div>
-        @endif
 
-        <div class="intram-connect-grid">
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Distribusi Moda Transportasi</h2>
-                    <p>Proporsi hubungan menurut moda pada pengajuan final.</p>
-                </div>
-                @if ($kv['moda'])
-                    @php $awalArc = 0.0; @endphp
-                    <div class="intram-cdonut">
-                        <div class="intram-cdonut-chart">
-                            <svg viewBox="0 0 200 200" role="img" aria-label="Distribusi moda transportasi">
-                                <circle cx="100" cy="100" r="75" fill="none" stroke="#edf2f7" stroke-width="26" />
-                                @foreach ($kv['moda'] as $item)
-                                    @php $arc = max(0.0, (float) $item['persen']); @endphp
-                                    <circle cx="100" cy="100" r="75" fill="none" stroke="{{ $warnaModaDari($item['nama']) }}" stroke-width="26"
-                                        pathLength="100" stroke-dasharray="{{ $arc }} {{ 100 - $arc }}" stroke-dashoffset="-{{ $awalArc }}"
-                                        transform="rotate(-90 100 100)"><title>{{ $item['nama'] }}: {{ $fmt($item['jumlah']) }} hubungan</title></circle>
-                                    @php $awalArc += $arc; @endphp
-                                @endforeach
-                            </svg>
-                            <div class="intram-cdonut-center"><strong>{{ $fmt($kv['hubungan']) }}</strong><span>Hubungan</span></div>
-                        </div>
-                        <div class="intram-cdonut-legend">
-                            @foreach ($kv['moda'] as $item)
-                                <div class="intram-cdonut-item">
-                                    <span class="intram-cdonut-dot" style="background:{{ $warnaModaDari($item['nama']) }}"></span>
-                                    <span class="intram-cdonut-name">{{ $item['nama'] }}</span>
-                                    <span class="intram-cdonut-val">{{ $fmt($item['jumlah']) }}<small> · {{ $fmt($item['persen'], 1) }}%</small></span>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @else
-                    <div class="intram-empty">Belum ada hubungan konektivitas Verifikasi Final yang dapat dipetakan.</div>
-                @endif
-            </article>
-
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Sebaran Jarak Hubungan</h2>
-                    <p>Jumlah hubungan menurut kelas jarak garis lurus asal–tujuan.</p>
-                </div>
-                @if ($kv['hubungan'] > 0)
-                    <div class="intram-cols" role="img" aria-label="Sebaran jarak hubungan">
-                        @foreach ($kv['kelas_jarak'] as $item)
-                            <div class="intram-col">
-                                <span class="intram-col-val">{{ $fmt($item['jumlah']) }}</span>
-                                <div class="intram-col-track"><div class="intram-col-fill" style="height:{{ $item['jumlah'] > 0 ? max(3, $item['jumlah'] / $maksKelas * 100) : 0 }}%"></div></div>
-                                <span class="intram-col-label">{{ $item['nama'] }}</span>
-                                <span class="intram-col-pct">{{ $fmt($item['persen'], 1) }}%</span>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="intram-empty">Belum ada data jarak yang dapat ditampilkan.</div>
-                @endif
-            </article>
+            <div class="intram-connect-grid ias-gap">
+                <article class="intram-card"><div class="intram-card-heading"><h2>Daerah Asal</h2><p>Jumlah hubungan per daerah asal.</p></div><div id="ias-asal"></div></article>
+                <article class="intram-card"><div class="intram-card-heading"><h2>Simpul Tujuan</h2><p>Daerah yang paling banyak menjadi tujuan.</p></div><div id="ias-tujuan"></div></article>
+            </div>
+            <div class="intram-connect-grid ias-gap">
+                <article class="intram-card"><div class="intram-card-heading"><h2>Sektor Komoditas</h2><p>Porsi sektor dari seluruh entri komoditas.</p></div><div id="ias-sektor"></div></article>
+                <article class="intram-card"><div class="intram-card-heading"><h2>Komoditas</h2><p>Komoditas yang paling sering tercatat pada tujuan.</p></div><div id="ias-komoditas"></div></article>
+            </div>
+            <div class="intram-connect-grid ias-gap">
+                <article class="intram-card"><div class="intram-card-heading"><h2>Provinsi Asal</h2><p>Provinsi dengan hubungan terbanyak.</p></div><div id="ias-prov"></div></article>
+                <article class="intram-card"><div class="intram-card-heading"><h2>Rata-rata Jarak per Moda</h2><p>Jarak garis lurus rata-rata (km).</p></div><div id="ias-jmoda"></div></article>
+            </div>
         </div>
-
-        <div class="intram-connect-grid" style="margin-top:18px">
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Top 5 Daerah Asal</h2>
-                    <p>Daerah dengan jumlah hubungan konektivitas terbanyak.</p>
-                </div>
-                @php $maksAsal = max(1, $kv['top_asal'][0]['jumlah'] ?? 0); @endphp
-                @forelse ($kv['top_asal'] as $index => $item)
-                    <div class="intram-connect-row">
-                        <div class="intram-connect-row-head"><span>{{ $index + 1 }}. {{ $item['nama'] }}</span><strong>{{ $fmt($item['jumlah']) }}</strong></div>
-                        <div class="intram-connect-bar"><div class="intram-connect-fill" style="width:{{ max(0, min(100, $item['jumlah'] / $maksAsal * 100)) }}%"></div></div>
-                    </div>
-                @empty
-                    <div class="intram-empty">Belum ada data daerah asal yang dapat ditampilkan.</div>
-                @endforelse
-            </article>
-
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Top 5 Simpul Tujuan</h2>
-                    <p>Daerah yang paling banyak menjadi tujuan hubungan.</p>
-                </div>
-                @php $maksTujuan = max(1, $kv['top_tujuan'][0]['jumlah'] ?? 0); @endphp
-                @forelse ($kv['top_tujuan'] as $index => $item)
-                    <div class="intram-connect-row">
-                        <div class="intram-connect-row-head"><span>{{ $index + 1 }}. {{ $item['nama'] }}</span><strong>{{ $fmt($item['jumlah']) }}</strong></div>
-                        <div class="intram-connect-bar"><div class="intram-connect-fill" style="width:{{ max(0, min(100, $item['jumlah'] / $maksTujuan * 100)) }}%;background:#7c3aed"></div></div>
-                    </div>
-                @empty
-                    <div class="intram-empty">Belum ada data simpul tujuan yang dapat ditampilkan.</div>
-                @endforelse
-            </article>
-        </div>
-
-        <div class="intram-connect-grid" style="margin-top:18px">
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Top 5 Sektor Komoditas</h2>
-                    <p>Porsi sektor dari seluruh entri komoditas pada hubungan Verifikasi Final.</p>
-                </div>
-                @php $maksSektor = max(1, $kv['top_sektor'][0]['jumlah'] ?? 0); @endphp
-                @forelse ($kv['top_sektor'] as $index => $item)
-                    <div class="intram-connect-row">
-                        <div class="intram-connect-row-head"><span>{{ $index + 1 }}. {{ $item['nama'] }}</span><strong>{{ $fmt($item['jumlah']) }}<small class="intram-muted"> · {{ $fmt($item['persen'], 1) }}%</small></strong></div>
-                        <div class="intram-connect-bar"><div class="intram-connect-fill" style="width:{{ max(0, min(100, $item['jumlah'] / $maksSektor * 100)) }}%;background:#0d9488"></div></div>
-                    </div>
-                @empty
-                    <div class="intram-empty">Belum ada data sektor komoditas pada hubungan yang dapat dipetakan.</div>
-                @endforelse
-            </article>
-
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Top 5 Komoditas</h2>
-                    <p>Komoditas yang paling sering tercatat pada tujuan pengajuan Verifikasi Final.</p>
-                </div>
-                @php $maksKomoditas = max(1, $kv['top_komoditas'][0]['jumlah'] ?? 0); @endphp
-                @forelse ($kv['top_komoditas'] as $index => $item)
-                    <div class="intram-connect-row">
-                        <div class="intram-connect-row-head"><span>{{ $index + 1 }}. {{ $item['nama'] }}</span><strong>{{ $fmt($item['jumlah']) }}</strong></div>
-                        <div class="intram-connect-bar"><div class="intram-connect-fill" style="width:{{ max(0, min(100, $item['jumlah'] / $maksKomoditas * 100)) }}%;background:#2563eb"></div></div>
-                    </div>
-                @empty
-                    <div class="intram-empty">Belum ada data komoditas pada hubungan yang dapat dipetakan.</div>
-                @endforelse
-            </article>
-        </div>
-
-        <div class="intram-connect-grid" style="margin-top:18px">
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Top 5 Provinsi Asal</h2>
-                    <p>Provinsi dengan hubungan konektivitas terbanyak.</p>
-                </div>
-                @php $maksProv = max(1, $kv['top_provinsi'][0]['jumlah'] ?? 0); @endphp
-                @forelse ($kv['top_provinsi'] as $index => $item)
-                    <div class="intram-connect-row">
-                        <div class="intram-connect-row-head"><span>{{ $index + 1 }}. {{ $item['nama'] }}</span><strong>{{ $fmt($item['jumlah']) }}</strong></div>
-                        <div class="intram-connect-bar"><div class="intram-connect-fill" style="width:{{ max(0, min(100, $item['jumlah'] / $maksProv * 100)) }}%;background:#d97706"></div></div>
-                    </div>
-                @empty
-                    <div class="intram-empty">Belum ada data provinsi asal yang dapat ditampilkan.</div>
-                @endforelse
-            </article>
-
-            <article class="intram-card">
-                <div class="intram-card-heading">
-                    <h2>Rata-rata Jarak per Moda</h2>
-                    <p>Jarak garis lurus rata-rata hubungan pada tiap moda (km).</p>
-                </div>
-                @php $maksJarakModa = max(1, (int) collect($kv['jarak_moda'])->max('rata')); @endphp
-                @forelse ($kv['jarak_moda'] as $item)
-                    <div class="intram-connect-row">
-                        <div class="intram-connect-row-head"><span>{{ $item['nama'] }}</span><strong>{{ $fmt($item['rata']) }} km</strong></div>
-                        <div class="intram-connect-bar"><div class="intram-connect-fill" style="width:{{ max(2, min(100, $item['rata'] / $maksJarakModa * 100)) }}%;background:{{ $warnaModaDari($item['nama']) }}"></div></div>
-                    </div>
-                @empty
-                    <div class="intram-empty">Belum ada data jarak per moda.</div>
-                @endforelse
-            </article>
-        </div>
-        <p class="intram-connect-note">Top sektor dan komoditas dihitung berdasarkan frekuensi entri komoditas, bukan total volume (satuan dapat berbeda). Sektor yang tidak dapat dipetakan secara unik dikelompokkan sebagai belum terpetakan / ambigu. Statistik ini hanya menghitung pengajuan Verifikasi Final dengan koordinat asal dan tujuan valid. Satu pengajuan dengan beberapa tujuan dihitung sebagai beberapa hubungan. Data menunjukkan kebutuhan konektivitas, bukan layanan transportasi aktual.</p>
+        <p class="intram-connect-note">Top sektor dan komoditas dihitung berdasarkan frekuensi entri komoditas, bukan total volume (satuan dapat berbeda). Sektor yang tidak dapat dipetakan secara unik dikelompokkan sebagai belum terpetakan / ambigu. Statistik ini hanya menghitung pengajuan Verifikasi Final dengan koordinat asal dan tujuan valid. Satu pengajuan dengan beberapa tujuan dihitung sebagai beberapa hubungan. Jarak adalah garis lurus, bukan layanan transportasi aktual.</p>
     </section>
+
+    <script>window.__IAS_HUBUNGAN__ = @json($hubungan);</script>
+    <script src="{{ asset('js/dashboard-konektivitas.js') }}"></script>
 
 </div>
 

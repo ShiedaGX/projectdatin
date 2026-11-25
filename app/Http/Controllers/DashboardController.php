@@ -96,20 +96,9 @@ class DashboardController extends Controller
             ->groupBy(fn ($row) => mb_strtolower(trim((string) $row->nama_komoditas)))
             ->map(fn ($rows) => $rows->pluck('nama_sektor')->unique()->values()->all());
 
-        $peringkatSektor = [];
-        $peringkatKomoditas = [];
-        $jumlahHubungan = 0;
-        $daerahAsal = [];
-        $daerahTujuan = [];
-        $distribusiModa = [];
-        $peringkatAsal = [];
-        $peringkatTujuan = [];
-        $peringkatProvinsi = [];
-        $kelasJarak = ['<100 km' => 0, '100–300 km' => 0, '300–700 km' => 0, '700–1500 km' => 0, '>1500 km' => 0];
-        $jarakModa = [];
-        $totalJarak = 0.0;
-        $jarakMaks = 0.0;
-        $totalEntri = 0;
+        // Setiap baris = satu hubungan (pasangan laporan dan tujuan) yang tampil di Peta Konektivitas.
+        // Seluruh agregasi dan penyaringan interaktif dilakukan di browser dari baris ini.
+        $hubungan = [];
 
         $punyaKoordinat = static fn ($kab): bool => $kab !== null
             && is_numeric($kab->latitude)
@@ -119,12 +108,7 @@ class DashboardController extends Controller
 
         $queryKonektivitas->with(['moda', 'kabKotaAsal.provinsi', 'tujuan', 'detailKomoditasTujuan'])
             ->orderBy('id_rute_subsidi')
-            ->chunk(150, function ($pengajuan) use (
-                &$jumlahHubungan, &$daerahAsal, &$daerahTujuan,
-                &$distribusiModa, &$peringkatAsal, &$peringkatSektor, &$peringkatKomoditas,
-                &$peringkatTujuan, &$peringkatProvinsi, &$kelasJarak, &$jarakModa, &$totalJarak, &$jarakMaks, &$totalEntri,
-                $sektorPerKomoditas, $punyaKoordinat
-            ) {
+            ->chunk(150, function ($pengajuan) use (&$hubungan, $sektorPerKomoditas, $punyaKoordinat) {
                 foreach ($pengajuan as $rute) {
                     $asal = $rute->kabKotaAsal;
                     if (! $punyaKoordinat($asal)) {
@@ -141,43 +125,9 @@ class DashboardController extends Controller
                             continue;
                         }
 
-                        // Satu hubungan = satu pasangan laporan dan tujuan,
-                        // bukan satu laporan maupun satu komoditas.
-                        $jumlahHubungan++;
-                        $daerahAsal[$asal->id_kab_kota] = true;
-                        $daerahTujuan[$tujuan->id_kab_kota] = true;
-                        $distribusiModa[$namaModa] = ($distribusiModa[$namaModa] ?? 0) + 1;
-
-                        $idAsal = $asal->id_kab_kota;
-                        if (! isset($peringkatAsal[$idAsal])) {
-                            $peringkatAsal[$idAsal] = [
-                                'nama' => $asal->nama_lengkap,
-                                'jumlah' => 0,
-                            ];
-                        }
-                        $peringkatAsal[$idAsal]['jumlah']++;
-
-                        $idTujuan = $tujuan->id_kab_kota;
-                        if (! isset($peringkatTujuan[$idTujuan])) {
-                            $peringkatTujuan[$idTujuan] = ['nama' => $tujuan->nama_lengkap, 'jumlah' => 0];
-                        }
-                        $peringkatTujuan[$idTujuan]['jumlah']++;
-
-                        $namaProvinsi = $asal->provinsi?->nama_provinsi ?: 'Tidak diketahui';
-                        $peringkatProvinsi[$namaProvinsi] = ($peringkatProvinsi[$namaProvinsi] ?? 0) + 1;
-
-                        // Jarak garis lurus (Haversine), sama dengan Peta Konektivitas.
-                        $jarak = $this->jarakKm($asal, $tujuan);
-                        $totalJarak += $jarak;
-                        $jarakMaks = max($jarakMaks, $jarak);
-                        $kelasJarak[$jarak < 100 ? '<100 km' : ($jarak < 300 ? '100–300 km' : ($jarak < 700 ? '300–700 km' : ($jarak <= 1500 ? '700–1500 km' : '>1500 km')))]++;
-                        $jarakModa[$namaModa] = [
-                            'jumlah' => ($jarakModa[$namaModa]['jumlah'] ?? 0) + 1,
-                            'total' => ($jarakModa[$namaModa]['total'] ?? 0) + $jarak,
-                        ];
-
-                        // Hitung setiap entri komoditas hanya pada pasangan
-                        // laporan-tujuan yang valid, sama seperti Peta Konektivitas.
+                        // Komoditas hanya yang tercatat untuk tujuan ini, dipetakan ke sektor
+                        // berdasarkan nama komoditas (sama seperti Peta Konektivitas).
+                        $komoditas = [];
                         foreach ($rute->detailKomoditasTujuan as $detail) {
                             if ((int) $detail->id_kab_kota_tujuan !== (int) $tujuan->id_kab_kota) {
                                 continue;
@@ -186,75 +136,30 @@ class DashboardController extends Controller
                             if ($nama === '') {
                                 continue;
                             }
-                            $key = mb_strtolower($nama);
-                            if (! isset($peringkatKomoditas[$key])) {
-                                $peringkatKomoditas[$key] = ['nama' => $nama, 'jumlah' => 0];
-                            }
-                            $peringkatKomoditas[$key]['jumlah']++;
-
-                            $sektor = $sektorPerKomoditas->get($key, []);
-                            $namaSektor = count($sektor) === 1 ? $sektor[0] : 'Belum terpetakan / ambigu';
-                            $peringkatSektor[$namaSektor] = ($peringkatSektor[$namaSektor] ?? 0) + 1;
-                            $totalEntri++;
+                            $sektor = $sektorPerKomoditas->get(mb_strtolower($nama), []);
+                            $komoditas[] = [
+                                'n' => $nama,
+                                's' => count($sektor) === 1 ? $sektor[0] : 'Belum terpetakan / ambigu',
+                            ];
                         }
+
+                        $hubungan[] = [
+                            'id' => (int) $rute->id_rute_subsidi,
+                            'ai' => (int) $asal->id_kab_kota,
+                            'a'  => $asal->nama_lengkap,
+                            'p'  => $asal->provinsi?->nama_provinsi ?: 'Tidak diketahui',
+                            'ti' => (int) $tujuan->id_kab_kota,
+                            't'  => $tujuan->nama_lengkap,
+                            'm'  => $namaModa,
+                            'j'  => round($this->jarakKm($asal, $tujuan), 1),
+                            'c'  => $rute->klasifikasi_label,
+                            'k'  => $komoditas,
+                        ];
                     }
                 }
             });
 
-        arsort($distribusiModa);
-        uasort($peringkatAsal, static fn ($a, $b) =>
-            ($b['jumlah'] <=> $a['jumlah']) ?: strcmp($a['nama'], $b['nama'])
-        );
-
-        uasort($peringkatTujuan, static fn ($a, $b) =>
-            ($b['jumlah'] <=> $a['jumlah']) ?: strcmp($a['nama'], $b['nama'])
-        );
-        arsort($peringkatProvinsi);
-
-        arsort($peringkatSektor);
-        uasort($peringkatKomoditas, static fn ($a, $b) =>
-            ($b['jumlah'] <=> $a['jumlah']) ?: strcmp($a['nama'], $b['nama'])
-        );
-
-        $konektivitas = [
-            'hubungan' => $jumlahHubungan,
-            'asal' => count($daerahAsal),
-            'tujuan' => count($daerahTujuan),
-            'wilayah_unik' => count($daerahAsal + $daerahTujuan),
-            'moda' => collect($distribusiModa)->map(fn ($jumlah, $nama) => [
-                'nama' => $nama,
-                'jumlah' => $jumlah,
-                'persen' => $jumlahHubungan ? round($jumlah / $jumlahHubungan * 100, 1) : 0,
-            ])->values()->all(),
-            'jarak_rata' => $jumlahHubungan ? round($totalJarak / $jumlahHubungan) : 0,
-            'jarak_maks' => (int) round($jarakMaks),
-            'rasio' => count($daerahAsal) ? round($jumlahHubungan / count($daerahAsal), 1) : 0,
-            'kelas_jarak' => collect($kelasJarak)->map(fn ($jumlah, $nama) => [
-                'nama' => $nama,
-                'jumlah' => $jumlah,
-                'persen' => $jumlahHubungan ? round($jumlah / $jumlahHubungan * 100, 1) : 0,
-            ])->values()->all(),
-            'jarak_moda' => collect($jarakModa)->map(fn ($v, $nama) => [
-                'nama' => $nama,
-                'rata' => (int) round($v['total'] / max(1, $v['jumlah'])),
-            ])->sortByDesc('rata')->values()->all(),
-            'top_asal' => array_slice(array_values($peringkatAsal), 0, 5),
-            'top_tujuan' => array_slice(array_values($peringkatTujuan), 0, 5),
-            'top_provinsi' => collect(array_slice($peringkatProvinsi, 0, 5, true))
-                ->map(fn ($jumlah, $nama) => ['nama' => $nama, 'jumlah' => $jumlah])
-                ->values()->all(),
-            'total_entri' => $totalEntri,
-            'top_sektor' => collect(array_slice($peringkatSektor, 0, 5, true))
-                ->map(fn ($jumlah, $nama) => [
-                    'nama' => $nama,
-                    'jumlah' => $jumlah,
-                    'persen' => $totalEntri ? round($jumlah / $totalEntri * 100, 1) : 0,
-                ])
-                ->values()->all(),
-            'top_komoditas' => array_slice(array_values($peringkatKomoditas), 0, 5),
-        ];
-
-        return view('dashboard', compact('kpi', 'distribusi', 'donat', 'totalPemda', 'konektivitas'));
+        return view('dashboard', compact('kpi', 'distribusi', 'donat', 'totalPemda', 'hubungan'));
     }
 
     /** Jarak garis lurus (km), bukan jarak jalan atau lintasan pelayaran/penerbangan. */
