@@ -4242,6 +4242,97 @@
     display: none !important;
 }
 
+
+
+/* START IAS NATIVE COLLAPSIBLE LEGEND */
+
+#pk-legend-collapse {
+    display: block !important;
+    box-sizing: border-box;
+}
+
+#pk-legend-collapse .pk-legend-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    width: 100%;
+    padding: 2px 0;
+
+    color: #173651;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+#pk-legend-collapse .pk-legend-summary::-webkit-details-marker {
+    display: none;
+}
+
+#pk-legend-collapse .pk-legend-summary::marker {
+    content: "";
+}
+
+.pk-legend-summary-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.pk-legend-summary-title svg {
+    color: #0d9488;
+    flex-shrink: 0;
+}
+
+.pk-legend-chevron {
+    flex-shrink: 0;
+    color: #64748b;
+    transition: transform .2s ease;
+}
+
+#pk-legend-collapse[open] .pk-legend-chevron {
+    transform: rotate(180deg);
+}
+
+#pk-legend-collapse .pk-legend-content {
+    display: block;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#pk-legend-collapse:not([open]) .pk-legend-content {
+    display: none !important;
+}
+
+#pk-legend-collapse:not([open]) {
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+#pk-legend-collapse .pk-legend-summary:hover {
+    color: #0d9488;
+}
+
+#pk-legend-collapse .pk-legend-summary:focus-visible {
+    outline: 2px solid #14b8a6;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pk-legend-chevron {
+        transition: none;
+    }
+}
+
+/* END IAS NATIVE COLLAPSIBLE LEGEND */
+
 </style>
 
 
@@ -4705,8 +4796,8 @@
                 type="button"
                 id="pk-toggle-sidebar"
                 class="pk-tool-button"
-                title="Sembunyikan filter dan detail"
-                aria-label="Sembunyikan filter dan detail"
+                title="Sidebar dan detail"
+                aria-label="Sidebar dan detail"
                 aria-controls="pk-panel"
                 aria-expanded="true"
             >
@@ -4720,7 +4811,7 @@
                     class="pk-tool-text"
                     id="pk-sidebar-text"
                 >
-                    Sembunyikan filter
+                    Sidebar
                 </span>
 
             </button>
@@ -4763,7 +4854,51 @@
 
         {{-- LEGENDA --}}
 
-        <div class="pk-legend">
+        <details class="pk-legend" id="pk-legend-collapse" open>
+
+    <summary class="pk-legend-summary">
+
+        <span class="pk-legend-summary-title">
+
+            <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="m12 2 10 5-10 5L2 7z"/>
+                <path d="m2 12 10 5 10-5"/>
+                <path d="m2 17 10 5 10-5"/>
+            </svg>
+
+            Legenda Peta
+
+        </span>
+
+        <svg
+            class="pk-legend-chevron"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+
+    </summary>
+
+    <div class="pk-legend-content">
+
 
             <div class="pk-legend-row">
 
@@ -4845,7 +4980,10 @@
                 sebagai orientasi geografis.
             </div>
 
-        </div>
+        
+    </div>
+
+</details>
 
         {{-- KONTROL ZOOM --}}
 
@@ -5566,7 +5704,7 @@
 
         const teks = sembunyi
             ? 'Filter & Detail'
-            : 'Sembunyikan filter';
+            : 'Sidebar';
 
         select('pk-sidebar-text').textContent = teks;
 
@@ -12907,5 +13045,8 @@
 
 })();
 </script>
+
+
+
 
 @endsection

@@ -4991,6 +4991,670 @@
 /* END IAS SIDEBAR FULL WIDTH V23C */
 
 </style>
+
+{{-- IAS GEO FLASH V2 START --}}
+
+<style id="ias-geo-flash-v2">
+
+    /* =============================================
+       BANNER ASLI TIDAK MENGAMBIL RUANG
+    ============================================= */
+
+    .gs-shell > .gs-intro {
+        display: none !important;
+    }
+
+    /* =============================================
+       OPTIMASI LAYOUT GEOSPASIAL
+    ============================================= */
+
+    .gs-shell {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        min-height: 0;
+    }
+
+    .gs-shell > .gs-layout {
+        margin-top: 0 !important;
+        min-height: 0;
+    }
+
+    @media (min-width: 1100px) {
+
+        .gs-shell > .gs-layout {
+            height: var(
+                --ias-geo-available-height,
+                calc(100vh - 90px)
+            ) !important;
+
+            max-height: none !important;
+            min-height: 0 !important;
+        }
+
+        .gs-layout > .gs-sidebar {
+            min-height: 0 !important;
+            max-height: 100% !important;
+            overflow-y: auto !important;
+            overscroll-behavior: contain;
+        }
+
+    }
+
+    /* =============================================
+       FLASH NOTIFICATION
+    ============================================= */
+
+    .ias-geo-flash {
+        position: fixed;
+        top: 80px;
+        right: 24px;
+        width: 420px;
+        max-width: calc(100vw - 32px);
+
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+
+        padding: 18px 38px 20px 16px;
+
+        background: #ffffff;
+        border: 1px solid #cce6e2;
+        border-left: 4px solid #0d9488;
+        border-radius: 12px;
+
+        box-shadow:
+            0 15px 40px rgba(15, 23, 42, .14),
+            0 3px 10px rgba(15, 23, 42, .05);
+
+        box-sizing: border-box;
+        overflow: hidden;
+        z-index: 99999;
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+
+        transition:
+            opacity .25s ease,
+            transform .25s ease,
+            visibility .25s ease;
+    }
+
+    .ias-geo-flash.is-active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .ias-geo-flash-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #e6f7f4;
+        color: #0d9488;
+        border-radius: 10px;
+    }
+
+    .ias-geo-flash-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ias-geo-flash-title {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #0f2942;
+        margin-bottom: 6px;
+    }
+
+    .ias-geo-flash-description {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.75;
+        color: #64748b;
+    }
+
+    .ias-geo-flash-close {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 26px;
+        height: 26px;
+
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+
+        color: #64748b;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .ias-geo-flash-close:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+
+    .ias-geo-flash-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+
+        height: 3px;
+        width: 100%;
+
+        background: linear-gradient(
+            90deg,
+            #0f766e,
+            #14b8a6,
+            #5eead4
+        );
+
+        transform-origin: left;
+    }
+
+    /* =============================================
+       TOMBOL INFORMASI MENGAMBANG
+    ============================================= */
+
+    .ias-geo-flash-trigger {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 38px;
+        height: 38px;
+
+        background: #ffffff;
+        color: #0d9488;
+
+        border: 1px solid #cce6e2;
+        border-radius: 11px;
+
+        box-shadow: 0 4px 15px rgba(15,23,42,.12);
+
+        cursor: pointer;
+        z-index: 999;
+    }
+
+    .ias-geo-flash-trigger:hover {
+        background: #f0fdfa;
+        border-color: #14b8a6;
+    }
+
+    @media (max-width: 768px) {
+
+        .ias-geo-flash {
+            top: 75px;
+            right: 16px;
+            width: 360px;
+        }
+
+        .ias-geo-flash-trigger {
+            right: 16px;
+            bottom: 16px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .ias-geo-flash {
+            transition: none;
+        }
+
+    }
+
+
+
+/* START IAS SIDEBAR CONNECTIVITY V2 */
+
+/* Container sidebar */
+.gs-layout > .gs-sidebar {
+    border-radius: 17px 17px 17px 17px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: #a5b2c2 #f1f5f9;
+}
+
+/* Hilangkan lengkungan kanan pada header */
+.gs-layout .gs-sidebar > .gs-eyebrow {
+    border-radius: 17px 0 0 0 !important;
+}
+
+/* Header memenuhi lebar sidebar */
+.gs-layout .gs-sidebar > .gs-eyebrow,
+.gs-layout .gs-sidebar > h2,
+.gs-layout .gs-sidebar > h2 + p {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.gs-layout .gs-sidebar > h2,
+.gs-layout .gs-sidebar > h2 + p {
+    border-radius: 0 !important;
+}
+
+/* Scrollbar */
+.gs-layout > .gs-sidebar::-webkit-scrollbar {
+    width: 7px !important;
+}
+
+.gs-layout > .gs-sidebar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+.gs-layout > .gs-sidebar::-webkit-scrollbar-thumb {
+    background: #a5b2c2;
+    border-radius: 8px;
+    border: 1px solid #f1f5f9;
+}
+
+.gs-layout > .gs-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #8292a6;
+}
+
+/* END IAS SIDEBAR CONNECTIVITY V2 */
+
+
+
+/* START IAS EXPORT WHITE STYLE */
+
+#gs-export-button.gs-export-button {
+    background: #ffffff !important;
+    color: #15344e !important;
+    border: 1px solid #dbe5ed !important;
+    box-shadow: none !important;
+}
+
+#gs-export-button.gs-export-button svg {
+    stroke: currentColor !important;
+}
+
+#gs-export-button.gs-export-button:hover {
+    background: #f0fdfa !important;
+    color: #0d9488 !important;
+    border-color: #99d5cd !important;
+}
+
+#gs-export-button.gs-export-button[aria-expanded="true"] {
+    background: #e6f7f4 !important;
+    color: #0d9488 !important;
+    border-color: #99d5cd !important;
+}
+
+#gs-export-button.gs-export-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* END IAS EXPORT WHITE STYLE */
+
+</style>
+
+<script id="ias-geo-flash-v2-script">
+
+(() => {
+
+    function initGeoFlash() {
+
+        if (document.getElementById('iasGeoFlashV2')) {
+            return;
+        }
+
+        const intro = document.querySelector(
+            '.gs-shell > .gs-intro'
+        );
+
+        const layout = document.querySelector(
+            '.gs-shell > .gs-layout'
+        );
+
+        const map = document.getElementById('gs-map');
+
+        if (!intro || !layout || !map) {
+
+            console.warn(
+                '[IAS] Struktur geospasial belum ditemukan.'
+            );
+
+            return;
+
+        }
+
+        /* =========================================
+           AMBIL INFORMASI DARI BANNER ASLI
+        ========================================= */
+
+        const title = intro.querySelector('strong');
+        const description = intro.querySelector('p');
+
+        const titleText = title
+            ? title.textContent.trim()
+            : 'Informasi Geospasial';
+
+        const descriptionText = description
+            ? description.textContent.trim()
+            : '';
+
+        /* =========================================
+           BUAT FLASH NOTIFICATION
+        ========================================= */
+
+        const toast = document.createElement('div');
+
+        toast.id = 'iasGeoFlashV2';
+        toast.className = 'ias-geo-flash';
+
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-hidden', 'true');
+        toast.inert = true;
+
+        toast.innerHTML = `
+            <div class="ias-geo-flash-icon">
+
+                <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 11v5"/>
+                    <circle cx="12" cy="7.5" r=".6"/>
+                </svg>
+
+            </div>
+
+            <div class="ias-geo-flash-content">
+
+                <div class="ias-geo-flash-title"></div>
+
+                <div class="ias-geo-flash-description"></div>
+
+            </div>
+
+            <button
+                type="button"
+                class="ias-geo-flash-close"
+                aria-label="Tutup informasi"
+            >
+                &times;
+            </button>
+
+            <div class="ias-geo-flash-progress"></div>
+        `;
+
+        toast.querySelector(
+            '.ias-geo-flash-title'
+        ).textContent = titleText;
+
+        toast.querySelector(
+            '.ias-geo-flash-description'
+        ).textContent = descriptionText;
+
+        document.body.appendChild(toast);
+
+        /* =========================================
+           TOMBOL INFORMASI
+        ========================================= */
+
+        const trigger = document.createElement('button');
+
+        trigger.type = 'button';
+        trigger.id = 'iasGeoFlashTrigger';
+
+        trigger.className = 'ias-geo-flash-trigger';
+
+        trigger.title = 'Informasi sumber data geospasial';
+
+        trigger.setAttribute(
+            'aria-label',
+            'Informasi sumber data geospasial'
+        );
+
+        trigger.setAttribute('aria-controls', toast.id);
+        trigger.setAttribute('aria-expanded', 'false');
+
+        trigger.innerHTML = `
+            <svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5"/>
+                <circle cx="12" cy="7.5" r=".6"/>
+            </svg>
+        `;
+
+        document.body.appendChild(trigger);
+
+        /* =========================================
+           SHOW DAN CLOSE FLASH
+        ========================================= */
+
+        let timer = null;
+
+        const progress = toast.querySelector(
+            '.ias-geo-flash-progress'
+        );
+
+        function closeToast() {
+
+            clearTimeout(timer);
+
+            if (toast.contains(document.activeElement)) {
+                trigger.focus();
+            }
+
+            toast.classList.remove('is-active');
+
+            toast.setAttribute(
+                'aria-hidden',
+                'true'
+            );
+
+            trigger.setAttribute('aria-expanded', 'false');
+
+            toast.inert = true;
+
+        }
+
+        function showToast(autoClose = true) {
+
+            clearTimeout(timer);
+
+            toast.inert = false;
+
+            toast.classList.add('is-active');
+
+            toast.setAttribute(
+                'aria-hidden',
+                'false'
+            );
+
+            trigger.setAttribute('aria-expanded', 'true');
+
+            progress.style.transition = 'none';
+            progress.style.transform = 'scaleX(1)';
+            progress.style.display = autoClose
+                ? 'block'
+                : 'none';
+
+            void progress.offsetWidth;
+
+            if (autoClose) {
+
+                progress.style.transition =
+                    'transform 8000ms linear';
+
+                progress.style.transform = 'scaleX(0)';
+
+                timer = setTimeout(closeToast, 8000);
+
+            }
+
+        }
+
+        toast.querySelector(
+            '.ias-geo-flash-close'
+        ).addEventListener('click', closeToast);
+
+        trigger.addEventListener('click', () => {
+
+            if (toast.classList.contains('is-active')) {
+
+                closeToast();
+
+            } else {
+
+                showToast(false);
+
+            }
+
+        });
+
+        /* =========================================
+           TINGGI LAYOUT SESUAI VIEWPORT
+        ========================================= */
+
+        function fitGeospatialLayout() {
+
+            if (
+                document.fullscreenElement ||
+                window.innerWidth < 1100
+            ) {
+
+                layout.style.removeProperty(
+                    '--ias-geo-available-height'
+                );
+
+                return;
+
+            }
+
+            const rect = layout.getBoundingClientRect();
+
+            const top = rect.top + window.scrollY;
+
+            const availableHeight = Math.max(
+                320,
+                window.innerHeight - top - 16
+            );
+
+            layout.style.setProperty(
+                '--ias-geo-available-height',
+                availableHeight + 'px'
+            );
+
+        }
+
+        fitGeospatialLayout();
+
+        let resizeTimer = null;
+
+        window.addEventListener('resize', () => {
+
+            clearTimeout(resizeTimer);
+
+            resizeTimer = setTimeout(
+                fitGeospatialLayout,
+                100
+            );
+
+        });
+
+        document.addEventListener(
+            'fullscreenchange',
+            () => {
+
+                if (document.fullscreenElement) {
+
+                    closeToast();
+                    trigger.hidden = true;
+                    trigger.style.display = 'none';
+
+                } else {
+
+                    trigger.hidden = false;
+                    trigger.style.removeProperty('display');
+
+                }
+
+                fitGeospatialLayout();
+
+            }
+        );
+
+        setTimeout(fitGeospatialLayout, 300);
+
+        setTimeout(() => {
+
+            showToast(true);
+
+        }, 350);
+
+        console.info(
+            '[IAS] Geospatial SVG flash V2 aktif.'
+        );
+
+    }
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            initGeoFlash,
+            { once: true }
+        );
+
+    } else {
+
+        initGeoFlash();
+
+    }
+
+})();
+
+</script>
+
+{{-- IAS GEO FLASH V2 END --}}
+
+
+
+
 <div class="gs-shell">
 <div class="gs-intro">
 <div>
@@ -14285,7 +14949,7 @@ function siapkanEksporGeospasial(){
 
     `;
 
-    toolbar.appendChild(wrap);
+    toolbar.prepend(wrap);
 
     const button=el('gs-export-button');
 
@@ -19974,6 +20638,9 @@ if(el('gs-pengajuan').value!==''){
 
 // END GSR.09 FIX.01 LEGEND TOGGLE
 </script>
+
+
+
 
 @endsection
 

@@ -1,4 +1,3 @@
-
 @extends('layouts.auth')
 
 @section('title', 'Masuk')
@@ -25,6 +24,99 @@
 
     $pesanAkun = "Halo Admin, saya belum memiliki akun Integrasi Angkutan Subsidi (IAS) dan ingin meminta dibuatkan akun.\n\nNama:\nInstansi:\nEmail instansi:";
 @endphp
+
+
+
+
+{{-- LOGO IAS --}}
+<style>
+
+    .ias-login-brand {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 0 auto 36px;
+        padding: 4px 0 0;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .ias-logo-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 4px;
+    }
+
+    .ias-login-logo {
+        display: block;
+        width: 320px;
+        max-width: 95%;
+        height: auto;
+        margin: 0 auto;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .ias-logo-caption {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    @media (min-width: 1440px) {
+        .ias-login-logo {
+            width: 350px;
+        }
+    }
+
+    @media (max-width: 576px) {
+
+        .ias-login-brand {
+            margin-bottom: 28px;
+            padding-top: 0;
+        }
+
+        .ias-login-logo {
+            width: 260px;
+        }
+
+        .ias-logo-caption {
+            font-size: 11px;
+        }
+
+    }
+
+</style>
+
+<div class="ias-login-brand">
+
+    <div class="ias-logo-wrapper">
+
+        <img
+            src="{{ asset('images/logo-ias.png') }}"
+            alt="Logo Integrasi Angkutan Subsidi"
+            class="ias-login-logo"
+            draggable="false"
+        >
+
+        {{-- <span class="ias-logo-caption">
+            Integrasi Angkutan Subsidi
+        </span> --}}
+
+    </div>
+
+</div>
 
 {{-- JUDUL LOGIN --}}
 <div class="login-heading">
@@ -115,7 +207,7 @@
             Kata Sandi
         </label>
 
-        <div class="input-wrap">
+        <div class="input-wrap @error('password') is-invalid @enderror">
 
             <svg
                 viewBox="0 0 24 24"
@@ -307,6 +399,7 @@
     const email = document.getElementById('email');
 
     if (link && email) {
+
         link.addEventListener('click', () => {
 
             const base = link.href.split('?')[0];
@@ -318,6 +411,7 @@
             link.href = base + '?text=' + encodeURIComponent(pesan);
 
         });
+
     }
 
     // Tampilkan atau sembunyikan kata sandi
@@ -354,4 +448,53 @@
 })();
 </script>
 
+<style id="ias-logo-size-override">
+
+    .ias-login-brand {
+        margin: 0 auto 28px !important;
+        padding: 0 !important;
+    }
+
+    .ias-logo-wrapper {
+        gap: 0 !important;
+        overflow: visible;
+    }
+
+    .ias-login-logo {
+        width: 480px !important;
+        max-width: 115% !important;
+        height: auto !important;
+        margin: -15px auto -15px !important;
+        object-fit: contain;
+    }
+
+    .ias-logo-caption {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.5px;
+        text-align: center;
+    }
+
+    @media (min-width: 1440px) {
+        .ias-login-logo {
+            width: 520px !important;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .ias-login-logo {
+            width: 340px !important;
+            max-width: 100% !important;
+        }
+
+        .ias-logo-caption {
+            font-size: 12px !important;
+        }
+
+        .ias-login-brand {
+            margin-bottom: 24px !important;
+        }
+    }
+
+</style>
 @endsection

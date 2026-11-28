@@ -719,5 +719,142 @@
 {{-- JAVASCRIPT --}}
 <script src="{{ asset('js/datin.js') }}" defer></script>
 
+
+<style id="ias-sidebar-logo-style">
+
+    .ias-sidebar-logo-new {
+        display: block !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        object-fit: contain;
+        border-radius: 10px;
+        background: #ffffff;
+        padding: 2px;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .ias-sidebar-logo-container {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        overflow: hidden;
+        border-radius: 10px !important;
+        flex-shrink: 0;
+    }
+
+</style>
+
+<script id="ias-sidebar-logo-script">
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    if (document.querySelector('.ias-sidebar-logo-new')) {
+        return;
+    }
+
+    // Cari teks identitas IAS.
+    const labels = Array.from(
+        document.querySelectorAll(
+            'div, span, small, p, strong'
+        )
+    ).filter(el =>
+        el.children.length === 0 &&
+        el.textContent.trim() === 'Integrasi Angkutan Subsidi'
+    );
+
+    let icon = null;
+
+    // Cari ikon yang berada dalam blok brand sidebar.
+    for (const label of labels) {
+
+        let brand = label.parentElement;
+
+        for (let i = 0; i < 5 && brand; i++) {
+
+            const text = brand.textContent.trim();
+            const icons = brand.querySelectorAll('svg, i');
+
+            if (
+                text.length < 100 &&
+                text.includes('IAS') &&
+                text.includes('Integrasi Angkutan Subsidi') &&
+                icons.length === 1
+            ) {
+                icon = icons[0];
+                break;
+            }
+
+            brand = brand.parentElement;
+
+        }
+
+        if (icon) break;
+
+    }
+
+    if (!icon) {
+
+        console.warn(
+            '[IAS] Ikon sidebar lama tidak ditemukan.'
+        );
+
+        return;
+
+    }
+
+    const container = icon.parentElement;
+
+    if (!container) return;
+
+    // Ikon lama disembunyikan, tidak dihapus.
+    icon.style.setProperty(
+        'display',
+        'none',
+        'important'
+    );
+
+    container.classList.add(
+        'ias-sidebar-logo-container'
+    );
+
+    // Tambahkan logo IAS persegi.
+    const logo = document.createElement('img');
+
+    logo.src = "{{ asset('images/logo-ias-square.png') }}";
+    logo.alt = "Logo IAS";
+    logo.className = "ias-sidebar-logo-new";
+    logo.draggable = false;
+
+    logo.addEventListener('error', function () {
+
+        logo.remove();
+
+        container.classList.remove(
+            'ias-sidebar-logo-container'
+        );
+
+        icon.style.removeProperty('display');
+
+    });
+
+    container.appendChild(logo);
+
+    console.info('[IAS] Logo sidebar diperbarui.');
+
+});
+
+</script>
+
 </body>
 </html>

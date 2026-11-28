@@ -198,7 +198,9 @@
             {{-- HEADER KANAN --}}
             <header class="panel-top">
 
-                <div class="portal-brand">
+                {{-- IAS_LEGACY_BRAND
+
+<div class="portal-brand">
 
                     <span class="portal-mark">
                         <svg
@@ -225,6 +227,8 @@
                     </span>
 
                 </div>
+
+--}}
 
                 <span class="language-pill">
                     ID · Indonesia
@@ -255,6 +259,178 @@
     </main>
 
 </div>
+
+
+<style id="ias-region-position">
+
+    .ias-region-top-right {
+        position: absolute !important;
+        top: 35px !important;
+        right: 30px !important;
+        left: auto !important;
+        margin: 0 !important;
+        z-index: 10;
+    }
+
+    @media (max-width: 576px) {
+        .ias-region-top-right {
+            top: 18px !important;
+            right: 18px !important;
+        }
+    }
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const badge = Array.from(
+        document.querySelectorAll('div, span')
+    ).find(el =>
+        el.children.length === 0 &&
+        /^ID\s*[·•]\s*Indonesia$/i.test(
+            el.textContent.trim()
+        )
+    );
+
+    const logo = document.querySelector('.ias-login-brand');
+
+    if (!badge || !logo) return;
+
+    // Cari panel putih yang menaungi logo dan badge.
+    let panel = logo.parentElement;
+
+    while (panel && !panel.contains(badge)) {
+        panel = panel.parentElement;
+    }
+
+    if (!panel || panel === document.body ||
+        panel === document.documentElement) return;
+
+    panel.style.position = 'relative';
+
+    panel.appendChild(badge);
+
+    badge.classList.add('ias-region-top-right');
+
+});
+</script>
+
+
+<style id="ias-portal-position">
+
+    .ias-portal-top-left {
+        position: absolute !important;
+        top: 35px !important;
+        left: 30px !important;
+        right: auto !important;
+
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+
+        min-height: 34px;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        color: #0d9488;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+
+        white-space: nowrap;
+        z-index: 10;
+    }
+
+    .ias-portal-top-left .eyebrow-line {
+        display: inline-block;
+        width: 22px;
+        height: 2px;
+        flex-shrink: 0;
+        background: #0d9488;
+    }
+
+    @media (max-width: 576px) {
+
+        .ias-portal-top-left {
+            top: 18px !important;
+            left: 18px !important;
+            font-size: 9px;
+            letter-spacing: 0.7px;
+            gap: 6px;
+            min-height: 32px;
+        }
+
+        .ias-portal-top-left .eyebrow-line {
+            width: 14px;
+        }
+
+    }
+
+    @media (max-width: 360px) {
+
+        .ias-portal-top-left {
+            font-size: 8px;
+            letter-spacing: 0.3px;
+            left: 12px !important;
+        }
+
+        .ias-portal-top-left .eyebrow-line {
+            display: none;
+        }
+
+    }
+
+</style>
+
+<script id="ias-portal-position-script">
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const portal = document.querySelector(
+        '.login-eyebrow'
+    );
+
+    const badge = document.querySelector(
+        '.ias-region-top-right'
+    );
+
+    if (!portal || !badge) return;
+
+    const panel = badge.parentElement;
+
+    if (!panel) return;
+
+    panel.style.position = 'relative';
+
+    // Pindahkan tulisan ke panel yang sama dengan badge.
+    panel.appendChild(portal);
+
+    portal.classList.add('ias-portal-top-left');
+
+    // Samakan posisi vertikal dengan badge Indonesia.
+    function alignPortal() {
+
+        const badgeRect = badge.getBoundingClientRect();
+        const panelRect = panel.getBoundingClientRect();
+
+        portal.style.setProperty(
+            'top',
+            (badgeRect.top - panelRect.top) + 'px',
+            'important'
+        );
+
+        portal.style.height = badgeRect.height + 'px';
+
+    }
+
+    alignPortal();
+
+    window.addEventListener('resize', alignPortal);
+
+});
+
+</script>
 
 </body>
 </html>
