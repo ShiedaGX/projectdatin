@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\DokumenSurat;
 use App\Models\PengajuanSurat;
 use App\Models\RuteSubsidi;
+use App\Models\RuteSubsidiModa;
+use App\Services\PengajuanSuratSnapshotService;
+use App\Support\ChrHistoris;
 use App\Support\Paginasi;
 use App\Support\Permohonan;
 use App\Support\PeranUser;
@@ -38,11 +41,11 @@ class SuratController extends Controller
     {
         $user = $request->user();
 
-        /*
-        |--------------------------------------------------------------------------
-        | DAFTAR LAPORAN YANG SUDAH DISETUJUI
-        |--------------------------------------------------------------------------
-        */
+        abort_unless(
+            $user->isModa()
+                && $user->id_moda !== null,
+            403
+        );
 
         $lstatus = (string) $request->query('lstatus', '');
 
@@ -57,99 +60,185 @@ class SuratController extends Controller
                 : null,
         ];
 
-        $laporan = Permohonan::untukModa($user)
-            ->whereIn(
-                'status_pengajuan',
-                StatusPengajuan::GRUP['disetujui']
-            )
-            ->with([
-                'kabKotaAsal.provinsi',
-                'kabKotaAsal.wilayah',
-                'pemda.user',
-                'verifikasi',
-                'pengajuanSurat',
-            ])
+        /*
+        |--------------------------------------------------------------------------
+        | DAFTAR LAPORAN BERDASARKAN STATUS MODA
+        |--------------------------------------------------------------------------
+        */
 
-            ->when($lf['q'] !== '', function ($q) use ($lf) {
-                $like = '%'
-                    . addcslashes($lf['q'], '\\%_')
-                    . '%';
+        $query = Permohonan::untukModa($user);
 
-                $q->where(function ($w) use ($lf, $like) {
-                    $w->whereHas(
-                        'kabKotaAsal',
-                        function ($k) use ($like) {
-                            $k->where(
-                                'nama_kab_kota',
-                                'like',
-                                $like
-                            )
-                            ->orWhereHas(
-                                'provinsi',
-                                fn ($p) => $p->where(
-                                    'nama_provinsi',
-                                    'like',
-                                    $like
-                                )
-                            );
-                        }
+        /*
+        |--------------------------------------------------------------------------
+        | LAPORAN DISETUJUI ATAU MEMILIKI CHR HISTORIS
+        |--------------------------------------------------------------------------
+        |
+        | Riwayat CHR tetap dapat ditemukan meskipun
+        | siklus baru belum memperoleh persetujuan.
+        |
+        */
+
+        $query->whereHas(
+            'ruteModa',
+            function ($rm) use ($user) {
+                $rm->where(
+                    'rute_subsidi_moda.id_moda',
+                    $user->id_moda
+                )
+                ->where(
+                    'rute_subsidi_moda.siklus_review',
+                    '>=',
+                    1
+                )
+                ->where(function ($status) {
+                    $status->whereIn(
+                        'rute_subsidi_moda.status_pengajuan',
+                        StatusPengajuan::GRUP['disetujui']
                     )
                     ->orWhereHas(
-                        'pemda.user',
-                        fn ($u) => $u->where(
-                            'instansi',
+                        'pengajuanSurat',
+                        function ($chr) {
+                            $chr->whereColumn(
+                                'pengajuan_surat.id_moda',
+                                'rute_subsidi_moda.id_moda'
+                            )
+                            ->whereColumn(
+                                'pengajuan_surat.id_rute_subsidi',
+                                'rute_subsidi_moda.id_rute_subsidi'
+                            )
+                            ->where(
+                                'pengajuan_surat.siklus_review',
+                                '>=',
+                                1
+                            )
+                            ->whereColumn(
+                                'pengajuan_surat.siklus_review',
+                                '<',
+                                'rute_subsidi_moda.siklus_review'
+                            )
+                            ->where(
+                                'pengajuan_surat.status',
+                                '!=',
+                                SuratOptions::DRAF
+                            );
+                        }
+                    );
+                });
+            }
+        );
+
+        $query->with([
+            'kabKotaAsal.provinsi',
+            'kabKotaAsal.wilayah',
+            'pemda.user',
+
+            'ruteModa' => fn ($q) => $q
+                ->where('id_moda', $user->id_moda)
+                ->with([
+                    'moda',
+                    'pengajuanSurat',
+                    'tujuanModa.tujuan.kabKota',
+                ]),
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | PENCARIAN LAPORAN
+        |--------------------------------------------------------------------------
+        */
+
+        if ($lf['q'] !== '') {
+            $like = '%'
+                . addcslashes($lf['q'], '\\%_')
+                . '%';
+
+            $query->where(function ($w) use ($lf, $like) {
+                $w->whereHas(
+                    'kabKotaAsal',
+                    function ($k) use ($like) {
+                        $k->where(
+                            'nama_kab_kota',
                             'like',
                             $like
                         )
-                    );
-
-                    if (
-                        preg_match(
-                            '/^(?:LP-?)?(?:\d{4}-?)?(\d{1,9})$/i',
-                            $lf['q'],
-                            $m
-                        )
-                    ) {
-                        $w->orWhere(
-                            'id_rute_subsidi',
-                            (int) $m[1]
+                        ->orWhereHas(
+                            'provinsi',
+                            fn ($p) => $p->where(
+                                'nama_provinsi',
+                                'like',
+                                $like
+                            )
                         );
                     }
-                });
-            })
-
-            ->when(
-                $lf['status'] === 'belum',
-                fn ($q) => $q->whereDoesntHave(
-                    'pengajuanSurat'
                 )
-            )
+                ->orWhereHas(
+                    'pemda.user',
+                    fn ($u) => $u->where(
+                        'instansi',
+                        'like',
+                        $like
+                    )
+                );
 
-            ->when(
-                $lf['status']
-                    && $lf['status'] !== 'belum',
-
-                function ($q) use ($lf) {
-                    $q->whereRaw(
-                        '(SELECT ps.status
-                          FROM pengajuan_surat ps
-                          WHERE ps.id_rute_subsidi =
-                                rute_subsidi.id_rute_subsidi
-                          ORDER BY ps.id_pengajuan_surat DESC
-                          LIMIT 1) = ?',
-
-                        [
-                            SuratOptions::STATUS_OPSI[
-                                $lf['status']
-                            ]
-                        ]
+                if (
+                    preg_match(
+                        '/^(?:LP-?)?(?:\d{4}-?)?(\d{1,9})$/i',
+                        $lf['q'],
+                        $m
+                    )
+                ) {
+                    $w->orWhere(
+                        'id_rute_subsidi',
+                        (int) $m[1]
                     );
                 }
-            )
+            });
+        }
 
+        /*
+        |--------------------------------------------------------------------------
+        | FILTER CHR SIKLUS BERJALAN
+        |--------------------------------------------------------------------------
+        */
+
+        $sqlChrAktif = '
+            SELECT ps.id_pengajuan_surat
+            FROM pengajuan_surat ps
+            INNER JOIN rute_subsidi_moda rm
+                ON rm.id_rute_subsidi_moda =
+                    ps.id_rute_subsidi_moda
+            WHERE rm.id_rute_subsidi =
+                rute_subsidi.id_rute_subsidi
+            AND rm.id_moda = ?
+            AND ps.id_moda = rm.id_moda
+            AND ps.id_rute_subsidi = rm.id_rute_subsidi
+            AND ps.siklus_review = rm.siklus_review
+            ORDER BY ps.id_pengajuan_surat DESC
+            LIMIT 1
+        ';
+
+        if ($lf['status'] === 'belum') {
+            $query->whereRaw(
+                '(' . $sqlChrAktif . ') IS NULL',
+                [$user->id_moda]
+            );
+        } elseif ($lf['status']) {
+            $query->whereRaw(
+                '(SELECT ps_status.status
+                  FROM pengajuan_surat ps_status
+                  WHERE ps_status.id_pengajuan_surat = ('
+                    . $sqlChrAktif .
+                ')) = ?',
+                [
+                    $user->id_moda,
+                    SuratOptions::STATUS_OPSI[$lf['status']],
+                ]
+            );
+        }
+
+        $laporan = $query
             ->orderByDesc('updated_at')
             ->orderByDesc('id_rute_subsidi')
-
             ->paginate(
                 self::PER_LAPORAN,
                 ['*'],
@@ -159,8 +248,43 @@ class SuratController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | RIWAYAT SURAT CHR
+        | PROYEKSI LAPORAN UNTUK MODA AKTIF
         |--------------------------------------------------------------------------
+        |
+        | Status dan relasi yang ditampilkan hanya milik
+        | moda pengguna. Model hasil clone tidak disimpan
+        | kembali ke database.
+        |
+        */
+
+        $laporan->setCollection(
+            $laporan->getCollection()->map(
+                function ($rute) use ($user) {
+                    $relasiModa = $rute->ruteModa
+                        ->firstWhere(
+                            'id_moda',
+                            $user->id_moda
+                        );
+
+                    abort_unless($relasiModa, 404);
+
+                    return $this->tampilanModa(
+                        $rute,
+                        $relasiModa
+                    );
+                }
+            )
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | RIWAYAT DOKUMEN CHR
+        |--------------------------------------------------------------------------
+        |
+        | Seluruh siklus dapat dilihat oleh moda pemilik.
+        | CHR historis tidak digunakan untuk mengunci
+        | pengiriman pada siklus berjalan.
+        |
         */
 
         $status = (string) $request->query('status', '');
@@ -177,19 +301,31 @@ class SuratController extends Controller
         ];
 
         $riwayat = DokumenSurat::query()
-            ->with('pengajuan.rute.kabKotaAsal')
-
+            ->with([
+                'pengajuan.rute.kabKotaAsal',
+                'pengajuan.ruteModa.moda',
+            ])
             ->whereHas(
                 'pengajuan',
                 function ($p) use ($user, $filter) {
-                    if ($user->id_moda === null) {
-                        $p->whereRaw('1 = 0');
-                    } else {
-                        $p->where(
-                            'id_moda',
-                            $user->id_moda
+                    $p->where('id_moda', $user->id_moda)
+                        ->whereHas(
+                            'ruteModa',
+                            function ($rm) use ($user) {
+                                $rm->where(
+                                    'rute_subsidi_moda.id_moda',
+                                    $user->id_moda
+                                )
+                                ->whereColumn(
+                                    'rute_subsidi_moda.id_moda',
+                                    'pengajuan_surat.id_moda'
+                                )
+                                ->whereColumn(
+                                    'rute_subsidi_moda.id_rute_subsidi',
+                                    'pengajuan_surat.id_rute_subsidi'
+                                );
+                            }
                         );
-                    }
 
                     if ($filter['status']) {
                         $p->where(
@@ -201,7 +337,6 @@ class SuratController extends Controller
                     }
                 }
             )
-
             ->when(
                 $filter['q'] !== '',
                 function ($q) use ($filter) {
@@ -230,6 +365,11 @@ class SuratController extends Controller
                                 'like',
                                 $like
                             )
+                            ->orWhere(
+                                'nomor_surat',
+                                'like',
+                                $like
+                            )
                             ->orWhereIn(
                                 'jenis',
                                 $kodeJenis
@@ -251,7 +391,6 @@ class SuratController extends Controller
                     );
                 }
             )
-
             ->orderByDesc('created_at')
             ->orderByDesc('id_dokumen_surat')
             ->paginate(self::PER_HALAMAN)
@@ -282,6 +421,9 @@ class SuratController extends Controller
             ),
 
             'jumlahWajib' => SuratOptions::jumlahWajib(),
+
+            'namaModaAktif' =>
+                $user->moda?->nama_moda ?? '-',
         ]);
     }
 
@@ -297,32 +439,123 @@ class SuratController extends Controller
     ) {
         $user = $request->user();
 
-        $this->pastikanLaporan($user, $rute);
+        $relasiModa = $this->pastikanLaporan(
+            $user,
+            $rute,
+            false,
+            false
+        );
 
-        $semua = PengajuanSurat::with(
-            'dokumen',
-            'user'
-        )
-            ->where(
-                'id_rute_subsidi',
-                $rute->id_rute_subsidi
-            )
-            ->where('id_moda', $user->id_moda)
+        $laporanDisetujui =
+            $relasiModa->grup_status === 'disetujui';
+
+        $relasiModa->loadMissing([
+            'moda',
+            'tujuanModa.tujuan.kabKota',
+        ]);
+
+        /*
+        | Ambil seluruh riwayat CHR milik moda.
+        */
+
+        $semua = PengajuanSurat::query()
+            ->untukRelasiModa($relasiModa)
+            ->with([
+                'dokumen',
+                'user',
+                'ruteModa.moda',
+                'snapshot',
+            ])
             ->orderByDesc('id_pengajuan_surat')
             ->get();
 
-        $draf = $semua->firstWhere(
+        /*
+        |--------------------------------------------------------------------------
+        | AKSES BACA RIWAYAT TANPA PERSETUJUAN SIKLUS AKTIF
+        |--------------------------------------------------------------------------
+        |
+        | Jika laporan belum disetujui, hanya CHR historis
+        | non-draf yang sah dan boleh diakses yang ditampilkan.
+        |
+        */
+
+        if (!$laporanDisetujui) {
+            $semua = $semua->filter(
+                fn ($chr) =>
+                    (int) $chr->siklus_review >= 1
+                    && (int) $chr->siklus_review
+                        < (int) $relasiModa->siklus_review
+                    && $chr->status !== SuratOptions::DRAF
+                    && $chr->bisaDiaksesOleh($user)
+            )->values();
+
+            abort_unless(
+                $semua->isNotEmpty(),
+                403,
+                'Surat CHR hanya dapat dibuat setelah laporan disetujui oleh moda terkait.'
+            );
+        }
+
+        /*
+        | Pisahkan CHR siklus berjalan.
+        */
+
+        $snapshotChr = $semua
+            ->map(function ($chr) use ($user) {
+                $hasil = ChrHistoris::baca($chr, $user);
+
+                if ($hasil['akses_ditolak']) {
+                    return null;
+                }
+
+                return [
+                    'id' => (int) $chr->id_pengajuan_surat,
+                    'nomor' => $chr->nomor,
+                    'status' => $chr->status,
+                    'siklus' => (int) $chr->siklus_review,
+                    'historis' => $hasil,
+                ];
+            })
+            ->filter()
+            ->values();
+
+        $aktif = $semua->filter(
+            fn ($p) =>
+                $p->siklus_review
+                    === $relasiModa->siklus_review
+        )->values();
+
+        $historis = $semua->filter(
+            fn ($p) =>
+                $p->siklus_review
+                    < $relasiModa->siklus_review
+        )->values();
+
+        $draf = $aktif->firstWhere(
             'status',
             SuratOptions::DRAF
         );
 
-        $terkunci = $semua->first(
+        $terkunci = $aktif->first(
             fn ($p) => in_array(
                 $p->status,
                 self::STATUS_TERKUNCI,
                 true
             )
         );
+
+        $perbaikan = $draf || $terkunci
+            ? null
+            : $aktif->first(
+                fn ($p) => in_array(
+                    $p->status,
+                    [
+                        SuratOptions::PERLU_PERBAIKAN,
+                        SuratOptions::DITOLAK,
+                    ],
+                    true
+                )
+            );
 
         $berkasDraf = $draf
             ? $draf->dokumen->keyBy('jenis')
@@ -339,26 +572,77 @@ class SuratController extends Controller
             ];
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | BATASI DATA LAPORAN SESUAI MODA
+        |--------------------------------------------------------------------------
+        */
+
+        $statusInduk = $rute->status_pengajuan;
+
+        $rekomendasiAktif = $rute->srt_aktif;
+
+        $detail = Permohonan::detail($rute);
+
+        $relasiModa->setRelation(
+            'pengajuanSurat',
+            $semua
+        );
+
+        $tampilan = $this->tampilanModa(
+            $rute,
+            $relasiModa,
+            true
+        );
+
+        $riwayatVerifikasi = $tampilan->verifikasi;
+
+        /*
+        |--------------------------------------------------------------------------
+        | DATA UNTUK BLADE
+        |--------------------------------------------------------------------------
+        */
+
         return view(
             'surat.laporan',
+            array_merge($detail, [
+                'rute' => $tampilan,
 
-            Permohonan::detail($rute) + [
+                'relasiModa' => $relasiModa,
+
+                'statusInduk' => $statusInduk,
+
+                'rekomendasiAktif' =>
+                    $rekomendasiAktif,
+
+                'namaModaAktif' =>
+                    $relasiModa->nama_moda,
+
+                'siklusReview' =>
+                    $relasiModa->siklus_review,
+
+                'jumlahTujuanModa' =>
+                    $relasiModa->jumlah_tujuan,
+
+                'riwayat' => $riwayatVerifikasi,
+
+                'terakhir' => $riwayatVerifikasi
+                    ->sortByDesc('id_verifikasi_pengajuan')
+                    ->first(),
+
+                'snapshotChr' => $snapshotChr,
+
+                'laporanDisetujui' =>
+                    $laporanDisetujui,
+
+                'hanyaBacaHistoris' =>
+                    !$laporanDisetujui,
+
                 'draf' => $draf,
 
                 'terkunci' => $terkunci,
 
-                'perbaikan' => $draf
-                    ? null
-                    : $semua->first(
-                        fn ($p) => in_array(
-                            $p->status,
-                            [
-                                SuratOptions::PERLU_PERBAIKAN,
-                                SuratOptions::DITOLAK,
-                            ],
-                            true
-                        )
-                    ),
+                'perbaikan' => $perbaikan,
 
                 'slot' => $slot,
 
@@ -372,10 +656,18 @@ class SuratController extends Controller
                     (int) $berkasDraf->sum('ukuran'),
 
                 'bisaUnggah' =>
-                    $user->bisa('chr.unggah'),
+                    $laporanDisetujui
+                        && $user->bisa('chr.unggah')
+                        && !$terkunci,
 
                 'maksMb' =>
                     intdiv(SuratOptions::MAKS_KB, 1024),
+
+                'jumlahChrAktif' =>
+                    $aktif->count(),
+
+                'jumlahChrHistoris' =>
+                    $historis->count(),
 
                 'riwayatSurat' => $semua
                     ->flatMap(
@@ -388,13 +680,13 @@ class SuratController extends Controller
                     )
                     ->sortByDesc('id_dokumen_surat')
                     ->values(),
-            ]
+            ])
         );
     }
 
     /*
     |--------------------------------------------------------------------------
-    | SIMPAN DRAF ATAU KIRIM CHR KE INTRAM
+    | SIMPAN DRAF ATAU KIRIM CHR
     |--------------------------------------------------------------------------
     */
 
@@ -410,7 +702,12 @@ class SuratController extends Controller
             403
         );
 
-        $this->pastikanLaporan($user, $rute);
+        $relasiAwal = $this->pastikanLaporan(
+            $user,
+            $rute
+        );
+
+        $siklusAwal = $relasiAwal->siklus_review;
 
         /*
         |--------------------------------------------------------------------------
@@ -422,6 +719,12 @@ class SuratController extends Controller
             'aksi' => [
                 'required',
                 Rule::in(['draf', 'kirim']),
+            ],
+
+            'siklus_review' => [
+                'required',
+                'integer',
+                'min:1',
             ],
 
             'catatan' => [
@@ -453,6 +756,12 @@ class SuratController extends Controller
             ],
 
         ], [
+            'aksi.required' =>
+                'Tindakan penyimpanan wajib dipilih.',
+
+            'aksi.in' =>
+                'Tindakan penyimpanan tidak valid.',
+
             'nomor.*.max' =>
                 'Nomor surat maksimal :max karakter.',
 
@@ -475,10 +784,6 @@ class SuratController extends Controller
         ]);
 
         $berkas = $request->file('berkas', []) ?? [];
-
-        /*
-        | Tolak jenis dokumen yang tidak terdaftar.
-        */
 
         if (
             array_diff(
@@ -508,6 +813,8 @@ class SuratController extends Controller
 
         $nomorSurat = '';
 
+        $namaModa = '';
+
         $disk = Storage::disk('local');
 
         try {
@@ -517,18 +824,16 @@ class SuratController extends Controller
                 $data,
                 $berkas,
                 $disk,
+                $siklusAwal,
                 &$tersimpan,
                 &$usang,
-                &$nomorSurat
+                &$nomorSurat,
+                &$namaModa
             ) {
                 /*
                 |--------------------------------------------------------------------------
                 | KUNCI LAPORAN INDUK
                 |--------------------------------------------------------------------------
-                |
-                | Semua penyimpanan CHR untuk laporan yang sama
-                | harus melalui penguncian ini terlebih dahulu.
-                |
                 */
 
                 $laporan = RuteSubsidi::where(
@@ -539,25 +844,50 @@ class SuratController extends Controller
                     ->firstOrFail();
 
                 /*
-                | Periksa ulang kepemilikan dan status laporan
-                | setelah mendapatkan penguncian.
+                |--------------------------------------------------------------------------
+                | KUNCI RELASI MODA
+                |--------------------------------------------------------------------------
                 */
 
-                $this->pastikanLaporan(
+                $relasiModa = $this->pastikanLaporan(
                     $user,
-                    $laporan
+                    $laporan,
+                    true
                 );
+
+                $namaModa = $relasiModa->nama_moda;
+
+                /*
+                | Cegah penyimpanan dari formulir
+                | yang sudah tidak sesuai siklus.
+                */
+
+                $siklusForm = (int) $data['siklus_review'];
+
+                if (
+                    $relasiModa->siklus_review
+                        !== $siklusAwal
+                    || $relasiModa->siklus_review
+                        !== $siklusForm
+                ) {
+                    throw ValidationException::withMessages([
+                        'berkas' =>
+                            'Siklus review telah berubah. Muat ulang halaman sebelum melanjutkan.',
+                    ]);
+                }
 
                 /*
                 |--------------------------------------------------------------------------
-                | CEGAH PENGAJUAN CHR GANDA
+                | CEGAH CHR AKTIF GANDA
                 |--------------------------------------------------------------------------
+                |
+                | Penguncian hanya berlaku untuk moda
+                | dan siklus review yang sama.
+                |
                 */
 
-                $suratTerkunci = PengajuanSurat::where(
-                    'id_rute_subsidi',
-                    $laporan->id_rute_subsidi
-                )
+                $suratTerkunci = PengajuanSurat::query()
+                    ->untukSiklusModa($relasiModa)
                     ->whereIn(
                         'status',
                         self::STATUS_TERKUNCI
@@ -568,34 +898,49 @@ class SuratController extends Controller
                 if ($suratTerkunci) {
                     throw ValidationException::withMessages([
                         'berkas' =>
-                            'Surat CHR untuk laporan ini sudah dikirim.',
+                            'CHR Moda '
+                            . $namaModa
+                            . ' pada siklus review ini sudah dikirim.',
                     ]);
                 }
 
                 /*
                 |--------------------------------------------------------------------------
-                | AMBIL ATAU BUAT DRAF
+                | AMBIL ATAU BUAT DRAF CHR
                 |--------------------------------------------------------------------------
                 */
 
-                $draf = PengajuanSurat::where(
-                    'id_rute_subsidi',
-                    $laporan->id_rute_subsidi
-                )
-                    ->where('id_moda', $user->id_moda)
+                $daftarDraf = PengajuanSurat::query()
+                    ->untukSiklusModa($relasiModa)
                     ->where('status', SuratOptions::DRAF)
                     ->orderByDesc('id_pengajuan_surat')
                     ->lockForUpdate()
-                    ->first();
+                    ->get();
+
+                if ($daftarDraf->count() > 1) {
+                    throw ValidationException::withMessages([
+                        'berkas' =>
+                            'Terdapat lebih dari satu draf CHR aktif. Hubungi administrator.',
+                    ]);
+                }
+
+                $draf = $daftarDraf->first();
 
                 if (!$draf) {
                     $draf = PengajuanSurat::create([
                         'id_user' => $user->id_user,
 
-                        'id_moda' => $user->id_moda,
+                        'id_moda' =>
+                            $relasiModa->id_moda,
 
                         'id_rute_subsidi' =>
                             $laporan->id_rute_subsidi,
+
+                        'id_rute_subsidi_moda' =>
+                            $relasiModa->id_rute_subsidi_moda,
+
+                        'siklus_review' =>
+                            $relasiModa->siklus_review,
 
                         'tujuan' => PeranUser::INTRAM,
 
@@ -665,11 +1010,6 @@ class SuratController extends Controller
                         'local'
                     );
 
-                    /*
-                    | Jangan simpan record database jika proses
-                    | penyimpanan file gagal.
-                    */
-
                     if (
                         !is_string($path)
                         || $path === ''
@@ -689,6 +1029,13 @@ class SuratController extends Controller
                         ]);
                     }
 
+                    if ($disk->size($path) <= 0) {
+                        throw ValidationException::withMessages([
+                            'berkas.' . $jenis =>
+                                'Berkas yang diunggah kosong.',
+                        ]);
+                    }
+
                     $atribut = [
                         'nama_file' =>
                             $file->getClientOriginalName(),
@@ -702,11 +1049,6 @@ class SuratController extends Controller
                         'ukuran' =>
                             (int) $file->getSize(),
                     ];
-
-                    /*
-                    | Jika jenis surat sudah tersedia,
-                    | ganti dokumen lama dengan dokumen baru.
-                    */
 
                     $lama = $draf->dokumen()
                         ->where('jenis', $jenis)
@@ -731,7 +1073,7 @@ class SuratController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | PERBARUI NOMOR SURAT YANG SUDAH TERSIMPAN
+                | PERBARUI NOMOR DOKUMEN TERSIMPAN
                 |--------------------------------------------------------------------------
                 */
 
@@ -745,7 +1087,19 @@ class SuratController extends Controller
                         continue;
                     }
 
-                    $n = $ambilNomor($ada->jenis);
+                    /*
+                    | Jika nomor tidak dikirim pada request,
+                    | pertahankan nomor yang sudah tersimpan.
+                    */
+
+                    $n = array_key_exists(
+                        $ada->jenis,
+                        $data['nomor'] ?? []
+                    )
+                        ? $ambilNomor($ada->jenis)
+                        : trim(
+                            (string) $ada->nomor_surat
+                        );
 
                     if ($n === '') {
                         throw $wajibNomor($ada->jenis);
@@ -770,10 +1124,6 @@ class SuratController extends Controller
                     $dokumenPerJenis = $dokumen
                         ->keyBy('jenis');
 
-                    /*
-                    | Pastikan seluruh dokumen wajib tersedia.
-                    */
-
                     foreach (
                         SuratOptions::JENIS as $kode => $j
                     ) {
@@ -788,11 +1138,6 @@ class SuratController extends Controller
                             ]);
                         }
                     }
-
-                    /*
-                    | Periksa seluruh dokumen, termasuk
-                    | dokumen tambahan yang bersifat opsional.
-                    */
 
                     foreach ($dokumen as $ada) {
                         if (
@@ -828,8 +1173,11 @@ class SuratController extends Controller
                     }
 
                     /*
-                    | Seluruh validasi berhasil.
-                    | Ubah status CHR menjadi Terkirim.
+                    | Status laporan dan status moda
+                    | tidak berubah saat CHR dikirim.
+                    |
+                    | Perubahan status verifikasi dilakukan
+                    | oleh INTRAM setelah review CHR.
                     */
 
                     $draf->status =
@@ -840,15 +1188,15 @@ class SuratController extends Controller
 
                 $draf->save();
 
+                if ($data['aksi'] === 'kirim') {
+                    app(PengajuanSuratSnapshotService::class)
+                        ->simpan($draf, $user);
+                }
+
                 $nomorSurat = $draf->nomor;
             });
 
         } catch (ValidationException $e) {
-            /*
-            | Transaksi gagal karena validasi.
-            | Hapus file baru yang terlanjur tersimpan.
-            */
-
             $this->bersihkanBerkas($tersimpan);
 
             throw $e;
@@ -861,10 +1209,6 @@ class SuratController extends Controller
             throw $e;
 
         } catch (\Throwable $e) {
-            /*
-            | Transaksi gagal karena kesalahan sistem.
-            */
-
             $this->bersihkanBerkas($tersimpan);
 
             report($e);
@@ -879,7 +1223,7 @@ class SuratController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | HAPUS FILE LAMA SETELAH TRANSAKSI BERHASIL
+        | BERSIHKAN FILE LAMA SETELAH COMMIT
         |--------------------------------------------------------------------------
         */
 
@@ -897,12 +1241,16 @@ class SuratController extends Controller
 
                     ? 'Surat '
                         . $nomorSurat
+                        . ' Moda '
+                        . $namaModa
                         . ' untuk '
                         . $rute->nomor_laporan
                         . ' berhasil dikirim ke User INTRAM.'
 
                     : 'Draf '
                         . $nomorSurat
+                        . ' Moda '
+                        . $namaModa
                         . ' berhasil disimpan.'
             );
     }
@@ -933,6 +1281,11 @@ class SuratController extends Controller
             404
         );
 
+        abort_unless(
+            $pengajuan->id_rute_subsidi !== null,
+            404
+        );
+
         $idPengajuan =
             $pengajuan->id_pengajuan_surat;
 
@@ -943,12 +1296,12 @@ class SuratController extends Controller
             $dokumen->id_dokumen_surat;
 
         /*
-        | Penguncian dilakukan dengan urutan yang sama
-        | seperti proses simpan:
+        | Urutan penguncian:
         |
         | 1. Laporan induk.
-        | 2. Pengajuan CHR.
-        | 3. Dokumen.
+        | 2. Relasi moda.
+        | 3. Pengajuan CHR.
+        | 4. Dokumen CHR.
         */
 
         $hasil = DB::transaction(function () use (
@@ -957,38 +1310,38 @@ class SuratController extends Controller
             $idLaporan,
             $idDokumen
         ) {
-            if ($idLaporan !== null) {
-                $laporan = RuteSubsidi::where(
-                    'id_rute_subsidi',
-                    $idLaporan
-                )
-                    ->lockForUpdate()
-                    ->firstOrFail();
-
-                abort_unless(
-                    $user->id_moda !== null
-                    && (int) $laporan->id_moda
-                        === (int) $user->id_moda,
-                    404
-                );
-            }
-
-            $surat = PengajuanSurat::where(
-                'id_pengajuan_surat',
-                $idPengajuan
+            $laporan = RuteSubsidi::where(
+                'id_rute_subsidi',
+                $idLaporan
             )
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            abort_unless(
-                $this->milikModa($user, $surat),
-                404
+            $relasiModa = $this->pastikanLaporan(
+                $user,
+                $laporan,
+                true
             );
 
+            $surat = PengajuanSurat::query()
+                ->untukRelasiModa($relasiModa)
+                ->where(
+                    'id_pengajuan_surat',
+                    $idPengajuan
+                )
+                ->lockForUpdate()
+                ->firstOrFail();
+
             /*
-            | Periksa ulang status setelah dikunci.
-            | Dokumen hanya dapat dihapus jika masih Draf.
+            | Draf dari siklus lama tidak boleh diubah.
             */
+
+            abort_unless(
+                $surat->siklus_review
+                    === $relasiModa->siklus_review,
+                403,
+                'Dokumen CHR historis tidak dapat dihapus.'
+            );
 
             abort_unless(
                 $surat->status === SuratOptions::DRAF,
@@ -1021,25 +1374,15 @@ class SuratController extends Controller
             return $hasil;
         });
 
-        /*
-        | File fisik dihapus setelah perubahan database
-        | berhasil disimpan.
-        */
-
         $this->bersihkanBerkas([
             $hasil['path'],
         ]);
 
-        $tujuan = $hasil['id_rute_subsidi']
-
-            ? route(
+        return redirect()
+            ->route(
                 'surat.laporan',
                 $hasil['id_rute_subsidi']
             )
-
-            : route('surat.index');
-
-        return redirect($tujuan)
             ->with(
                 'success',
                 'Berkas '
@@ -1091,32 +1434,61 @@ class SuratController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | PEMERIKSAAN AKSES LAPORAN
+    | PEMERIKSAAN AKSES LAPORAN MULTIMODA
     |--------------------------------------------------------------------------
+    |
+    | Tidak lagi menggunakan id_moda pada laporan induk.
+    | Kepemilikan diperiksa melalui rute_subsidi_moda.
+    |
     */
 
     private function pastikanLaporan(
         $user,
-        RuteSubsidi $rute
-    ): void {
+        RuteSubsidi $rute,
+        bool $kunci = false,
+        bool $wajibDisetujui = true
+    ): RuteSubsidiModa {
         abort_unless(
             $user->isModa()
-                && $user->id_moda !== null
-                && (int) $rute->id_moda
-                    === (int) $user->id_moda,
+                && $user->id_moda !== null,
             404
         );
 
+        $query = $rute->ruteModa()
+            ->where('id_moda', $user->id_moda);
+
+        if ($kunci) {
+            $query->lockForUpdate();
+        }
+
+        $relasiModa = $query->first();
+
         abort_unless(
-            $rute->grup_status === 'disetujui',
-            403,
-            'Surat CHR hanya dapat dibuat untuk laporan yang sudah disetujui.'
+            $relasiModa
+                && $relasiModa->milikModa($user),
+            404
         );
+
+        if ($wajibDisetujui) {
+            abort_unless(
+                $relasiModa->grup_status === 'disetujui',
+                403,
+                'Surat CHR hanya dapat dibuat setelah laporan disetujui oleh moda terkait.'
+            );
+        }
+
+        abort_unless(
+            $relasiModa->siklus_review >= 1,
+            403,
+            'Siklus review tidak valid. Hubungi administrator.'
+        );
+
+        return $relasiModa;
     }
 
     /*
     |--------------------------------------------------------------------------
-    | PEMERIKSAAN KEPEMILIKAN MODA
+    | PEMERIKSAAN KEPEMILIKAN CHR
     |--------------------------------------------------------------------------
     */
 
@@ -1126,20 +1498,178 @@ class SuratController extends Controller
     ): bool {
         return $user->isModa()
             && $user->id_moda !== null
+            && $pengajuan->id_rute_subsidi_moda !== null
+            && $pengajuan->relasi_moda_valid
             && (int) $pengajuan->id_moda
                 === (int) $user->id_moda;
     }
 
     /*
     |--------------------------------------------------------------------------
-    | PEMBERSIHAN FILE
+    | PROYEKSI DATA LAPORAN SESUAI MODA
     |--------------------------------------------------------------------------
     |
-    | Digunakan untuk membersihkan:
-    | - File baru ketika transaksi gagal.
-    | - File lama setelah berhasil diganti.
-    | - File dokumen draf setelah dihapus.
+    | Clone digunakan agar Blade lama tetap dapat
+    | membaca status dan moda tanpa mengubah data induk.
     |
+    | Model hasil method ini tidak boleh disimpan.
+    |
+    */
+
+    private function tampilanModa(
+        RuteSubsidi $rute,
+        RuteSubsidiModa $relasiModa,
+        bool $lengkap = false
+    ): RuteSubsidi {
+        $relasiModa->loadMissing([
+            'moda',
+            'pengajuanSurat',
+        ]);
+
+        $tampilan = clone $rute;
+
+        $tampilan->setAttribute(
+            'status_pengajuan',
+            $relasiModa->status_pengajuan
+        );
+
+        $tampilan->setAttribute(
+            'id_moda',
+            $relasiModa->id_moda
+        );
+
+        $tampilan->setRelation(
+            'moda',
+            $relasiModa->moda
+        );
+
+        $tampilan->setRelation(
+            'ruteModa',
+            collect([$relasiModa])
+        );
+
+        /*
+        | Relasi pengajuanSurat pada tampilan hanya
+        | mencakup CHR siklus berjalan.
+        */
+
+        $chrAktif = $relasiModa->pengajuanSurat
+            ->filter(
+                fn ($p) =>
+                    $p->siklus_review
+                        === $relasiModa->siklus_review
+            )
+            ->sortByDesc('id_pengajuan_surat')
+            ->values();
+
+        $tampilan->setRelation(
+            'pengajuanSurat',
+            $chrAktif
+        );
+
+        /*
+        | Riwayat verifikasi hanya milik moda terkait.
+        */
+
+        $rute->loadMissing('verifikasi.verifikator');
+
+        $riwayat = $rute->verifikasi
+            ->filter(
+                fn ($v) =>
+                    $v->id_rute_subsidi_moda !== null
+                    && (int) $v->id_rute_subsidi_moda
+                        === (int) $relasiModa->id_rute_subsidi_moda
+            )
+            ->values();
+
+        $tampilan->setRelation(
+            'verifikasi',
+            $riwayat
+        );
+
+        if ($lengkap) {
+            $relasiModa->loadMissing([
+                'tujuanModa.tujuan.kabKota',
+            ]);
+
+            $rute->loadMissing([
+                'tujuan',
+                'detailTujuan',
+                'detailKomoditasTujuan',
+            ]);
+
+            $idDetailTujuan = $relasiModa->tujuanModa
+                ->pluck('id_rute_subsidi_tujuan')
+                ->map(fn ($id) => (int) $id)
+                ->unique()
+                ->values()
+                ->all();
+
+            $detailTujuan = $rute->detailTujuan
+                ->filter(
+                    fn ($t) => in_array(
+                        (int) $t->id_rute_subsidi_tujuan,
+                        $idDetailTujuan,
+                        true
+                    )
+                )
+                ->values();
+
+            $idTujuan = $detailTujuan
+                ->pluck('id_kab_kota_tujuan')
+                ->map(fn ($id) => (int) $id)
+                ->unique()
+                ->values()
+                ->all();
+
+            $tujuan = $rute->tujuan
+                ->filter(
+                    fn ($t) => in_array(
+                        (int) $t->id_kab_kota,
+                        $idTujuan,
+                        true
+                    )
+                )
+                ->values();
+
+            $komoditas = $rute->detailKomoditasTujuan
+                ->filter(
+                    fn ($k) => in_array(
+                        (int) $k->id_kab_kota_tujuan,
+                        $idTujuan,
+                        true
+                    )
+                )
+                ->values();
+
+            $tampilan->setRelation(
+                'tujuan',
+                $tujuan
+            );
+
+            $tampilan->setRelation(
+                'detailTujuan',
+                $detailTujuan
+            );
+
+            $tampilan->setRelation(
+                'tujuanModa',
+                $relasiModa->tujuanModa
+            );
+
+            $tampilan->setRelation(
+                'detailKomoditasTujuan',
+                $komoditas
+            );
+        }
+
+        return $tampilan;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PEMBERSIHAN FILE
+    |--------------------------------------------------------------------------
     */
 
     private function bersihkanBerkas(array $paths): void
@@ -1173,11 +1703,6 @@ class SuratController extends Controller
                     );
                 }
             } catch (\Throwable $e) {
-                /*
-                | Kegagalan pembersihan file dicatat
-                | tanpa mengubah hasil transaksi database.
-                */
-
                 report($e);
             }
         }

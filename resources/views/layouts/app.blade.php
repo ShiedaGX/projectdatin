@@ -117,7 +117,7 @@
                         <path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-7h6v7"/>
                         <circle cx="12" cy="10" r="1"/>
                     </svg>
-                    <span>Data Fasilitas Transportasi</span>
+                    <span>Fasilitas Transportasi</span>
                 </a>
 
             <a href="{{ route('admin.sektor.index') }}"
@@ -129,7 +129,7 @@
                         <path d="M4 7h16M4 12h16M4 17h10"/>
                     </svg>
 
-                    <span>Master Sektor</span>
+                    <span>Sektor dan Komoditas</span>
                 </a>
 
             <a href="{{ route('admin.master-satuan.index') }}"
@@ -142,7 +142,7 @@
                         <path d="M8 9h8M8 13h5M8 16h3"/>
                     </svg>
 
-                    <span>Master Satuan Data</span>
+                    <span>Referensi Satuan Data</span>
                 </a>
 
             <a href="{{ route('admin.user.index') }}"
@@ -155,7 +155,7 @@
                         <path d="M13.5 6.5l4 4"/>
                     </svg>
 
-                    <span>Data User</span>
+                    <span>Manajemen Pengguna</span>
                 </a>
 
             @elseif ($pengguna->isModa())
@@ -184,7 +184,7 @@
                         <path d="M9 16v-5M13 16V8M17 16v-3"/>
                     </svg>
 
-                    <span>Permohonan</span>
+                    <span>Tinjau Permohonan</span>
                 </a>
 
             @endif
@@ -200,7 +200,7 @@
                         <path d="M13.5 6.5l4 4"/>
                     </svg>
 
-                    <span>Surat</span>
+                    <span>Unggah CHR</span>
                 </a>
 
             @endif
@@ -269,7 +269,7 @@
                         <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
                     </svg>
 
-                    <span>Hasil Unggahan</span>
+                    <span>Dokumen Pengajuan</span>
                 </a>
 
             @endif
@@ -285,7 +285,7 @@
                         <path d="M9 16v-5M13 16V8M17 16v-3"/>
                     </svg>
 
-                    <span>Approval</span>
+                    <span>Persetujuan CHR</span>
                 </a>
 
             @endif
@@ -355,7 +355,7 @@
                         <path d="M13.5 6.5l4 4"/>
                     </svg>
 
-                    <span>Input Data</span>
+                    <span>Pengajuan Wilayah</span>
                 </a>
 
             @endif
@@ -511,12 +511,12 @@
                         <path d="M12 11v5M12 8h.01"/>
                     </svg>
 
-                    <span>Ruang kerja INTRAM</span>
+                    <span>Peninjauan INTRAM</span>
 
                 </span>
 
                 <small>
-                    Tinjau Surat CHR dari user moda dan lihat hasil unggahan Pemda.
+                    Lakukan peninjauan CHR dari pengelola moda transportasi dan pemeriksaan dokumen pengajuan Pemda.
                     {{ $menunggu }} surat menunggu peninjauan.
                 </small>
 

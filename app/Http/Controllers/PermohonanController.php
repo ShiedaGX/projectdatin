@@ -6,6 +6,7 @@ use App\Models\DokumenPengajuan;
 use App\Models\KabKota;
 use App\Models\Provinsi;
 use App\Models\RuteSubsidi;
+use App\Models\RuteSubsidiModa;
 use App\Models\VerifikasiPengajuan;
 use App\Support\Paginasi;
 use App\Support\Permohonan;
@@ -86,44 +87,51 @@ class PermohonanController extends Controller
             'menunggu' => 0,
             'disetujui' => 0,
             'revisi' => 0,
-            'ditolak' => 0
+            'ditolak' => 0,
         ];
 
-        $kartu = Permohonan::untukModa($user);
+        $kartu = clone $dasar;
 
-        $this->terapkanPeriode($kartu, $f['periode']);
+        $this->terapkanPeriode(
+            $kartu,
+            $f['periode']
+        );
 
-        $kartu->select(
-            'status_pengajuan',
-            DB::raw('COUNT(*) AS n')
-        )
-            ->groupBy('status_pengajuan')
-            ->get()
-            ->each(function ($r) use (&$hitung) {
-                $grup = StatusPengajuan::grup(
-                    $r->status_pengajuan
-                );
+        foreach (StatusPengajuan::GRUP as $grup => $status) {
+            $hitung[$grup] = Permohonan::filterStatus(
+                clone $kartu,
+                $user,
+                $status
+            )->count();
+        }
 
-                if (isset($hitung[$grup])) {
-                    $hitung[$grup] += (int) $r->n;
-                }
-            });
+        $total = (clone $kartu)->count();
 
         $data = $this->query($user, $f)
             ->paginate($f['per'])
             ->withQueryString();
+
+        $data->getCollection()->transform(
+            fn ($rute) => $this->tampilanModa(
+                $user,
+                $rute
+            )
+        );
 
         $provinsi = Provinsi::whereIn(
             'id_provinsi',
             KabKota::select('id_provinsi')
                 ->whereIn(
                     'id_kab_kota',
-                    RuteSubsidi::select('id_kab_kota_asal')
-                        ->where('id_moda', $user->id_moda ?? 0)
+                    (clone $dasar)
+                        ->select('id_kab_kota_asal')
                 )
         )
             ->orderBy('nama_provinsi')
-            ->get(['id_provinsi', 'nama_provinsi']);
+            ->get([
+                'id_provinsi',
+                'nama_provinsi'
+            ]);
 
         $tanpa = fn (array $kunci) => route(
             'permohonan.index',
@@ -140,7 +148,9 @@ class PermohonanController extends Controller
 
         if ($f['periode']) {
             $chips[] = [
-                'label' => Tanggal::bulanTahun($f['periode']),
+                'label' => Tanggal::bulanTahun(
+                    $f['periode']
+                ),
                 'url' => $tanpa(['periode'])
             ];
         }
@@ -148,15 +158,23 @@ class PermohonanController extends Controller
         if ($f['provinsi']) {
             $chips[] = [
                 'label' => $provinsi
-                    ->firstWhere('id_provinsi', $f['provinsi'])
+                    ->firstWhere(
+                        'id_provinsi',
+                        $f['provinsi']
+                    )
                     ->nama_provinsi ?? 'Provinsi',
+
                 'url' => $tanpa(['provinsi'])
             ];
         }
 
         if ($f['status']) {
             $chips[] = [
-                'label' => StatusPengajuan::LABEL_GRUP[$f['status']],
+                'label' =>
+                    StatusPengajuan::LABEL_GRUP[
+                        $f['status']
+                    ],
+
                 'url' => $tanpa(['status'])
             ];
         }
@@ -171,17 +189,25 @@ class PermohonanController extends Controller
         return view('permohonan.index', [
             'data' => $data,
             'filter' => $f,
-            'kpi' => ['total' => array_sum($hitung)] + $hitung,
+
+            'kpi' => [
+                'total' => $total
+            ] + $hitung,
 
             'labelPeriode' => $f['periode']
-                ? 'Periode ' . Tanggal::bulanTahun($f['periode'])
+                ? 'Periode '
+                    . Tanggal::bulanTahun($f['periode'])
                 : 'Semua periode',
 
             'provinsi' => $provinsi,
-            'statusOpsi' => StatusPengajuan::LABEL_GRUP,
+
+            'statusOpsi' =>
+                StatusPengajuan::LABEL_GRUP,
 
             'periodeOpsi' => $periode->mapWithKeys(
-                fn ($ym) => [$ym => Tanggal::bulanTahun($ym)]
+                fn ($ym) => [
+                    $ym => Tanggal::bulanTahun($ym)
+                ]
             ),
 
             'perOpsi' => self::PER_HALAMAN,
@@ -192,7 +218,8 @@ class PermohonanController extends Controller
                 $data->lastPage()
             ),
 
-            'punyaCakupan' => $user->id_moda !== null,
+            'punyaCakupan' =>
+                $user->id_moda !== null,
         ]);
     }
 
@@ -211,10 +238,11 @@ class PermohonanController extends Controller
             );
         }
 
+        $user = $request->user();
         $rows = [];
 
         $data = $this->query(
-            $request->user(),
+            $user,
             $this->filter($request)
         )
             ->with([
@@ -223,11 +251,19 @@ class PermohonanController extends Controller
             ])
             ->get();
 
-        foreach ($data as $i => $r) {
+        foreach ($data as $i => $laporan) {
+            $r = $this->tampilanModa(
+                $user,
+                $laporan,
+                true
+            );
+
             $rincian = $this->rincianTujuan($r);
 
             $komoditas = collect($rincian['baris'])
-                ->filter(fn ($b) => $b['komoditas'] !== null)
+                ->filter(
+                    fn ($b) => $b['komoditas'] !== null
+                )
                 ->map(function ($b) {
                     $teks = $b['tujuan']
                         . ': '
@@ -235,9 +271,14 @@ class PermohonanController extends Controller
 
                     if ($b['jumlah'] !== null) {
                         $teks .= ' - '
-                            . $this->formatJumlah($b['jumlah'])
+                            . $this->formatJumlah(
+                                $b['jumlah']
+                            )
                             . ' '
-                            . ($b['satuan'] ?? '(satuan belum diketahui)');
+                            . (
+                                $b['satuan']
+                                ?? '(satuan belum diketahui)'
+                            );
                     }
 
                     return $teks;
@@ -247,21 +288,40 @@ class PermohonanController extends Controller
             $rows[] = [
                 $i + 1,
                 $r->nomor_laporan,
-                $r->kabKotaAsal->nama_lengkap,
-                $r->kabKotaAsal->provinsi->nama_provinsi,
-                $r->kabKotaAsal->wilayah->nama_wilayah,
+
+                $r->kabKotaAsal->nama_lengkap ?? '-',
+
+                $r->kabKotaAsal
+                    ->provinsi
+                    ->nama_provinsi ?? '-',
+
+                $r->kabKotaAsal
+                    ->wilayah
+                    ->nama_wilayah ?? '-',
 
                 trim(
-                    $r->tanggal_lengkap . ' ' . $r->jam_pengajuan
+                    $r->tanggal_lengkap
+                    . ' '
+                    . $r->jam_pengajuan
                 ),
 
+                $r->moda->nama_moda ?? '-',
                 $r->label_status_moda,
                 $r->klasifikasi_label,
                 $r->keterangan_pemda,
                 $r->potensi_ringkas,
-                implode(', ', $r->sektor_terdeteksi),
-                implode(', ', $r->tujuan_daftar),
-                $r->jumlah_tujuan,
+
+                implode(
+                    ', ',
+                    $r->sektor_terdeteksi
+                ),
+
+                $r->tujuan
+                    ->pluck('nama_lengkap')
+                    ->implode(', '),
+
+                $r->tujuan->count(),
+
                 $komoditas ?: '-',
             ];
         }
@@ -274,7 +334,8 @@ class PermohonanController extends Controller
                 'Provinsi',
                 'Wilayah',
                 'Tanggal Pengajuan',
-                'Status',
+                'Moda Transportasi',
+                'Status Moda',
                 'Klasifikasi Wilayah',
                 'Keterangan Daerah',
                 'Potensi Unggulan Daerah',
@@ -286,14 +347,17 @@ class PermohonanController extends Controller
             $rows,
             'Permohonan',
             [
-                6, 18, 34, 24, 18, 30, 24,
-                22, 40, 60, 36, 50, 14, 100
+                6, 18, 34, 24, 18,
+                30, 22, 24, 22, 40,
+                60, 36, 50, 14, 100
             ]
         );
 
         return response()->download(
             $path,
-            'permohonan-' . now()->format('Ymd-His') . '.xlsx',
+            'permohonan-'
+                . now()->format('Ymd-His')
+                . '.xlsx',
             [
                 'Content-Type' =>
                     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -307,9 +371,13 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function exportDetail(Request $request, RuteSubsidi $rute)
-    {
-        $this->pastikanMilik($request->user(), $rute);
+    public function exportDetail(
+        Request $request,
+        RuteSubsidi $rute
+    ) {
+        $user = $request->user();
+
+        $this->pastikanMilik($user, $rute);
 
         if (!class_exists(\ZipArchive::class)) {
             return back()->with(
@@ -322,12 +390,17 @@ class PermohonanController extends Controller
             'pemda.user',
             'kabKotaAsal.provinsi',
             'kabKotaAsal.wilayah',
-            'moda',
             'dokumen',
             'verifikasi.verifikator',
             'tujuan',
             'detailKomoditasTujuan'
         ]);
+
+        $rute = $this->tampilanModa(
+            $user,
+            $rute,
+            true
+        );
 
         $p = $rute->pemda;
         $k = $rute->kabKotaAsal;
@@ -338,11 +411,9 @@ class PermohonanController extends Controller
         $baris = [];
         $tebal = [];
 
-        /*
-        | Menambahkan judul bagian.
-        */
-
-        $bagian = function (string $judul) use (&$baris, &$tebal) {
+        $bagian = function (
+            string $judul
+        ) use (&$baris, &$tebal) {
             if ($baris) {
                 $baris[] = [];
             }
@@ -351,38 +422,42 @@ class PermohonanController extends Controller
             $baris[] = [$judul];
         };
 
-        /*
-        | Menambahkan informasi berbentuk label dan nilai.
-        */
-
-        $isi = function (string $label, $nilai) use (&$baris) {
+        $isi = function (
+            string $label,
+            $nilai
+        ) use (&$baris) {
             $baris[] = [$label, $nilai];
         };
 
-        /*
-        | Menambahkan header tabel.
-        */
-
-        $headerTabel = function (array $kolom) use (&$baris, &$tebal) {
+        $headerTabel = function (
+            array $kolom
+        ) use (&$baris, &$tebal) {
             $tebal[] = count($baris);
             $baris[] = $kolom;
         };
 
         /*
-        |--------------------------------------------------------------------------
         | INFORMASI LAPORAN
-        |--------------------------------------------------------------------------
         */
 
         $bagian('LAPORAN');
 
-        $isi('Nomor laporan', $rute->nomor_laporan);
-        $isi('Status', $rute->label_status_moda);
+        $isi(
+            'Nomor laporan',
+            $rute->nomor_laporan
+        );
+
+        $isi(
+            'Status moda',
+            $rute->label_status_moda
+        );
 
         $isi(
             'Tanggal pengajuan',
             trim(
-                $rute->tanggal_lengkap . ' ' . $rute->jam_pengajuan
+                $rute->tanggal_lengkap
+                . ' '
+                . $rute->jam_pengajuan
             )
         );
 
@@ -392,9 +467,7 @@ class PermohonanController extends Controller
         );
 
         /*
-        |--------------------------------------------------------------------------
         | INFORMASI PEMOHON
-        |--------------------------------------------------------------------------
         */
 
         $bagian('PEMOHON');
@@ -402,16 +475,24 @@ class PermohonanController extends Controller
         $isi(
             'Instansi',
             $pengaju?->instansi
-                ?: ('Pemerintah Daerah ' . $k->nama_lengkap)
+                ?: (
+                    'Pemerintah Daerah '
+                    . ($k->nama_lengkap ?? '-')
+                )
         );
 
-        $isi('Nama pengaju', $pengaju?->full_name ?? '-');
-        $isi('Email pengaju', $pengaju?->email ?? '-');
+        $isi(
+            'Nama pengaju',
+            $pengaju?->full_name ?? '-'
+        );
+
+        $isi(
+            'Email pengaju',
+            $pengaju?->email ?? '-'
+        );
 
         /*
-        |--------------------------------------------------------------------------
         | INFORMASI WILAYAH
-        |--------------------------------------------------------------------------
         */
 
         $bagian('WILAYAH');
@@ -423,7 +504,7 @@ class PermohonanController extends Controller
 
         $isi(
             'Kabupaten / Kota',
-            $k->nama_lengkap
+            $k->nama_lengkap ?? '-'
         );
 
         $isi(
@@ -432,9 +513,7 @@ class PermohonanController extends Controller
         );
 
         /*
-        |--------------------------------------------------------------------------
         | DATA PENGAJUAN PEMDA
-        |--------------------------------------------------------------------------
         */
 
         $bagian('DATA YANG DIINPUT PEMDA');
@@ -456,20 +535,19 @@ class PermohonanController extends Controller
 
         $isi(
             'Sektor potensi',
-            implode(', ', $rute->sektor_terdeteksi) ?: '-'
+            implode(
+                ', ',
+                $rute->sektor_terdeteksi
+            ) ?: '-'
         );
 
         $isi(
-            'Jumlah tujuan',
-            $rute->tujuan->isNotEmpty()
-                ? $rute->tujuan->count()
-                : ($rute->jumlah_tujuan ?? '-')
+            'Jumlah tujuan sesuai moda',
+            $rute->tujuan->count()
         );
 
         /*
-        |--------------------------------------------------------------------------
-        | RINCIAN KOMODITAS PER TUJUAN
-        |--------------------------------------------------------------------------
+        | RINCIAN KOMODITAS
         */
 
         $bagian('RUTE TUJUAN DAN RINCIAN KOMODITAS');
@@ -495,25 +573,21 @@ class PermohonanController extends Controller
                     $b['jumlah'],
 
                     $b['komoditas'] !== null
-                        ? ($b['satuan'] ?? 'Satuan belum diketahui')
+                        ? (
+                            $b['satuan']
+                            ?? 'Satuan belum diketahui'
+                        )
                         : '-',
                 ];
             }
         } else {
-            $isi(
-                'Kebutuhan konektivitas / rute tujuan',
-                $rute->kebutuhan_konektivitas ?: '-'
-            );
+            $baris[] = [
+                'Belum ada tujuan sesuai moda ini.'
+            ];
         }
 
         /*
-        |--------------------------------------------------------------------------
         | RINGKASAN TOTAL KOMODITAS
-        |--------------------------------------------------------------------------
-        |
-        | Total dipisahkan berdasarkan nama komoditas dan satuan.
-        | Data dengan satuan yang belum diketahui tidak dijumlahkan.
-        |
         */
 
         $bagian('RINGKASAN TOTAL KOMODITAS');
@@ -546,21 +620,20 @@ class PermohonanController extends Controller
 
         $baris[] = [
             'Catatan',
-            'Total merupakan penjumlahan rincian komoditas per tujuan dalam laporan ini, bukan estimasi produksi unik daerah.'
+            'Total merupakan penjumlahan komoditas pada tujuan sesuai moda ini. Jumlah antar moda tidak boleh dijumlahkan kembali karena satu tujuan dapat memiliki beberapa moda.'
         ];
 
         if ($rincian['jumlah_tidak_lengkap'] > 0) {
             $baris[] = [
                 'Data tidak lengkap',
+
                 $rincian['jumlah_tidak_lengkap']
                     . ' rincian komoditas tidak dimasukkan ke total karena jumlah atau satuannya belum diketahui.'
             ];
         }
 
         /*
-        |--------------------------------------------------------------------------
         | DOKUMEN SURAT
-        |--------------------------------------------------------------------------
         */
 
         $bagian('DOKUMEN SURAT');
@@ -569,25 +642,29 @@ class PermohonanController extends Controller
             $isi(
                 $d->jenis_dokumen,
 
-                ($d->nomor_surat
-                    ? 'No. ' . $d->nomor_surat . ' | '
-                    : '')
+                (
+                    $d->nomor_surat
+                        ? 'No. '
+                            . $d->nomor_surat
+                            . ' | '
+                        : ''
+                )
 
                 . $d->nama_file
                 . ' ('
-                . ($this->ukuran($d->path_file)
-                    ?? 'berkas tidak ditemukan')
+                . (
+                    $this->ukuran($d->path_file)
+                    ?? 'berkas tidak ditemukan'
+                )
                 . ')'
             );
         }
 
         /*
-        |--------------------------------------------------------------------------
         | RIWAYAT PENINJAUAN
-        |--------------------------------------------------------------------------
         */
 
-        $bagian('RIWAYAT PENINJAUAN');
+        $bagian('RIWAYAT PENINJAUAN MODA');
 
         $isi(
             'Laporan diajukan',
@@ -601,7 +678,8 @@ class PermohonanController extends Controller
         );
 
         foreach (
-            $rute->verifikasi->sortBy('id_verifikasi_pengajuan')
+            $rute->verifikasi
+                ->sortBy('id_verifikasi_pengajuan')
             as $v
         ) {
             $isi(
@@ -612,21 +690,22 @@ class PermohonanController extends Controller
                 'Oleh '
                     . ($v->verifikator->full_name ?? '-')
                     . ', '
-                    . Tanggal::panjang($v->tanggal_verifikasi)
+                    . Tanggal::panjang(
+                        $v->tanggal_verifikasi
+                    )
                     . ' '
-                    . Tanggal::jam($v->tanggal_verifikasi)
+                    . Tanggal::jam(
+                        $v->tanggal_verifikasi
+                    )
 
-                    . ($v->catatan_verifikasi
-                        ? ' | Catatan: ' . $v->catatan_verifikasi
-                        : '')
+                    . (
+                        $v->catatan_verifikasi
+                            ? ' | Catatan: '
+                                . $v->catatan_verifikasi
+                            : ''
+                    )
             );
         }
-
-        /*
-        |--------------------------------------------------------------------------
-        | GENERATE FILE EXCEL
-        |--------------------------------------------------------------------------
-        */
 
         $path = XlsxExporter::buat(
             ['Data', 'Isi', '', '', ''],
@@ -638,7 +717,10 @@ class PermohonanController extends Controller
 
         return response()->download(
             $path,
-            $rute->nomor_laporan . '.xlsx',
+            $rute->nomor_laporan
+                . '-moda-'
+                . $user->id_moda
+                . '.xlsx',
             [
                 'Content-Type' =>
                     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -652,20 +734,37 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function show(Request $request, RuteSubsidi $rute)
-    {
-        $this->pastikanMilik($request->user(), $rute);
+    public function show(
+        Request $request,
+        RuteSubsidi $rute
+    ) {
+        $user = $request->user();
 
-        $rute->load(
+        $this->pastikanMilik($user, $rute);
+
+        $rute->load([
             'pemda.user.role',
             'kabKotaAsal.provinsi',
             'kabKotaAsal.wilayah',
-            'moda',
             'tujuan',
             'detailKomoditasTujuan',
             'dokumen',
             'verifikasi.verifikator',
-            'rekomendasi'
+        ]);
+
+        $relasiModa = Permohonan::modaLaporan(
+            $user,
+            $rute
+        );
+
+        $rekomendasiAktif = $rute->srt_aktif;
+
+        $statusInduk = $rute->status_pengajuan;
+
+        $rute = $this->tampilanModa(
+            $user,
+            $rute,
+            true
         );
 
         $riwayat = $rute->verifikasi
@@ -675,20 +774,30 @@ class PermohonanController extends Controller
         return view('permohonan.review', [
             'rute' => $rute,
             'pemda' => $rute->pemda,
-            'pengaju' => $rute->pemda->user,
+            'pengaju' => $rute->pemda?->user,
 
-            'berkas' => $rute->dokumen->map(fn ($d) => [
-                'model' => $d,
+            'relasiModa' => $relasiModa,
+            'statusInduk' => $statusInduk,
 
-                'jenis' => strtoupper(
-                    pathinfo(
-                        $d->nama_file,
-                        PATHINFO_EXTENSION
-                    )
-                ),
+            'rekomendasiAktif' =>
+                $rekomendasiAktif,
 
-                'ukuran' => $this->ukuran($d->path_file),
-            ]),
+            'berkas' => $rute->dokumen->map(
+                fn ($d) => [
+                    'model' => $d,
+
+                    'jenis' => strtoupper(
+                        pathinfo(
+                            $d->nama_file,
+                            PATHINFO_EXTENSION
+                        )
+                    ),
+
+                    'ukuran' => $this->ukuran(
+                        $d->path_file
+                    ),
+                ]
+            ),
 
             'riwayat' => $riwayat,
             'terakhir' => $riwayat->last(),
@@ -700,10 +809,18 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     | KEPUTUSAN MODA
     |--------------------------------------------------------------------------
+    |
+    | Keputusan hanya memperbarui relasi moda pengguna.
+    |
+    | Laporan induk dihitung kembali berdasarkan status
+    | seluruh moda yang terhubung.
+    |
     */
 
-    public function keputusan(Request $request, RuteSubsidi $rute)
-    {
+    public function keputusan(
+        Request $request,
+        RuteSubsidi $rute
+    ) {
         $user = $request->user();
 
         $this->pastikanMilik($user, $rute);
@@ -711,7 +828,9 @@ class PermohonanController extends Controller
         $data = $request->validate([
             'keputusan' => [
                 'required',
-                Rule::in(array_keys(self::KEPUTUSAN))
+                Rule::in(
+                    array_keys(self::KEPUTUSAN)
+                )
             ],
 
             'catatan' => [
@@ -726,13 +845,21 @@ class PermohonanController extends Controller
             ],
 
             'periksa.*' => [
-                Rule::in(array_keys(self::CHECKLIST))
+                'string',
+                Rule::in(
+                    array_keys(self::CHECKLIST)
+                )
             ],
 
         ], [
-            'keputusan.required' => 'Pilih keputusan terlebih dahulu.',
-            'keputusan.in' => 'Keputusan tidak valid.',
-            'catatan.max' => 'Catatan maksimal :max karakter.',
+            'keputusan.required' =>
+                'Pilih keputusan terlebih dahulu.',
+
+            'keputusan.in' =>
+                'Keputusan tidak valid.',
+
+            'catatan.max' =>
+                'Catatan maksimal :max karakter.',
         ]);
 
         $catatan = trim(
@@ -757,8 +884,9 @@ class PermohonanController extends Controller
 
         if (
             $data['keputusan'] === 'setuju'
-            && count(array_unique($data['periksa'] ?? []))
-                < count(self::CHECKLIST)
+            && count(
+                array_unique($data['periksa'] ?? [])
+            ) < count(self::CHECKLIST)
         ) {
             return back()
                 ->withInput()
@@ -768,7 +896,9 @@ class PermohonanController extends Controller
                 ]);
         }
 
-        $putusan = self::KEPUTUSAN[$data['keputusan']];
+        $putusan = self::KEPUTUSAN[
+            $data['keputusan']
+        ];
 
         DB::transaction(function () use (
             $rute,
@@ -776,43 +906,120 @@ class PermohonanController extends Controller
             $putusan,
             $catatan
         ) {
-            $baru = RuteSubsidi::where(
+            /*
+            | Kunci laporan induk terlebih dahulu.
+            |
+            | Seluruh keputusan moda pada laporan yang
+            | sama akan diproses secara bergantian.
+            */
+
+            $induk = RuteSubsidi::where(
                 'id_rute_subsidi',
                 $rute->id_rute_subsidi
             )
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Periksa ulang cakupan moda setelah baris dikunci.
-            $this->pastikanMilik($user, $baru);
+            $this->pastikanMilik(
+                $user,
+                $induk
+            );
+
+            /*
+            | Kunci seluruh relasi moda laporan.
+            */
+
+            $daftarModa = $induk->ruteModa()
+                ->orderBy('id_rute_subsidi_moda')
+                ->lockForUpdate()
+                ->get();
+
+            $relasi = $daftarModa->first(
+                fn ($m) =>
+                    (int) $m->id_moda
+                    === (int) $user->id_moda
+            );
+
+            abort_unless($relasi, 404);
+
+            /*
+            | Periksa status moda, bukan status induk.
+            */
 
             if (
                 StatusPengajuan::grup(
-                    $baru->status_pengajuan
+                    $relasi->status_pengajuan
                 ) !== 'menunggu'
             ) {
                 throw ValidationException::withMessages([
                     'keputusan' =>
-                        'Laporan ini sudah ditinjau dan keputusannya tidak dapat diubah.'
+                        'Pengajuan untuk moda ini sudah ditinjau dan keputusannya tidak dapat diubah.'
                 ]);
             }
 
-            $baru->update([
-                'status_pengajuan' => $putusan['status']
+            /*
+            | Perbarui moda pengguna saja.
+            */
+
+            $relasi->update([
+                'status_pengajuan' =>
+                    $putusan['status']
             ]);
 
-            VerifikasiPengajuan::create([
-                'id_rute_subsidi' => $baru->id_rute_subsidi,
-                'id_user' => $user->id_user,
-                'tahap_verifikasi' => StatusPengajuan::TAHAP_MODA,
-                'status_verifikasi' => $putusan['hasil'],
+            /*
+            | Catat riwayat berdasarkan relasi moda.
+            */
 
-                'catatan_verifikasi' => $catatan !== ''
-                    ? $catatan
-                    : null,
+            VerifikasiPengajuan::create([
+                'id_rute_subsidi' =>
+                    $induk->id_rute_subsidi,
+
+                'id_rute_subsidi_moda' =>
+                    $relasi->id_rute_subsidi_moda,
+
+                'id_user' =>
+                    $user->id_user,
+
+                'tahap_verifikasi' =>
+                    StatusPengajuan::TAHAP_MODA,
+
+                'status_verifikasi' =>
+                    $putusan['hasil'],
+
+                'catatan_verifikasi' =>
+                    $catatan !== ''
+                        ? $catatan
+                        : null,
 
                 'tanggal_verifikasi' => now(),
             ]);
+
+            /*
+            | Sinkronisasi status laporan induk.
+            */
+
+            $statusInduk = $this->hitungStatusInduk(
+                $daftarModa
+            );
+
+            $induk->update([
+                'status_pengajuan' => $statusInduk
+            ]);
+
+            /*
+            | Jika laporan belum final, SRT lama
+            | tidak boleh dianggap aktif.
+            */
+
+            if (
+                $statusInduk
+                !== StatusPengajuan::FINAL
+            ) {
+                $induk->rekomendasiAktif()
+                    ->update([
+                        'is_aktif' => false
+                    ]);
+            }
         });
 
         return redirect()
@@ -821,10 +1028,220 @@ class PermohonanController extends Controller
                 'success',
                 'Laporan '
                     . $rute->nomor_laporan
-                    . ' '
+                    . ' untuk moda Anda berhasil '
                     . $putusan['pesan']
                     . '.'
             );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | HITUNG STATUS LAPORAN INDUK
+    |--------------------------------------------------------------------------
+    |
+    | Urutan prioritas:
+    |
+    | 1. Ditolak.
+    | 2. Perlu Revisi.
+    | 3. Menunggu Persetujuan.
+    | 4. Verifikasi 1.
+    | 5. Verifikasi 2.
+    |
+    | Verifikasi Final hanya ditetapkan melalui
+    | proses penerbitan SRT oleh INTRAM.
+    |
+    */
+
+    private function hitungStatusInduk(
+        $daftarModa
+    ): string {
+        if ($daftarModa->isEmpty()) {
+            return StatusPengajuan::MENUNGGU;
+        }
+
+        $status = $daftarModa
+            ->pluck('status_pengajuan')
+            ->map(
+                fn ($s) =>
+                    StatusPengajuan::normalisasi($s)
+            );
+
+        if (
+            $status->contains(
+                StatusPengajuan::DITOLAK
+            )
+        ) {
+            return StatusPengajuan::DITOLAK;
+        }
+
+        if (
+            $status->contains(
+                StatusPengajuan::REVISI
+            )
+        ) {
+            return StatusPengajuan::REVISI;
+        }
+
+        if (
+            $status->contains(
+                StatusPengajuan::MENUNGGU
+            )
+        ) {
+            return StatusPengajuan::MENUNGGU;
+        }
+
+        $semuaDisetujui = $status->every(
+            fn ($s) =>
+                StatusPengajuan::grup($s)
+                === 'disetujui'
+        );
+
+        if (!$semuaDisetujui) {
+            return StatusPengajuan::MENUNGGU;
+        }
+
+        $semuaV2 = $status->every(
+            fn ($s) => in_array(
+                $s,
+                [
+                    StatusPengajuan::V2,
+                    StatusPengajuan::FINAL,
+                ],
+                true
+            )
+        );
+
+        if ($semuaV2) {
+            return StatusPengajuan::V2;
+        }
+
+        return StatusPengajuan::V1;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | DATA TAMPILAN KHUSUS MODA
+    |--------------------------------------------------------------------------
+    |
+    | Model disalin hanya untuk kebutuhan tampilan.
+    |
+    | Status, moda, tujuan, dan riwayat pada salinan
+    | disesuaikan dengan cakupan akun pengguna.
+    |
+    | Salinan ini TIDAK BOLEH disimpan ke database.
+    |
+    */
+
+    private function tampilanModa(
+        $user,
+        RuteSubsidi $rute,
+        bool $lengkap = false
+    ): RuteSubsidi {
+        $relasi = Permohonan::modaLaporan(
+            $user,
+            $rute
+        );
+
+        abort_unless($relasi, 404);
+
+        $relasi->loadMissing('moda');
+
+        $tampilan = clone $rute;
+
+        /*
+        | Menyesuaikan accessor status lama agar
+        | Blade yang sudah ada tetap berfungsi.
+        */
+
+        $tampilan->setAttribute(
+            'status_pengajuan',
+            $relasi->status_pengajuan
+        );
+
+        $tampilan->setAttribute(
+            'id_moda',
+            $relasi->id_moda
+        );
+
+        $tampilan->setRelation(
+            'moda',
+            $relasi->moda
+        );
+
+        if (!$lengkap) {
+            return $tampilan;
+        }
+
+        /*
+        | Ambil ID tujuan yang dimiliki moda ini.
+        */
+
+        $idTujuan = Permohonan::tujuanModa(
+            $user,
+            $rute
+        )
+            ->pluck('id_kab_kota_tujuan')
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+
+        $rute->loadMissing([
+            'tujuan',
+            'detailKomoditasTujuan',
+            'verifikasi.verifikator',
+        ]);
+
+        /*
+        | Pertahankan model KabKota dan pivot lama
+        | agar partial Blade tidak perlu didesain ulang.
+        */
+
+        $tujuan = $rute->tujuan
+            ->filter(
+                fn ($t) => in_array(
+                    (int) $t->id_kab_kota,
+                    $idTujuan,
+                    true
+                )
+            )
+            ->values();
+
+        $komoditas = $rute->detailKomoditasTujuan
+            ->filter(
+                fn ($k) => in_array(
+                    (int) $k->id_kab_kota_tujuan,
+                    $idTujuan,
+                    true
+                )
+            )
+            ->values();
+
+        $riwayat = $rute->verifikasi
+            ->filter(
+                fn ($v) =>
+                    $v->id_rute_subsidi_moda !== null
+                    && (int) $v->id_rute_subsidi_moda
+                        === (int) $relasi->id_rute_subsidi_moda
+            )
+            ->values();
+
+        $tampilan->setRelation(
+            'tujuan',
+            $tujuan
+        );
+
+        $tampilan->setRelation(
+            'detailKomoditasTujuan',
+            $komoditas
+        );
+
+        $tampilan->setRelation(
+            'verifikasi',
+            $riwayat
+        );
+
+        return $tampilan;
     }
 
     /*
@@ -838,7 +1255,10 @@ class PermohonanController extends Controller
         RuteSubsidi $rute,
         DokumenPengajuan $dokumen
     ) {
-        $this->pastikanMilik($request->user(), $rute);
+        $this->pastikanMilik(
+            $request->user(),
+            $rute
+        );
 
         abort_unless(
             (int) $dokumen->id_rute_subsidi
@@ -847,7 +1267,8 @@ class PermohonanController extends Controller
         );
 
         abort_unless(
-            Storage::disk('local')->exists($dokumen->path_file),
+            Storage::disk('local')
+                ->exists($dokumen->path_file),
             404
         );
 
@@ -866,23 +1287,18 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     | RINCIAN KOMODITAS PER TUJUAN
     |--------------------------------------------------------------------------
-    |
-    | Prioritas:
-    | 1. Struktur baru rute_subsidi_tujuan_komoditas.
-    | 2. Pivot lama jika belum ada rincian baru untuk tujuan tersebut.
-    |
-    | Satuan data lama tidak diasumsikan sebagai Ton.
-    |
     */
 
-    private function rincianTujuan(RuteSubsidi $rute): array
-    {
+    private function rincianTujuan(
+        RuteSubsidi $rute
+    ): array {
         $rute->loadMissing([
             'tujuan',
             'detailKomoditasTujuan'
         ]);
 
-        $komPerTujuan = $rute->detailKomoditasTujuan
+        $komPerTujuan = $rute
+            ->detailKomoditasTujuan
             ->groupBy('id_kab_kota_tujuan');
 
         $baris = [];
@@ -899,30 +1315,29 @@ class PermohonanController extends Controller
             );
 
             /*
-            | Gunakan pivot lama hanya apabila belum ada
-            | detail komoditas baru untuk tujuan tersebut.
+            | Fallback komoditas laporan lama.
             */
 
             if ($daftarKomoditas->isEmpty()) {
                 $namaLama = trim(
-                    (string) ($tujuan->pivot->komoditas ?? '')
+                    (string) (
+                        $tujuan->pivot->komoditas ?? ''
+                    )
                 );
 
                 if ($namaLama !== '') {
                     $daftarKomoditas = collect([
                         (object) [
                             'nama_komoditas' => $namaLama,
-                            'jumlah' => $tujuan->pivot->berat,
+
+                            'jumlah' =>
+                                $tujuan->pivot->berat,
+
                             'satuan_data' => null,
                         ]
                     ]);
                 }
             }
-
-            /*
-            | Tetap tampilkan daerah tujuan meskipun belum
-            | memiliki rincian komoditas.
-            */
 
             if ($daftarKomoditas->isEmpty()) {
                 $baris[] = [
@@ -951,16 +1366,19 @@ class PermohonanController extends Controller
                 );
 
                 $sektor = $namaKomoditas !== ''
-                    ? Sektor::dariKomoditas($namaKomoditas)
+                    ? Sektor::dariKomoditas(
+                        $namaKomoditas
+                    )
                     : [];
 
                 $baris[] = [
                     'id_tujuan' => $idTujuan,
                     'tujuan' => $namaTujuan,
 
-                    'komoditas' => $namaKomoditas !== ''
-                        ? $namaKomoditas
-                        : null,
+                    'komoditas' =>
+                        $namaKomoditas !== ''
+                            ? $namaKomoditas
+                            : null,
 
                     'sektor' => is_array($sektor)
                         ? $sektor
@@ -976,9 +1394,7 @@ class PermohonanController extends Controller
         }
 
         /*
-        |--------------------------------------------------------------------------
-        | HITUNG RINGKASAN KOMODITAS
-        |--------------------------------------------------------------------------
+        | Ringkasan komoditas berdasarkan nama dan satuan.
         */
 
         $kelompok = [];
@@ -1012,7 +1428,8 @@ class PermohonanController extends Controller
                 ];
             }
 
-            $kelompok[$kunci]['total'] += $b['jumlah'];
+            $kelompok[$kunci]['total'] +=
+                $b['jumlah'];
 
             $kelompok[$kunci]['tujuan'][
                 $b['id_tujuan']
@@ -1032,14 +1449,19 @@ class PermohonanController extends Controller
                         $item['tujuan']
                     ),
 
-                    'jumlah_rincian' => $item['jumlah_rincian'],
+                    'jumlah_rincian' =>
+                        $item['jumlah_rincian'],
                 ];
             })
             ->sortBy(
                 fn ($item) =>
-                    $this->normalisasi($item['komoditas'])
+                    $this->normalisasi(
+                        $item['komoditas']
+                    )
                     . '|'
-                    . $this->normalisasi($item['satuan'])
+                    . $this->normalisasi(
+                        $item['satuan']
+                    )
             )
             ->values()
             ->all();
@@ -1047,7 +1469,9 @@ class PermohonanController extends Controller
         return [
             'baris' => $baris,
             'ringkasan' => $ringkasan,
-            'jumlah_tidak_lengkap' => $jumlahTidakLengkap,
+
+            'jumlah_tidak_lengkap' =>
+                $jumlahTidakLengkap,
         ];
     }
 
@@ -1057,8 +1481,9 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function jumlahValid($jumlah): ?float
-    {
+    private function jumlahValid(
+        $jumlah
+    ): ?float {
         if (
             $jumlah === null
             || trim((string) $jumlah) === ''
@@ -1074,21 +1499,32 @@ class PermohonanController extends Controller
             : null;
     }
 
-    private function formatJumlah($jumlah): string
-    {
+    private function formatJumlah(
+        $jumlah
+    ): string {
         return rtrim(
             rtrim(
-                number_format((float) $jumlah, 2, ',', '.'),
+                number_format(
+                    (float) $jumlah,
+                    2,
+                    ',',
+                    '.'
+                ),
                 '0'
             ),
             ','
         );
     }
 
-    private function normalisasi(string $nilai): string
-    {
+    private function normalisasi(
+        string $nilai
+    ): string {
         return mb_strtolower(
-            preg_replace('/\s+/u', ' ', trim($nilai))
+            preg_replace(
+                '/\s+/u',
+                ' ',
+                trim($nilai)
+            )
         );
     }
 
@@ -1098,11 +1534,17 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function pastikanMilik($user, RuteSubsidi $rute): void
-    {
+    private function pastikanMilik(
+        $user,
+        RuteSubsidi $rute
+    ): void {
         abort_unless(
-            $user->id_moda !== null
-            && (int) $rute->id_moda === (int) $user->id_moda,
+            $user !== null
+            && $user->id_moda !== null
+            && Permohonan::memilikiLaporan(
+                $user,
+                $rute
+            ),
             404
         );
     }
@@ -1113,11 +1555,23 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function filter(Request $r): array
-    {
-        $prov = (string) $r->query('provinsi', '');
-        $status = (string) $r->query('status', '');
-        $periode = (string) $r->query('periode', '');
+    private function filter(
+        Request $r
+    ): array {
+        $prov = (string) $r->query(
+            'provinsi',
+            ''
+        );
+
+        $status = (string) $r->query(
+            'status',
+            ''
+        );
+
+        $periode = (string) $r->query(
+            'periode',
+            ''
+        );
 
         $per = (int) $r->query(
             'per',
@@ -1125,7 +1579,9 @@ class PermohonanController extends Controller
         );
 
         return [
-            'q' => trim((string) $r->query('q', '')),
+            'q' => trim(
+                (string) $r->query('q', '')
+            ),
 
             'provinsi' => ctype_digit($prov)
                 ? (int) $prov
@@ -1145,9 +1601,10 @@ class PermohonanController extends Controller
                 ? $periode
                 : null,
 
-            'urut' => $r->query('urut') === 'terlama'
-                ? 'terlama'
-                : 'terbaru',
+            'urut' =>
+                $r->query('urut') === 'terlama'
+                    ? 'terlama'
+                    : 'terbaru',
 
             'per' => in_array(
                 $per,
@@ -1182,67 +1639,72 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function query($user, array $f)
-    {
-        $q = Permohonan::untukModa($user)->with(
-            'kabKotaAsal.provinsi',
-            'kabKotaAsal.wilayah',
-            'pemda.user'
-        );
+    private function query(
+        $user,
+        array $f
+    ) {
+        $q = Permohonan::untukModa($user)
+            ->with([
+                'kabKotaAsal.provinsi',
+                'kabKotaAsal.wilayah',
+                'pemda.user',
+            ]);
 
         if ($f['q'] !== '') {
             $like = '%'
                 . addcslashes($f['q'], '\\%_')
                 . '%';
 
-            $q->where(function ($w) use ($f, $like) {
-                $w->whereHas(
-                    'kabKotaAsal',
-                    function ($k) use ($like) {
-                        $k->where(
-                            'nama_kab_kota',
-                            'like',
-                            $like
-                        )
-                            ->orWhereHas(
-                                'provinsi',
-                                fn ($p) => $p->where(
-                                    'nama_provinsi',
-                                    'like',
-                                    $like
-                                )
-                            );
-                    }
-                )
-                    ->orWhereHas(
-                        'pemda.user',
-                        function ($u) use ($like) {
-                            $u->where(
-                                'instansi',
+            $q->where(
+                function ($w) use ($f, $like) {
+                    $w->whereHas(
+                        'kabKotaAsal',
+                        function ($k) use ($like) {
+                            $k->where(
+                                'nama_kab_kota',
                                 'like',
                                 $like
                             )
-                                ->orWhere(
-                                    'full_name',
-                                    'like',
-                                    $like
+                                ->orWhereHas(
+                                    'provinsi',
+                                    fn ($p) => $p->where(
+                                        'nama_provinsi',
+                                        'like',
+                                        $like
+                                    )
                                 );
                         }
-                    );
-
-                if (
-                    preg_match(
-                        '/^(?:LP-?)?(?:\d{4}-?)?(\d{1,9})$/i',
-                        $f['q'],
-                        $m
                     )
-                ) {
-                    $w->orWhere(
-                        'id_rute_subsidi',
-                        (int) $m[1]
-                    );
+                        ->orWhereHas(
+                            'pemda.user',
+                            function ($u) use ($like) {
+                                $u->where(
+                                    'instansi',
+                                    'like',
+                                    $like
+                                )
+                                    ->orWhere(
+                                        'full_name',
+                                        'like',
+                                        $like
+                                    );
+                            }
+                        );
+
+                    if (
+                        preg_match(
+                            '/^(?:LP-?)?(?:\d{4}-?)?(\d{1,9})$/i',
+                            $f['q'],
+                            $m
+                        )
+                    ) {
+                        $w->orWhere(
+                            'id_rute_subsidi',
+                            (int) $m[1]
+                        );
+                    }
                 }
-            });
+            );
         }
 
         if ($f['provinsi']) {
@@ -1255,14 +1717,24 @@ class PermohonanController extends Controller
             );
         }
 
+        /*
+        | Filter status berdasarkan moda pengguna.
+        */
+
         if ($f['status']) {
-            $q->whereIn(
-                'status_pengajuan',
-                StatusPengajuan::GRUP[$f['status']]
+            Permohonan::filterStatus(
+                $q,
+                $user,
+                StatusPengajuan::GRUP[
+                    $f['status']
+                ]
             );
         }
 
-        $this->terapkanPeriode($q, $f['periode']);
+        $this->terapkanPeriode(
+            $q,
+            $f['periode']
+        );
 
         $arah = $f['urut'] === 'terlama'
             ? 'asc'
@@ -1279,8 +1751,9 @@ class PermohonanController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function ukuran(string $path): ?string
-    {
+    private function ukuran(
+        string $path
+    ): ?string {
         $disk = Storage::disk('local');
 
         if (!$disk->exists($path)) {

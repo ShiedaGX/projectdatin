@@ -1,0 +1,12 @@
+{
+    "source":  "Natural Earth 1:10m Land",
+    "repositoryVersion":  "v5.1.2",
+    "sourceUrl":  "https://github.com/nvkelso/natural-earth-vector",
+    "sourceSha256":  "1AC90796408BC6AD6911D69448485D3C4DBF2190370080368A09976E1C9F7416",
+    "derivedSha256":  "D385104DB01FC3EE3A7543CB3BEF9BE0431AEB347F6F6BB0E84BEAF3A7F67B95",
+    "polygons":  633,
+    "points":  122252,
+    "purpose":  "Identifikasi poligon daratan",
+    "routingReady":  false,
+    "crossingDetermined":  false
+}

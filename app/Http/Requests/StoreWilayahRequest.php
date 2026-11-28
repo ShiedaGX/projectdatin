@@ -11,14 +11,6 @@ use Illuminate\Validation\Rule;
 
 class StoreWilayahRequest extends FormRequest
 {
-    /**
-     * Daftar satuan lama.
-     *
-     * Dipertahankan untuk kompatibilitas apabila
-     * masih digunakan oleh bagian sistem lainnya.
-     *
-     * Validasi aktual menggunakan MasterSatuanData.
-     */
     public const SATUAN_DATA = [
         'Ton',
         'Ekor',
@@ -31,14 +23,86 @@ class StoreWilayahRequest extends FormRequest
         return true;
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | VALIDASI TIPE ID PERMINTAAN REVISI
+    |--------------------------------------------------------------------------
+    |
+    | ID hanya boleh berupa integer positif atau string
+    | yang seluruh karakternya merupakan angka.
+    |
+    | Boolean, float, array, object, dan format angka
+    | ilmiah tidak diperbolehkan.
+    |
+    */
+
+    private function aturanIdRevisi(): \Closure
+    {
+        return function (
+            $attribute,
+            $value,
+            $fail
+        ) {
+            $tipeValid = is_int($value)
+                || (
+                    is_string($value)
+                    && ctype_digit($value)
+                );
+
+            if (! $tipeValid) {
+                $fail(
+                    'ID permintaan revisi harus berupa bilangan bulat positif.'
+                );
+            }
+        };
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | ATURAN VALIDASI
+    |--------------------------------------------------------------------------
+    */
+
     public function rules(): array
     {
-        // Ambil pilihan satuan aktif dari database.
+        /*
+         * Pemenuhan revisi menggunakan permintaan
+         * yang spesifik, bukan berdasarkan moda saja.
+         *
+         * Data laporan asal akan diperiksa kembali
+         * oleh controller di dalam transaksi.
+         */
+
+        if ($this->filled('id_permintaan_revisi')) {
+            return [
+                'id_permintaan_revisi' => [
+                    'bail',
+                    'required',
+                    $this->aturanIdRevisi(),
+                    'integer',
+                    'min:1',
+                    'exists:permintaan_revisi,id_permintaan_revisi',
+                ],
+            ];
+        }
+
+        /*
+         * Satuan aktif dari Master Satuan Data.
+         */
+
         $satuanAktif = MasterSatuanData::aktif()
             ->pluck('nama_satuan')
             ->all();
 
         $rules = [
+            'id_permintaan_revisi' => [
+                'bail',
+                'nullable',
+                $this->aturanIdRevisi(),
+                'integer',
+                'min:1',
+            ],
+
             'id_provinsi' => [
                 'required',
                 'integer',
@@ -86,19 +150,21 @@ class StoreWilayahRequest extends FormRequest
                 'max:200',
             ],
 
-            // Moda boleh sama dengan pengajuan sebelumnya.
-            'id_moda' => [
-                'required',
-                'integer',
-                'exists:moda,id_moda',
-            ],
+            /*
+             * Setiap laporan minimal memiliki
+             * satu Kabupaten/Kota tujuan.
+             */
 
-            // Daftar tujuan.
             'tujuan' => [
                 'required',
                 'array',
                 'min:1',
                 'max:20',
+            ],
+
+            'tujuan.*' => [
+                'required',
+                'array:id,moda,komoditas',
             ],
 
             'tujuan.*.id' => [
@@ -109,21 +175,47 @@ class StoreWilayahRequest extends FormRequest
                 'different:id_kab_kota',
             ],
 
-            // Setiap tujuan minimal satu komoditas.
+            /*
+             * MULTIMODA PER TUJUAN
+             *
+             * Setiap tujuan wajib memiliki minimal
+             * satu moda transportasi.
+             */
+
+            'tujuan.*.moda' => [
+                'required',
+                'array',
+                'min:1',
+            ],
+
+            'tujuan.*.moda.*' => [
+                'required',
+                'integer',
+                'exists:moda,id_moda',
+            ],
+
+            /*
+             * Komoditas tetap disimpan per tujuan,
+             * bukan per moda.
+             */
+
             'tujuan.*.komoditas' => [
                 'required',
                 'array',
                 'min:1',
             ],
 
-            // Nama komoditas.
+            'tujuan.*.komoditas.*' => [
+                'required',
+                'array:nama,jumlah,satuan_data',
+            ],
+
             'tujuan.*.komoditas.*.nama' => [
                 'required',
                 'string',
                 'max:150',
             ],
 
-            // Jumlah komoditas.
             'tujuan.*.komoditas.*.jumlah' => [
                 'required',
                 'numeric',
@@ -131,7 +223,6 @@ class StoreWilayahRequest extends FormRequest
                 'max:9999999999',
             ],
 
-            // Satuan berdasarkan master satuan aktif.
             'tujuan.*.komoditas.*.satuan_data' => [
                 'required',
                 'string',
@@ -139,7 +230,11 @@ class StoreWilayahRequest extends FormRequest
             ],
         ];
 
-        // Validasi dokumen pengajuan.
+        /*
+         * Dokumen pengajuan tetap satu paket
+         * untuk setiap laporan induk.
+         */
+
         foreach (array_keys(FormOptions::DOKUMEN) as $field) {
             $rules[$field] = [
                 'required',
@@ -158,11 +253,33 @@ class StoreWilayahRequest extends FormRequest
         return $rules;
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | VALIDASI TAMBAHAN
+    |--------------------------------------------------------------------------
+    */
+
     public function withValidator($validator): void
     {
         $validator->after(function ($v) {
 
-            // Validasi kesesuaian wilayah dan provinsi.
+            /*
+             * Pemenuhan revisi tidak membuat laporan
+             * baru dan tidak mengubah data induk.
+             *
+             * Kepemilikan, status permintaan,
+             * tujuan, dan moda akan diperiksa
+             * oleh controller.
+             */
+
+            if ($this->filled('id_permintaan_revisi')) {
+                return;
+            }
+
+            /*
+             * Validasi kesesuaian wilayah dan provinsi.
+             */
+
             if (! $v->errors()->hasAny([
                 'id_provinsi',
                 'id_wilayah',
@@ -183,15 +300,18 @@ class StoreWilayahRequest extends FormRequest
                 }
             }
 
-            // Validasi Kabupaten/Kota asal.
+            /*
+             * Validasi Kabupaten/Kota asal.
+             */
+
             if (! $v->errors()->hasAny([
                 'id_provinsi',
                 'id_kab_kota',
             ])) {
-                $kab = KabKota::with(
-                    'dataPemda.ruteSubsidi',
-                    'dataPemda.permintaanRevisi'
-                )->find(
+                $kab = KabKota::with([
+                    'dataPemda.ruteSubsidi.ruteModa',
+                    'dataPemda.permintaanRevisi',
+                ])->find(
                     $this->input('id_kab_kota')
                 );
 
@@ -219,7 +339,33 @@ class StoreWilayahRequest extends FormRequest
                 }
             }
 
-            // Minimal satu potensi unggulan.
+            /*
+             * Pastikan wilayah sesuai akun Pemda.
+             */
+
+            $user = $this->user();
+
+            if ($user->id_kab_kota) {
+                if (
+                    (int) $this->input('id_kab_kota')
+                    !== (int) $user->id_kab_kota
+                ) {
+                    $v->errors()->add(
+                        'id_kab_kota',
+                        'Kabupaten/Kota harus sesuai dengan akun Anda.'
+                    );
+                }
+            } elseif (! $user->isSuperAdmin()) {
+                $v->errors()->add(
+                    'id_kab_kota',
+                    'Akun Anda belum terhubung ke Kabupaten/Kota.'
+                );
+            }
+
+            /*
+             * Minimal satu potensi unggulan.
+             */
+
             if (! $v->errors()->has('potensi')) {
                 $terisi = collect(
                     $this->input('potensi', [])
@@ -236,12 +382,69 @@ class StoreWilayahRequest extends FormRequest
                     );
                 }
             }
+
+            /*
+             * Validasi moda ganda dalam satu tujuan.
+             *
+             * Moda yang sama BOLEH digunakan pada
+             * Kabupaten/Kota tujuan yang berbeda.
+             *
+             * Karena itu tidak menggunakan distinct
+             * pada wildcard tujuan.*.moda.*.
+             */
+
+            $daftarTujuan = $this->input('tujuan', []);
+
+            if (! is_array($daftarTujuan)) {
+                return;
+            }
+
+            foreach ($daftarTujuan as $index => $tujuan) {
+                if (! is_array($tujuan)) {
+                    continue;
+                }
+
+                $moda = $tujuan['moda'] ?? [];
+
+                if (! is_array($moda)) {
+                    continue;
+                }
+
+                $modaValid = collect($moda)
+                    ->filter(fn ($id) =>
+                        is_int($id)
+                        || (
+                            is_string($id)
+                            && ctype_digit($id)
+                        )
+                    )
+                    ->map(fn ($id) => (int) $id);
+
+                if (
+                    $modaValid->unique()->count()
+                    !== $modaValid->count()
+                ) {
+                    $v->errors()->add(
+                        "tujuan.$index.moda",
+                        'Moda transportasi yang sama tidak boleh dipilih dua kali dalam satu tujuan.'
+                    );
+                }
+            }
         });
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | NAMA ATRIBUT
+    |--------------------------------------------------------------------------
+    */
 
     public function attributes(): array
     {
         return [
+            'id_permintaan_revisi' =>
+                'Permintaan revisi INTRAM',
+
             'id_provinsi' =>
                 'Provinsi',
 
@@ -254,9 +457,6 @@ class StoreWilayahRequest extends FormRequest
             'klasifikasi_pemda' =>
                 'Klasifikasi wilayah',
 
-            'id_moda' =>
-                'Moda transportasi',
-
             'potensi' =>
                 'Potensi unggulan daerah',
 
@@ -265,6 +465,12 @@ class StoreWilayahRequest extends FormRequest
 
             'tujuan.*.id' =>
                 'Kabupaten/Kota tujuan',
+
+            'tujuan.*.moda' =>
+                'Moda transportasi tujuan',
+
+            'tujuan.*.moda.*' =>
+                'Moda transportasi',
 
             'tujuan.*.komoditas' =>
                 'Daftar komoditas',
@@ -280,6 +486,12 @@ class StoreWilayahRequest extends FormRequest
         ];
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | PESAN VALIDASI
+    |--------------------------------------------------------------------------
+    */
+
     public function messages(): array
     {
         return [
@@ -289,14 +501,41 @@ class StoreWilayahRequest extends FormRequest
             'exists' =>
                 ':attribute tidak valid.',
 
+            'id_permintaan_revisi.integer' =>
+                'ID permintaan revisi harus berupa bilangan bulat positif.',
+
+            'id_permintaan_revisi.min' =>
+                'ID permintaan revisi harus lebih dari 0.',
+
+            'id_permintaan_revisi.exists' =>
+                'Permintaan revisi INTRAM tidak ditemukan.',
+
             'tujuan.required' =>
                 'Pilih minimal satu rute tujuan.',
+
+            'tujuan.min' =>
+                'Pilih minimal satu rute tujuan.',
+
+            'tujuan.max' =>
+                'Maksimal 20 Kabupaten/Kota tujuan dalam satu laporan.',
 
             'tujuan.*.id.distinct' =>
                 'Kabupaten/Kota tujuan tidak boleh dipilih dua kali.',
 
             'tujuan.*.id.different' =>
                 'Tujuan tidak boleh sama dengan Kabupaten/Kota asal.',
+
+            'tujuan.*.moda.required' =>
+                'Setiap tujuan wajib memiliki minimal satu moda transportasi.',
+
+            'tujuan.*.moda.min' =>
+                'Pilih minimal satu moda transportasi pada setiap tujuan.',
+
+            'tujuan.*.moda.array' =>
+                'Pilihan moda transportasi tidak valid.',
+
+            'tujuan.*.moda.*.exists' =>
+                'Moda transportasi yang dipilih tidak tersedia.',
 
             'tujuan.*.komoditas.required' =>
                 'Setiap tujuan wajib memiliki minimal satu komoditas.',

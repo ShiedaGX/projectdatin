@@ -1,8 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Data Fasilitas Transportasi')
-@section('heading', 'Data Fasilitas Transportasi')
-@section('subheading', 'Data referensi bandar udara, terminal, pelabuhan, dan stasiun')
+@section('title', 'Fasilitas Transportasi')
+@section('heading', 'Fasilitas Transportasi')
 @section('search_action', route('fasilitas.index'))
 @section('search_placeholder', 'Cari nama fasilitas...')
 
@@ -334,6 +333,324 @@
             padding: 12px 14px;
         }
     }
+
+    /* ==========================================
+       IAS FACILITY COMPACT LAYOUT
+       ========================================== */
+
+    .ft-filter {
+        padding: 18px 20px !important;
+        margin-bottom: 18px !important;
+        border-radius: 11px;
+    }
+
+    .ft-filter-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+
+        padding-bottom: 14px;
+        margin-bottom: 14px !important;
+
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ft-heading-content {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .ft-filter-header h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.5;
+    }
+
+    .ft-filter-header p {
+        font-size: 12px;
+        color: #64748b;
+        margin: 4px 0 0;
+        line-height: 1.5;
+    }
+
+    /* Tombol tambah fasilitas */
+
+    .ft-heading-actions {
+        flex-shrink: 0;
+    }
+
+    .ft-heading-actions .btn-new {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        height: 36px;
+        min-height: 36px;
+        padding: 0 12px !important;
+
+        font-size: 12px;
+        white-space: nowrap;
+        border-radius: 7px;
+
+        margin: 0;
+    }
+
+    .ft-heading-actions .btn-new svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Filter dua baris */
+
+    .ft-filter-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 12px !important;
+        margin-bottom: 12px;
+    }
+
+    .ft-field {
+        min-width: 0;
+    }
+
+    .ft-field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 550;
+        color: #475569;
+        margin-bottom: 5px !important;
+    }
+
+    .ft-field input,
+    .ft-field select {
+        width: 100%;
+        min-width: 0;
+        height: 36px !important;
+        min-height: 36px !important;
+
+        padding: 7px 11px;
+        font-size: 12px;
+
+        border: 1px solid #d2deea;
+        border-radius: 6px;
+        background-color: #fff;
+
+        box-sizing: border-box;
+    }
+
+    .ft-field input:focus,
+    .ft-field select:focus {
+        border-color: #0f9d8b;
+        outline: 2px solid rgba(15, 157, 139, .10);
+    }
+
+    /* Footer filter */
+
+    .ft-filter-actions.ft-actions-compact {
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: center;
+
+        flex-wrap: wrap;
+        gap: 12px !important;
+
+        margin-top: 14px !important;
+        padding-top: 0;
+    }
+
+    .ft-actions-compact .count {
+        margin-right: auto;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .ft-actions-compact .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        min-height: 35px;
+        height: 35px;
+        padding: 0 13px !important;
+
+        color: #fff;
+        background: #087f83;
+        border: 1px solid #087f83;
+
+        border-radius: 6px;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .ft-actions-compact .btn-outline:hover {
+        background: #076c70;
+        border-color: #076c70;
+    }
+
+    .ft-actions-compact .btn-outline svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .ft-actions-compact .reset {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* Informasi fasilitas collapsible */
+
+    .ft-info-dropdown {
+        position: relative;
+        margin: 0;
+    }
+
+    .ft-info-dropdown summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+
+        cursor: pointer;
+        list-style: none;
+
+        font-size: 12px;
+        color: #64748b;
+        white-space: nowrap;
+        padding: 5px 0;
+    }
+
+    .ft-info-dropdown summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .ft-info-dropdown summary:hover,
+    .ft-info-dropdown[open] summary {
+        color: #087f83;
+    }
+
+    .ft-info-dropdown summary svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .ft-info-dropdown .ft-info {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+
+        z-index: 30;
+        width: min(380px, calc(100vw - 70px));
+
+        margin: 0 !important;
+        padding: 14px !important;
+
+        border: 1px solid #dce5ed;
+        border-radius: 8px;
+        background: #fff;
+
+        color: #475569;
+        font-size: 12px;
+        line-height: 1.7;
+
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .09);
+    }
+
+    /* Judul tabel */
+
+    .ft-table-section {
+        padding: 18px !important;
+        border-radius: 11px;
+    }
+
+    .ft-table-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    .ft-table-heading h2 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 650;
+        line-height: 1.4;
+    }
+
+    .ft-table-heading p {
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 4px 0 0;
+    }
+
+    .ft-table-total {
+        font-size: 12px;
+        color: #64748b;
+        white-space: nowrap;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+
+        .ft-filter-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .ft-filter {
+            padding: 14px !important;
+        }
+
+        .ft-filter-header {
+            flex-wrap: wrap;
+        }
+
+        .ft-filter-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ft-heading-actions {
+            width: 100%;
+        }
+
+        .ft-heading-actions .btn-new {
+            width: 100%;
+        }
+
+        .ft-actions-compact .count {
+            flex: 1 1 100%;
+        }
+
+        .ft-actions-compact .btn-outline {
+            flex: 1;
+        }
+
+        .ft-info-dropdown .ft-info {
+            left: 0;
+            right: auto;
+        }
+
+        .ft-table-heading {
+            flex-wrap: wrap;
+        }
+
+    }
+
 </style>
 
 
@@ -341,14 +658,7 @@
      INFORMASI HALAMAN
 ===================================================== --}}
 
-<div class="ft-info">
-    <p>
-        Fasilitas transportasi merupakan data referensi yang terpisah
-        dari pengajuan Pemerintah Daerah. Informasi lokasi,
-        kabupaten/kota, dan jenis moda digunakan untuk mendukung
-        analisis kebutuhan konektivitas regional.
-    </p>
-</div>
+
 
 
 {{-- =====================================================
@@ -379,15 +689,44 @@
     id="ft-form"
 >
 
-    <div class="ft-filter-header">
-        <div>
-            <h2>Filter Data Fasilitas</h2>
-            <p>
-                Cari fasilitas berdasarkan nama, moda transportasi,
-                sumber data, dan lokasi administrasi.
-            </p>
-        </div>
+
+<div class="ft-filter-header">
+    <div class="ft-heading-content">
+
+        <h2>Daftar Fasilitas Transportasi</h2>
+
+        <p>
+            Referensi fasilitas transportasi untuk
+            mendukung konektivitas wilayah.
+        </p>
+
     </div>
+
+    <div class="ft-heading-actions">
+        <a
+            href="{{ route('fasilitas.create') }}"
+            class="btn btn-new"
+        >
+            <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v8M8 12h8"/>
+            </svg>
+
+            Tambah Fasilitas
+        </a>
+    </div>
+</div>
+
 
     {{-- BARIS 1 --}}
 
@@ -468,27 +807,9 @@
 
     </div>
 
-    <div class="ft-filter-divider"></div>
 
-    <div class="ft-filter-section-title">
-        <svg
-            viewBox="0 0 24 24"
-            width="17"
-            height="17"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-        >
-            <path d="M3 10l9-6 9 6"/>
-            <path d="M5 10v10h14V10"/>
-            <path d="M9 20v-7h6v7"/>
-        </svg>
 
-        Lokasi Administrasi
-    </div>
+
 
     {{-- BARIS 2 --}}
 
@@ -577,22 +898,47 @@
 
     {{-- AKSI FILTER --}}
 
-    <div class="ft-filter-actions">
+    <div class="ft-filter-actions ft-actions-compact">
 
         <span class="count">
             Menampilkan
             {{ number_format($fasilitas->count(), 0, ',', '.') }}
             dari
             {{ number_format($fasilitas->total(), 0, ',', '.') }}
-            entri
+            fasilitas
         </span>
+
+<details class="ft-info-dropdown">
+    <summary>
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 8h.01"/>
+        </svg>
+        Informasi Data
+    </summary>
+
+<div class="ft-info">
+    <p>
+        Fasilitas transportasi merupakan data referensi yang terpisah
+        dari pengajuan Pemerintah Daerah. Informasi lokasi,
+        kabupaten/kota, dan jenis moda digunakan untuk mendukung
+        analisis kebutuhan konektivitas regional.
+    </p>
+</div>
+</details>
 
         @if ($adaFilter)
             <a
                 href="{{ route('fasilitas.index') }}"
                 class="reset"
             >
-                Reset Filter
+                Atur Ulang Filter
             </a>
         @endif
 
@@ -618,27 +964,7 @@
             Terapkan Filter
         </button>
 
-        <a
-            href="{{ route('fasilitas.create') }}"
-            class="btn btn-new"
-        >
-            <svg
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 8v8M8 12h8"/>
-            </svg>
 
-            Tambah Fasilitas
-        </a>
 
     </div>
 
@@ -649,7 +975,23 @@
      TABEL FASILITAS
 ===================================================== --}}
 
-<section class="box box-table">
+
+<section class="box box-table ft-table-section">
+
+    <div class="ft-table-heading">
+        <div>
+            <h2>Data Fasilitas Transportasi</h2>
+            <p>
+                Daftar fasilitas transportasi yang terdaftar.
+            </p>
+        </div>
+
+        <span class="ft-table-total">
+            {{ number_format($fasilitas->total(), 0, ',', '.') }}
+            fasilitas
+        </span>
+    </div>
+
 
     <div class="table-box">
 

@@ -5,13 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\DataPemda;
 use App\Models\DokumenPengajuan;
 use App\Models\RuteSubsidi;
+use App\Models\RuteSubsidiModa;
 use App\Models\User;
 use App\Models\Wilayah;
+use App\Support\ChrHistoris;
 use App\Support\StatusPengajuan;
 use App\Support\XlsxExporter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class DataWilayahController extends Controller
 {
@@ -19,8 +22,8 @@ class DataWilayahController extends Controller
 
     private const KLASIFIKASI = [
         'prioritas-strategis' => 'Prioritas Strategis',
-        'prioritas'           => 'Prioritas',
-        'strategis'           => 'Strategis',
+        'prioritas' => 'Prioritas',
+        'strategis' => 'Strategis',
     ];
 
     /*
@@ -42,10 +45,15 @@ class DataWilayahController extends Controller
         $this->isiBaris($data, $user);
 
         return view('data-wilayah.index', [
-            'data'          => $data,
-            'filter'        => $filter,
-            'wilayah'       => Wilayah::orderBy('nama_wilayah')->get(),
-            'klasifikasi'   => self::KLASIFIKASI,
+            'data' => $data,
+            'filter' => $filter,
+
+            'wilayah' => Wilayah::orderBy(
+                'nama_wilayah'
+            )->get(),
+
+            'klasifikasi' => self::KLASIFIKASI,
+
             'pilihanStatus' => $this->pilihanStatus($user),
 
             'halaman' => $this->nomorHalaman(
@@ -70,7 +78,7 @@ class DataWilayahController extends Controller
 
     public function show(Request $request, DataPemda $pemda)
     {
-        $user = auth()->user();
+        $user = $request->user();
 
         abort_unless(
             DataPemda::terlihatOleh($user)
@@ -79,42 +87,543 @@ class DataWilayahController extends Controller
             404
         );
 
-        $pemda->load(
+        $pemda->load([
             'kabKota.provinsi',
             'kabKota.wilayah',
             'user',
-            'ruteSubsidi.moda',
-            'ruteSubsidi.dokumen',
-            'ruteSubsidi.verifikasi.verifikator',
-            'ruteSubsidi.pengajuanSurat.dokumen',
-            'ruteSubsidi.rekomendasi',
-            'ruteSubsidi.tujuan',
-            'ruteSubsidi.detailKomoditasTujuan',
             'permintaanRevisi.moda',
-            'permintaanRevisi.peminta'
-        );
+            'permintaanRevisi.peminta',
+            'permintaanRevisi.tujuan.kabKota',
+        ]);
+
+        $query = $pemda->ruteSubsidi();
+
+        if ($user->isModa()) {
+            abort_if($user->id_moda === null, 404);
+
+            $query->untukModa(
+                (int) $user->id_moda
+            );
+        }
+
+        $laporan = $query
+            ->with($this->relasiLaporan(true))
+            ->orderByDesc('id_rute_subsidi')
+            ->get();
+
+        $idPengajuan = $request->query('pengajuan');
+
+        if ($idPengajuan !== null) {
+            abort_unless(
+                is_scalar($idPengajuan)
+                    && ctype_digit((string) $idPengajuan)
+                    && (int) $idPengajuan > 0,
+                404
+            );
+
+            $ruteAsli = $laporan->firstWhere(
+                'id_rute_subsidi',
+                (int) $idPengajuan
+            );
+
+            abort_unless($ruteAsli, 404);
+        } else {
+            $ruteAsli = $laporan->first();
+        }
 
         if ($user->isModa()) {
             $pemda->setRelation(
-                'ruteSubsidi',
-                $pemda->ruteSubsidi
-                    ->where('id_moda', $user->id_moda)
-                    ->values()
+                'permintaanRevisi',
+                collect()
             );
-
-            $pemda->setRelation('permintaanRevisi', collect());
         }
 
-        $rute = $pemda->ruteSubsidi->firstWhere(
-            'id_rute_subsidi',
-            (int) $request->query('pengajuan')
-        ) ?? $pemda->pengajuan_terbaru;
+        $rute = $ruteAsli
+            ? $this->tampilanLaporan($ruteAsli, $user)
+            : null;
+
+        $laporanTampilan = $laporan->map(
+            fn ($item) => $this->tampilanLaporan(
+                $item,
+                $user
+            )
+        );
+
+        $pemda->setRelation(
+            'ruteSubsidi',
+            $laporanTampilan
+        );
+
+        $revisi = $ruteAsli
+            ? $pemda->permintaan_terbuka
+                ->where(
+                    'id_rute_asal',
+                    $ruteAsli->id_rute_subsidi
+                )
+                ->values()
+            : collect();
+
+        $modaLaporan = $rute
+            ? $rute->ruteModa
+            : collect();
+
+        $chrAktif = collect();
+
+        $chrHistoris = collect();
+
+        foreach ($modaLaporan as $rm) {
+            $aktif = $rm->chr_terbaru;
+
+            if (
+                $aktif
+                && $aktif->bisaDiaksesOleh($user)
+            ) {
+                $chrAktif->push($aktif);
+            }
+
+            foreach ($rm->pengajuanSurat as $chr) {
+                if (
+                    $chr->historis
+                    && $chr->bisaDiaksesOleh($user)
+                ) {
+                    $chrHistoris->push($chr);
+                }
+            }
+        }
+
+        $chrHistoris = $chrHistoris
+            ->sortByDesc('id_pengajuan_surat')
+            ->values();
+
+        /*
+        |--------------------------------------------------------------------------
+        | SNAPSHOT HISTORIS CHR SESUAI HAK AKSES
+        |--------------------------------------------------------------------------
+        */
+
+        $daftarSnapshotChr = $chrAktif
+            ->concat($chrHistoris);
+
+        /*
+         * Kompatibilitas laporan single moda lama.
+         */
+
+        if (
+            $rute
+            && $modaLaporan->isEmpty()
+        ) {
+            $chrLama = $rute->chr_terbaru;
+
+            if (
+                $chrLama
+                && $chrLama->bisaDiaksesOleh($user)
+            ) {
+                $daftarSnapshotChr->push(
+                    $chrLama
+                );
+            }
+        }
+
+        $snapshotWilayah = $daftarSnapshotChr
+            ->unique('id_pengajuan_surat')
+            ->filter(
+                fn ($chr) =>
+                    $chr->bisaDiaksesOleh($user)
+            )
+            ->map(function ($chr) use ($user) {
+                $historis = ChrHistoris::baca(
+                    $chr,
+                    $user
+                );
+
+                if (
+                    ($historis['status'] ?? '')
+                        === ChrHistoris::DITOLAK
+                ) {
+                    return null;
+                }
+
+                /*
+                 * Metadata dokumen Pemda belum
+                 * disertakan dalam tampilan snapshot.
+                 */
+
+                if (is_array($historis['data'] ?? null)) {
+                    unset(
+                        $historis['data']['dokumen_pemda']
+                    );
+                }
+
+                return [
+                    'id' => (int)
+                        $chr->id_pengajuan_surat,
+
+                    'nomor' => $chr->nomor,
+
+                    'moda' => $chr->moda?->nama_moda
+                        ?? '-',
+
+                    'siklus' => (int)
+                        $chr->siklus_review,
+
+                    'status' => $chr->status,
+
+                    'historis' => $historis,
+                ];
+            })
+            ->filter()
+            ->sortByDesc('id')
+            ->values();
+
+        $rekomendasiAktif = $ruteAsli
+            ? $ruteAsli->srt_aktif
+            : null;
+
+        $statusInduk = StatusPengajuan::normalisasi(
+            $ruteAsli?->status_pengajuan
+        );
+
+        $statusTampilan = $rute
+            ? StatusPengajuan::normalisasi(
+                $rute->status_pengajuan
+            )
+            : $pemda->status_label;
 
         return view('data-wilayah.show', [
-            'pemda'     => $pemda,
-            'rute'      => $rute,
-            'bisaUnduh' => $pemda->dokumenBisaDiunduhOleh($user),
+            'pemda' => $pemda,
+
+            'rute' => $rute,
+
+            'bisaUnduh' => $ruteAsli
+                ? $pemda->dokumenLaporanBisaDiunduhOleh(
+                    $user,
+                    $ruteAsli
+                )
+                : false,
+
+            'modaLaporan' => $modaLaporan,
+
+            'namaModaLaporan' => $rute
+                ? $this->namaModa($rute)
+                : '-',
+
+            'statusInduk' => $statusInduk,
+
+            'statusTampilan' => $statusTampilan,
+
+            'chrAktif' => $chrAktif,
+
+            'chrHistoris' => $chrHistoris,
+
+            'snapshotWilayah' => $snapshotWilayah,
+
+            'rekomendasiAktif' => $rekomendasiAktif,
+
+            'revisiLaporan' => $revisi,
+
+            'jumlahModa' => $modaLaporan->count(),
+
+            'jumlahTujuan' => $rute
+                ? $rute->detailTujuan->count()
+                : 0,
+
+            'isUserModa' => $user->isModa(),
         ]);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | RELASI LAPORAN
+    |--------------------------------------------------------------------------
+    */
+
+    private function relasiLaporan(
+        bool $lengkap = false
+    ): array {
+        $relasi = [
+            'moda',
+            'ruteModa.moda',
+            'detailTujuan.kabKota',
+            'detailTujuan.tujuanModa.ruteModa.moda',
+            'ruteModa.tujuanModa.tujuan.kabKota',
+            'tujuanModa.ruteModa.moda',
+            'tujuan',
+        ];
+
+        if ($lengkap) {
+            $relasi = array_merge($relasi, [
+                'dokumen',
+                'verifikasi.verifikator',
+                'verifikasi.ruteModa.moda',
+
+                'pengajuanSurat.dokumen',
+                'pengajuanSurat.ruteModa',
+                'pengajuanSurat.snapshot',
+                'pengajuanSurat.moda',
+
+                'ruteModa.pengajuanSurat.dokumen',
+                'ruteModa.pengajuanSurat.ruteModa',
+                'ruteModa.pengajuanSurat.snapshot',
+                'ruteModa.pengajuanSurat.moda',
+
+                'rekomendasi',
+                'rekomendasiInduk',
+                'rekomendasiAktif',
+
+                'detailKomoditasTujuan',
+            ]);
+        }
+
+        return $relasi;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PROYEKSI LAPORAN SESUAI HAK AKSES
+    |--------------------------------------------------------------------------
+    |
+    | Objek hasil clone hanya digunakan untuk tampilan.
+    | Jangan melakukan save() atau update() pada objek ini.
+    |
+    */
+
+    private function tampilanLaporan(
+        RuteSubsidi $rute,
+        User $user
+    ): RuteSubsidi {
+        $hasil = clone $rute;
+
+        if (!$user->isModa()) {
+            return $hasil;
+        }
+
+        abort_if($user->id_moda === null, 404);
+
+        $idModa = (int) $user->id_moda;
+
+        $relasiModa = $rute->ruteModa
+            ->firstWhere('id_moda', $idModa);
+
+        /*
+         * Kompatibilitas laporan single moda lama.
+         */
+
+        if (!$relasiModa) {
+            abort_unless(
+                !$rute->is_multimoda
+                    && $rute->ruteModa->isEmpty()
+                    && (int) $rute->id_moda === $idModa,
+                404
+            );
+
+            return $hasil;
+        }
+
+        $idRelasi = (int)
+            $relasiModa->id_rute_subsidi_moda;
+
+        $hasil->setAttribute(
+            'id_moda',
+            $idModa
+        );
+
+        $hasil->setAttribute(
+            'status_pengajuan',
+            $relasiModa->status_pengajuan
+        );
+
+        $hasil->setRelation(
+            'moda',
+            $relasiModa->moda
+        );
+
+        $hasil->setRelation(
+            'ruteModa',
+            $rute->ruteModa
+                ->where(
+                    'id_rute_subsidi_moda',
+                    $idRelasi
+                )
+                ->values()
+        );
+
+        if ($hasil->relationLoaded('daftarModa')) {
+            $hasil->unsetRelation('daftarModa');
+        }
+
+        /*
+         * Ambil tujuan sesuai moda pengguna.
+         */
+
+        $idTujuan = $relasiModa->tujuanModa
+            ->pluck('id_rute_subsidi_tujuan')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        $detailTujuan = $rute->detailTujuan
+            ->filter(
+                fn ($t) => in_array(
+                    (int) $t->id_rute_subsidi_tujuan,
+                    $idTujuan,
+                    true
+                )
+            )
+            ->map(function ($t) use ($idRelasi) {
+                $tujuan = clone $t;
+
+                $tujuan->setRelation(
+                    'tujuanModa',
+                    $t->tujuanModa
+                        ->where(
+                            'id_rute_subsidi_moda',
+                            $idRelasi
+                        )
+                        ->values()
+                );
+
+                return $tujuan;
+            })
+            ->values();
+
+        $idKabKota = $detailTujuan
+            ->pluck('id_kab_kota_tujuan')
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+
+        $hasil->setRelation(
+            'detailTujuan',
+            $detailTujuan
+        );
+
+        $hasil->setRelation(
+            'tujuan',
+            $rute->tujuan
+                ->filter(
+                    fn ($t) => in_array(
+                        (int) $t->id_kab_kota,
+                        $idKabKota,
+                        true
+                    )
+                )
+                ->values()
+        );
+
+        $hasil->setRelation(
+            'tujuanModa',
+            $rute->tujuanModa
+                ->where(
+                    'id_rute_subsidi_moda',
+                    $idRelasi
+                )
+                ->values()
+        );
+
+        /*
+         * Urutan tujuan konsisten pada index,
+         * detail, dan export Excel.
+         */
+
+        $hasil->setAttribute(
+            'kebutuhan_konektivitas',
+            $detailTujuan
+                ->map(
+                    fn ($t) =>
+                        $t->kabKota?->nama_kab_kota
+                )
+                ->filter()
+                ->unique()
+                ->sort(SORT_NATURAL | SORT_FLAG_CASE)
+                ->values()
+                ->implode(', ')
+        );
+
+        if (
+            $rute->relationLoaded(
+                'detailKomoditasTujuan'
+            )
+        ) {
+            $hasil->setRelation(
+                'detailKomoditasTujuan',
+                $rute->detailKomoditasTujuan
+                    ->filter(
+                        fn ($k) => in_array(
+                            (int) $k->id_kab_kota_tujuan,
+                            $idKabKota,
+                            true
+                        )
+                    )
+                    ->values()
+            );
+        }
+
+        /*
+         * Riwayat verifikasi sesuai moda pengguna.
+         */
+
+        if ($rute->relationLoaded('verifikasi')) {
+            $hasil->setRelation(
+                'verifikasi',
+                $rute->verifikasi
+                    ->where(
+                        'id_rute_subsidi_moda',
+                        $idRelasi
+                    )
+                    ->values()
+            );
+        }
+
+        /*
+         * CHR sesuai relasi moda pengguna.
+         */
+
+        if (
+            $rute->relationLoaded('pengajuanSurat')
+        ) {
+            $hasil->setRelation(
+                'pengajuanSurat',
+                $rute->pengajuanSurat
+                    ->where(
+                        'id_rute_subsidi_moda',
+                        $idRelasi
+                    )
+                    ->filter(
+                        fn ($chr) =>
+                            $chr->bisaDiaksesOleh($user)
+                    )
+                    ->values()
+            );
+        }
+
+        return $hasil;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | NAMA MODA
+    |--------------------------------------------------------------------------
+    */
+
+    private function namaModa(
+        RuteSubsidi $rute
+    ): string {
+        $nama = $rute->ruteModa
+            ->map(fn ($rm) => $rm->moda?->nama_moda)
+            ->filter()
+            ->unique()
+            ->values()
+            ->implode(', ');
+
+        if ($nama !== '') {
+            return $nama;
+        }
+
+        if (!$rute->is_multimoda) {
+            return $rute->moda?->nama_moda ?? '-';
+        }
+
+        return '-';
     }
 
     /*
@@ -125,18 +634,15 @@ class DataWilayahController extends Controller
 
     public function export(Request $request)
     {
-        if (! class_exists(\ZipArchive::class)) {
+        if (!class_exists(\ZipArchive::class)) {
             return back()->with(
                 'error',
                 'Ekspor Excel membutuhkan ekstensi PHP "zip". Aktifkan extension=zip di php.ini lalu restart server.'
             );
         }
 
-        $rows = [];
-
         $user = $request->user();
 
-        // Semua filter, termasuk status, berlaku untuk Excel.
         $koleksi = $this->query(
             $this->filter($request),
             $user
@@ -144,24 +650,46 @@ class DataWilayahController extends Controller
 
         $this->isiBaris($koleksi, $user);
 
+        $rows = [];
+
         foreach ($koleksi as $i => $b) {
             $p = $b->pemda;
+
             $isi = $b->rute ?? $p;
 
             $rows[] = [
                 $i + 1,
+
                 $b->rute?->nomor_laporan ?? '-',
-                $p->kabKota->provinsi->nama_provinsi,
-                $p->kabKota->wilayah->nama_wilayah,
-                $p->kabKota->nama_kab_kota,
-                $b->rute?->moda->nama_moda ?? '-',
+
+                $p->kabKota?->provinsi?->nama_provinsi
+                    ?? '-',
+
+                $p->kabKota?->wilayah?->nama_wilayah
+                    ?? '-',
+
+                $p->kabKota?->nama_kab_kota
+                    ?? '-',
+
+                $b->namaModa,
+
                 $isi->klasifikasi_label,
+
                 $isi->keterangan_pemda,
+
                 $isi->potensi_ringkas,
+
                 $isi->kebutuhan_konektivitas,
-                $isi->jumlah_tujuan,
+
+                $b->jumlahTujuan,
+
                 $isi->jumlah_sektor,
-                implode(', ', $isi->sektor_terdeteksi),
+
+                implode(
+                    ', ',
+                    $isi->sektor_terdeteksi
+                ),
+
                 $b->status,
             ];
         }
@@ -191,7 +719,9 @@ class DataWilayahController extends Controller
 
         return response()->download(
             $path,
-            'data-wilayah-' . now()->format('Ymd-His') . '.xlsx',
+            'data-wilayah-'
+                . now()->format('Ymd-His')
+                . '.xlsx',
             [
                 'Content-Type' =>
                     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -203,60 +733,189 @@ class DataWilayahController extends Controller
     |--------------------------------------------------------------------------
     | DESTROY
     |--------------------------------------------------------------------------
+    |
+    | Aturan penghapusan dipusatkan pada
+    | DataPemda::bisaDibatalkanOleh().
+    |
+    | Semua laporan diperiksa sebelum penghapusan
+    | dilakukan.
+    |
     */
 
-    public function destroy(Request $request, DataPemda $pemda)
-    {
+    public function destroy(
+        Request $request,
+        DataPemda $pemda
+    ) {
         $user = $request->user();
 
-        $pemda->load('ruteSubsidi');
-
-        $idRute = (int) $request->input('pengajuan');
-
-        $target = $idRute
-            ? $pemda->ruteSubsidi->firstWhere(
-                'id_rute_subsidi',
-                $idRute
-            )
-            : null;
-
-        abort_if($idRute && ! $target, 404);
+        /*
+         * Hanya Pemda pemilik yang diperbolehkan
+         * mengajukan penghapusan.
+         */
 
         abort_unless(
-            $target
-                ? $pemda->bisaDibatalkanOleh($user, $target)
-                : $pemda->bisaDiubahOleh($user),
+            $user
+                && !$user->isSuperAdmin()
+                && !$user->isIntram()
+                && !$user->isModa()
+                && $pemda->milikUser($user),
             403
         );
 
-        $nama = $pemda->kabKota->nama_kab_kota;
+        $request->validate([
+            'pengajuan' => [
+                'nullable',
+                'integer',
+                'min:1',
+            ],
+        ]);
+
+        $idRute = (int) $request->input(
+            'pengajuan',
+            0
+        );
+
+        $nama = $pemda->kabKota?->nama_kab_kota
+            ?? 'Data wilayah';
 
         $folder = [];
 
         try {
             DB::transaction(function () use (
                 $pemda,
-                $target,
+                $user,
+                $idRute,
                 &$folder
             ) {
-                foreach (
-                    $target
-                        ? [$target]
-                        : $pemda->ruteSubsidi
-                    as $rute
-                ) {
+                /*
+                 * Urutan penguncian:
+                 *
+                 * 1. Data Pemda.
+                 * 2. Laporan induk.
+                 * 3. Relasi moda.
+                 * 4. Tujuan laporan.
+                 */
+
+                $p = DataPemda::query()
+                    ->whereKey($pemda->id_pemda)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                abort_unless(
+                    $p->milikUser($user),
+                    403
+                );
+
+                $query = $p->ruteSubsidi()
+                    ->orderBy('id_rute_subsidi');
+
+                if ($idRute) {
+                    $query->whereKey($idRute);
+                }
+
+                $laporan = $query
+                    ->lockForUpdate()
+                    ->get();
+
+                abort_if(
+                    $laporan->isEmpty(),
+                    404,
+                    'Laporan tidak ditemukan.'
+                );
+
+                $idLaporan = $laporan->pluck(
+                    'id_rute_subsidi'
+                );
+
+                /*
+                 * Kunci seluruh relasi moda.
+                 */
+
+                $relasiModa = RuteSubsidiModa::query()
+                    ->whereIn(
+                        'id_rute_subsidi',
+                        $idLaporan
+                    )
+                    ->orderBy('id_rute_subsidi_moda')
+                    ->lockForUpdate()
+                    ->get()
+                    ->groupBy('id_rute_subsidi');
+
+                /*
+                 * Kunci tujuan untuk melindungi
+                 * hubungan riwayat revisi.
+                 */
+
+                DB::table('rute_subsidi_tujuan')
+                    ->whereIn(
+                        'id_rute_subsidi',
+                        $idLaporan
+                    )
+                    ->orderBy('id_rute_subsidi_tujuan')
+                    ->lockForUpdate()
+                    ->get();
+
+                /*
+                 * Periksa seluruh laporan sebelum
+                 * satu pun laporan dihapus.
+                 */
+
+                foreach ($laporan as $rute) {
+                    $rute->setRelation(
+                        'ruteModa',
+                        $relasiModa->get(
+                            $rute->id_rute_subsidi,
+                            collect()
+                        )
+                    );
+
+                    abort_unless(
+                        $p->bisaDibatalkanOleh(
+                            $user,
+                            $rute
+                        ),
+                        403,
+                        'Laporan tidak dapat dihapus karena tidak memenuhi aturan penghapusan atau memiliki riwayat persetujuan, CHR, SRT, maupun revisi.'
+                    );
+                }
+
+                /*
+                 * Seluruh laporan telah memenuhi
+                 * aturan penghapusan.
+                 *
+                 * Relasi anak dihapus mengikuti
+                 * foreign key CASCADE database.
+                 */
+
+                foreach ($laporan as $rute) {
                     $folder[] =
                         "dokumen_pengajuan/{$rute->id_rute_subsidi}";
 
-                    $rute->delete();
+                    if (!$rute->delete()) {
+                        throw new \RuntimeException(
+                            'Gagal menghapus laporan '
+                            . $rute->id_rute_subsidi
+                        );
+                    }
                 }
 
-                if ($pemda->ruteSubsidi()->count() === 0) {
-                    $pemda->update([
+                /*
+                 * Lepaskan kepemilikan hanya jika
+                 * tidak ada laporan yang tersisa.
+                 *
+                 * Data wilayah tidak ikut dihapus.
+                 */
+
+                if (
+                    $p->ruteSubsidi()->count() === 0
+                ) {
+                    $p->update([
                         'id_user' => null,
                     ]);
                 }
             });
+        } catch (HttpExceptionInterface $e) {
+            throw $e;
         } catch (\Throwable $e) {
             report($e);
 
@@ -266,15 +925,44 @@ class DataWilayahController extends Controller
             );
         }
 
-        foreach ($folder as $f) {
-            Storage::disk('local')->deleteDirectory($f);
+        /*
+         * Bersihkan file setelah transaksi terluar
+         * berhasil commit.
+         *
+         * Jika masih terdapat transaksi luar,
+         * pembersihan ditunda sampai commit.
+         * Rollback tidak boleh menghapus file asli.
+         */
+
+        $bersihkanFolder = static function () use ($folder) {
+            foreach (array_unique($folder) as $f) {
+                try {
+                    if (
+                        !Storage::disk('local')
+                            ->deleteDirectory($f)
+                    ) {
+                        report(new \RuntimeException(
+                            'Gagal membersihkan folder: ' . $f
+                        ));
+                    }
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            }
+        };
+
+        if (DB::transactionLevel() > 0) {
+            DB::afterCommit($bersihkanFolder);
+        } else {
+            $bersihkanFolder();
         }
 
         return redirect()
             ->route('data-wilayah.index')
             ->with(
                 'success',
-                'Pengajuan "' . $nama . '" berhasil dihapus. Data wilayah tetap tersimpan.'
+                'Pengajuan "' . $nama
+                    . '" berhasil dihapus. Data wilayah tetap tersimpan.'
             );
     }
 
@@ -288,22 +976,27 @@ class DataWilayahController extends Controller
         Request $request,
         DokumenPengajuan $dokumen
     ) {
+        $user = $request->user();
+
         abort_unless(
-            $dokumen->bisaDiunduhOleh(auth()->user()),
+            $dokumen->bisaDiUnduhOleh($user),
             403
         );
 
+        $disk = Storage::disk('local');
+
         abort_unless(
-            Storage::disk('local')->exists($dokumen->path_file),
+            $dokumen->path_file
+                && $disk->exists($dokumen->path_file),
             404
         );
 
         return $request->boolean('lihat')
-            ? Storage::disk('local')->response(
+            ? $disk->response(
                 $dokumen->path_file,
                 $dokumen->nama_file
             )
-            : Storage::disk('local')->download(
+            : $disk->download(
                 $dokumen->path_file,
                 $dokumen->nama_file
             );
@@ -311,41 +1004,162 @@ class DataWilayahController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | DAFTAR PILIHAN STATUS
+    | QUERY LAPORAN SESUAI HAK AKSES
     |--------------------------------------------------------------------------
-    |
-    | Status berasal dari pengajuan yang dapat dilihat pengguna.
-    | Nama status dinormalisasi agar sama dengan tampilan tabel.
-    |
     */
 
-    private function pilihanStatus(User $user): array
+    private function queryLaporan(User $user)
     {
-        return RuteSubsidi::query()
+        $query = RuteSubsidi::query()
             ->whereIn(
-                'id_pemda',
+                'rute_subsidi.id_pemda',
                 DataPemda::query()
                     ->terlihatOleh($user)
                     ->select('data_pemda.id_pemda')
+            );
+
+        if ($user->isModa()) {
+            if ($user->id_moda === null) {
+                return $query->whereRaw('1 = 0');
+            }
+
+            $query->untukModa(
+                (int) $user->id_moda
+            );
+        }
+
+        return $query;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | SUBQUERY LAPORAN DAN STATUS
+    |--------------------------------------------------------------------------
+    */
+
+    private function subqueryLaporan(User $user)
+    {
+        $query = $this->queryLaporan($user)
+            ->select([
+                'rute_subsidi.id_rute_subsidi',
+                'rute_subsidi.id_pemda',
+                'rute_subsidi.klasifikasi_pemda',
+                'rute_subsidi.created_at',
+            ]);
+
+        if ($user->isModa()) {
+            $query->leftJoin(
+                'rute_subsidi_moda as rm',
+                function ($join) use ($user) {
+                    $join->on(
+                        'rm.id_rute_subsidi',
+                        '=',
+                        'rute_subsidi.id_rute_subsidi'
+                    )->where(
+                        'rm.id_moda',
+                        '=',
+                        $user->id_moda ?? 0
+                    );
+                }
+            );
+
+            $query->selectRaw(
+                'COALESCE(
+                    rm.status_pengajuan,
+                    rute_subsidi.status_pengajuan
+                ) as status_tampilan'
+            );
+        } else {
+            $query->addSelect(
+                'rute_subsidi.status_pengajuan as status_tampilan'
+            );
+        }
+
+        return $query;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PEMDA TANPA LAPORAN
+    |--------------------------------------------------------------------------
+    |
+    | Pemda tanpa laporan hanya dapat ditampilkan
+    | apabila termasuk lingkup akses pengguna.
+    |
+    | User Moda tidak melihat Pemda tanpa laporan
+    | karena belum memiliki relasi moda.
+    |
+    */
+
+    private function adaPemdaTanpaLaporan(
+        User $user
+    ): bool {
+        if ($user->isModa()) {
+            return false;
+        }
+
+        return DataPemda::query()
+            ->terlihatOleh($user)
+            ->whereDoesntHave('ruteSubsidi')
+            ->exists();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PILIHAN STATUS
+    |--------------------------------------------------------------------------
+    */
+
+    private function nilaiStatus(User $user)
+    {
+        /*
+         * Ambil status laporan sesuai lingkup akses.
+         */
+
+        $nilai = DB::query()
+            ->fromSub(
+                $this->subqueryLaporan($user),
+                'laporan_status'
             )
-            ->when(
-                $user->isModa(),
-                fn ($query) => $query->where(
-                    'id_moda',
-                    $user->id_moda ?? 0
-                )
-            )
-            ->whereNotNull('status_pengajuan')
+            ->whereNotNull('status_tampilan')
             ->distinct()
-            ->pluck('status_pengajuan')
+            ->pluck('status_tampilan');
+
+        /*
+         * Pemda tanpa laporan tidak memiliki baris
+         * pada tabel rute_subsidi.
+         *
+         * Tambahkan status Belum Diajukan hanya
+         * apabila terdapat Pemda tanpa laporan
+         * yang dapat diakses pengguna.
+         */
+
+        if (
+            $this->adaPemdaTanpaLaporan($user)
+        ) {
+            $nilai->push(
+                StatusPengajuan::BELUM
+            );
+        }
+
+        return $nilai
+            ->unique()
+            ->values();
+    }
+
+    private function pilihanStatus(
+        User $user
+    ): array {
+        return $this->nilaiStatus($user)
             ->map(
                 fn ($status) =>
-                    StatusPengajuan::normalisasi($status)
+                    StatusPengajuan::normalisasi(
+                        $status
+                    )
             )
             ->filter(
                 fn ($status) =>
-                    $status !== null
-                    && trim((string) $status) !== ''
+                    trim((string) $status) !== ''
             )
             ->unique()
             ->sort()
@@ -359,21 +1173,24 @@ class DataWilayahController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function isiBaris($koleksi, User $user): void
-    {
-        $isPaginator =
-            $koleksi instanceof \Illuminate\Contracts\Pagination\Paginator;
+    private function isiBaris(
+        $koleksi,
+        User $user
+    ): void {
+        $isPaginator = $koleksi instanceof
+            \Illuminate\Contracts\Pagination\Paginator;
 
         $baris = $isPaginator
             ? $koleksi->getCollection()
             : $koleksi;
 
-        $pemda = DataPemda::with(
+        $pemda = DataPemda::with([
             'kabKota.provinsi',
             'kabKota.wilayah',
             'permintaanRevisi.moda',
-            'ruteSubsidi'
-        )
+            'permintaanRevisi.tujuan.kabKota',
+            'ruteSubsidi.ruteModa',
+        ])
             ->whereIn(
                 'id_pemda',
                 $baris->pluck('id_pemda')->unique()
@@ -381,20 +1198,36 @@ class DataWilayahController extends Controller
             ->get()
             ->keyBy('id_pemda');
 
-        $rute = RuteSubsidi::with('moda')
+        $rute = $this->queryLaporan($user)
+            ->with(
+                $this->relasiLaporan()
+            )
             ->whereIn(
-                'id_rute_subsidi',
-                $baris->pluck('id_rute')->filter()->unique()
+                'rute_subsidi.id_rute_subsidi',
+                $baris->pluck('id_rute')
+                    ->filter()
+                    ->unique()
             )
             ->get()
             ->keyBy('id_rute_subsidi');
 
         $hasil = $baris->map(
-            function ($r) use ($pemda, $rute, $user) {
-                $p = $pemda[$r->id_pemda];
+            function ($row) use (
+                $pemda,
+                $rute,
+                $user
+            ) {
+                $p = clone $pemda[$row->id_pemda];
 
-                $ru = $r->id_rute
-                    ? ($rute[$r->id_rute] ?? null)
+                $asli = $row->id_rute
+                    ? ($rute[$row->id_rute] ?? null)
+                    : null;
+
+                $ru = $asli
+                    ? $this->tampilanLaporan(
+                        $asli,
+                        $user
+                    )
                     : null;
 
                 if ($user->isModa()) {
@@ -402,23 +1235,91 @@ class DataWilayahController extends Controller
                         'permintaanRevisi',
                         collect()
                     );
+
+                    $p->setRelation(
+                        'ruteSubsidi',
+                        $p->ruteSubsidi
+                            ->filter(
+                                fn ($item) =>
+                                    $item->memilikiModa(
+                                        (int) $user->id_moda
+                                    )
+                            )
+                            ->values()
+                    );
                 }
 
                 $status = StatusPengajuan::normalisasi(
                     $ru?->status_pengajuan
                 );
 
-                return (object) [
-                    'pemda'  => $p,
-                    'rute'   => $ru,
-                    'status' => $status,
-                    'kelas'  => StatusPengajuan::kelas($status),
+                $revisi = $asli
+                    ? $p->permintaan_terbuka
+                        ->where(
+                            'id_rute_asal',
+                            $asli->id_rute_subsidi
+                        )
+                        ->values()
+                    : collect();
 
-                    'revisi' => $ru
-                        ? $p->permintaan_terbuka
-                            ->where('id_moda', $ru->id_moda)
-                            ->values()
-                        : collect(),
+                $jumlahTujuan = $ru
+                    ? (
+                        $ru->detailTujuan->isNotEmpty()
+                            ? $ru->detailTujuan->count()
+                            : $ru->jumlah_tujuan
+                    )
+                    : $p->jumlah_tujuan;
+
+                return (object) [
+                    'pemda' => $p,
+
+                    'rute' => $ru,
+
+                    'status' => $status,
+
+                    'kelas' =>
+                        StatusPengajuan::kelas(
+                            $status
+                        ),
+
+                    'revisi' => $revisi,
+
+                    'namaModa' => $ru
+                        ? $this->namaModa($ru)
+                        : '-',
+
+                    'jumlahModa' => $ru
+                        ? (
+                            $ru->ruteModa->isNotEmpty()
+                                ? $ru->ruteModa->count()
+                                : ($ru->id_moda ? 1 : 0)
+                        )
+                        : 0,
+
+                    'jumlahTujuan' => $jumlahTujuan,
+
+                    'statusInduk' =>
+                        StatusPengajuan::normalisasi(
+                            $asli?->status_pengajuan
+                        ),
+
+                    'isMultimoda' =>
+                        (bool) $asli?->is_multimoda,
+
+                    /*
+                     * Gunakan aturan yang sama dengan
+                     * controller destroy.
+                     *
+                     * Pemeriksaan dilakukan terhadap
+                     * laporan asli, bukan hasil clone.
+                     */
+
+                    'bisaHapus' => $asli
+                        ? $p->bisaDibatalkanOleh(
+                            $user,
+                            $asli
+                        )
+                        : false,
                 ];
             }
         )->values();
@@ -440,15 +1341,19 @@ class DataWilayahController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function lingkup(User $user): ?string
-    {
-        if ($user->isSuperAdmin() || $user->isIntram()) {
+    private function lingkup(
+        User $user
+    ): ?string {
+        if (
+            $user->isSuperAdmin()
+            || $user->isIntram()
+        ) {
             return null;
         }
 
         if ($user->isModa()) {
-            return 'Menampilkan data pemda yang ditujukan ke moda '
-                . ($user->moda->nama_moda ?? '-');
+            return 'Menampilkan laporan dan tujuan yang ditujukan ke moda '
+                . ($user->moda?->nama_moda ?? '-');
         }
 
         return 'Menampilkan data yang Anda unggah';
@@ -462,17 +1367,32 @@ class DataWilayahController extends Controller
 
     private function filter(Request $r): array
     {
-        $wilayah = (string) $r->query('wilayah', '');
-        $klas = (string) $r->query('klasifikasi', '');
+        $wilayah = $r->query('wilayah', '');
 
-        $status = trim(
-            (string) $r->query('status', '')
-        );
+        $klas = $r->query('klasifikasi', '');
+
+        $status = $r->query('status', '');
+
+        $q = $r->query('q', '');
+
+        $wilayah = is_scalar($wilayah)
+            ? (string) $wilayah
+            : '';
+
+        $klas = is_scalar($klas)
+            ? (string) $klas
+            : '';
+
+        $status = is_scalar($status)
+            ? trim((string) $status)
+            : '';
+
+        $q = is_scalar($q)
+            ? trim((string) $q)
+            : '';
 
         return [
-            'q' => trim(
-                (string) $r->query('q', '')
-            ),
+            'q' => $q,
 
             'wilayah' => ctype_digit($wilayah)
                 ? (int) $wilayah
@@ -488,7 +1408,9 @@ class DataWilayahController extends Controller
             'status' => $status !== ''
                 && in_array(
                     $status,
-                    $this->pilihanStatus($r->user()),
+                    $this->pilihanStatus(
+                        $r->user()
+                    ),
                     true
                 )
                     ? $status
@@ -502,8 +1424,10 @@ class DataWilayahController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    private function query(array $f, User $user)
-    {
+    private function query(
+        array $f,
+        User $user
+    ) {
         $klas = 'COALESCE(
             rs.klasifikasi_pemda,
             data_pemda.klasifikasi_pemda
@@ -512,72 +1436,116 @@ class DataWilayahController extends Controller
         return DataPemda::query()
             ->terlihatOleh($user)
 
-            ->leftJoin(
-                'rute_subsidi as rs',
-                function ($j) use ($user) {
-                    $j->on(
+            ->leftJoinSub(
+                $this->subqueryLaporan($user),
+                'rs',
+                function ($join) {
+                    $join->on(
                         'rs.id_pemda',
                         '=',
                         'data_pemda.id_pemda'
                     );
-
-                    if ($user->isModa()) {
-                        $j->where(
-                            'rs.id_moda',
-                            '=',
-                            $user->id_moda ?? 0
-                        );
-                    }
                 }
             )
 
-            ->select(
-                'data_pemda.id_pemda',
-                'rs.id_rute_subsidi as id_rute'
+            ->when(
+                $user->isModa(),
+                fn ($q) => $q->whereNotNull(
+                    'rs.id_rute_subsidi'
+                )
             )
 
-            // Pencarian kabupaten/kota dan provinsi
+            ->select([
+                'data_pemda.id_pemda',
+                'rs.id_rute_subsidi as id_rute',
+            ])
+
+            /*
+             * Pencarian wilayah dan nomor laporan.
+             */
+
             ->when(
                 $f['q'] !== '',
                 function ($q) use ($f) {
                     $like = '%'
-                        . addcslashes($f['q'], '\\%_')
+                        . addcslashes(
+                            $f['q'],
+                            '\\%_'
+                        )
                         . '%';
 
-                    $q->whereHas(
-                        'kabKota',
-                        function ($k) use ($like) {
-                            $k->where(
-                                'nama_kab_kota',
-                                'like',
-                                $like
-                            )
-                            ->orWhereHas(
-                                'provinsi',
-                                fn ($p) => $p->where(
-                                    'nama_provinsi',
-                                    'like',
+                    $q->where(
+                        function ($sub) use (
+                            $f,
+                            $like
+                        ) {
+                            $sub->whereHas(
+                                'kabKota',
+                                function ($k) use (
                                     $like
-                                )
+                                ) {
+                                    $k->where(
+                                        'nama_kab_kota',
+                                        'like',
+                                        $like
+                                    )->orWhereHas(
+                                        'provinsi',
+                                        fn ($p) =>
+                                            $p->where(
+                                                'nama_provinsi',
+                                                'like',
+                                                $like
+                                            )
+                                    );
+                                }
                             );
+
+                            if (
+                                preg_match(
+                                    '/^LP-(\d{4})-(\d+)$/i',
+                                    $f['q'],
+                                    $match
+                                )
+                            ) {
+                                $sub->orWhere(
+                                    function ($lp) use (
+                                        $match
+                                    ) {
+                                        $lp->where(
+                                            'rs.id_rute_subsidi',
+                                            (int) $match[2]
+                                        )->whereYear(
+                                            'rs.created_at',
+                                            (int) $match[1]
+                                        );
+                                    }
+                                );
+                            }
                         }
                     );
                 }
             )
 
-            // Filter wilayah
+            /*
+             * Filter wilayah.
+             */
+
             ->when(
                 $f['wilayah'],
-                fn ($q, $w) => $q->whereHas(
-                    'kabKota',
-                    fn ($k) => $k->where(
-                        'id_wilayah',
-                        $w
+                fn ($q, $w) =>
+                    $q->whereHas(
+                        'kabKota',
+                        fn ($k) => $k->where(
+                            'id_wilayah',
+                            $w
+                        )
                     )
-                )
             )
 
-            // Filter klasifikasi
+            /*
+             * Filter klasifikasi.
+             */
+
             ->when(
                 $f['klasifikasi'],
                 function ($q, $kl) use ($klas) {
@@ -603,32 +1571,59 @@ class DataWilayahController extends Controller
                 }
             )
 
-            // Filter status pengajuan
+            /*
+             * Filter status sesuai lingkup pengguna.
+             *
+             * Status Belum Diajukan juga mencakup
+             * Pemda tanpa laporan.
+             *
+             * Kondisi OR dikelompokkan agar tidak
+             * melewati filter wilayah, klasifikasi,
+             * pencarian, maupun hak akses.
+             */
+
             ->when(
                 $f['status'],
-                function ($q, $status) {
-                    $nilaiStatus = RuteSubsidi::query()
-                        ->whereNotNull('status_pengajuan')
-                        ->distinct()
-                        ->pluck('status_pengajuan')
+                function ($q, $status) use ($user) {
+                    $nilai = $this->nilaiStatus($user)
                         ->filter(
-                            fn ($nilai) =>
-                                StatusPengajuan::normalisasi($nilai)
-                                === $status
+                            fn ($v) =>
+                                StatusPengajuan::normalisasi(
+                                    $v
+                                ) === $status
                         )
                         ->values()
                         ->all();
 
+                    if (
+                        $status === StatusPengajuan::BELUM
+                        && !$user->isModa()
+                    ) {
+                        $q->where(
+                            function ($sub) use ($nilai) {
+                                $sub->whereIn(
+                                    'rs.status_tampilan',
+                                    $nilai
+                                )->orWhereNull(
+                                    'rs.id_rute_subsidi'
+                                );
+                            }
+                        );
+
+                        return;
+                    }
+
                     $q->whereIn(
-                        'rs.status_pengajuan',
-                        $nilaiStatus
+                        'rs.status_tampilan',
+                        $nilai
                     );
                 }
             )
 
-            // Pengajuan terbaru di atas
             ->orderByDesc('rs.created_at')
+
             ->orderByDesc('rs.id_rute_subsidi')
+
             ->orderByDesc('data_pemda.id_pemda');
     }
 
@@ -662,20 +1657,28 @@ class DataWilayahController extends Controller
         }
 
         $nomor = $set
-            ->filter(fn ($n) => $n >= 1 && $n <= $akhir)
+            ->filter(
+                fn ($n) =>
+                    $n >= 1 && $n <= $akhir
+            )
             ->unique()
             ->sort()
             ->values();
 
         $hasil = [];
+
         $prev = 0;
 
         foreach ($nomor as $n) {
-            if ($n - $prev > 1) {
+            if (
+                $prev > 0
+                && $n - $prev > 1
+            ) {
                 $hasil[] = '...';
             }
 
             $hasil[] = $n;
+
             $prev = $n;
         }
 

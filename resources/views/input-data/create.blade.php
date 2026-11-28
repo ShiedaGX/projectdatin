@@ -4,23 +4,143 @@
 @section('heading', 'Input Data Wilayah Baru')
 
 @section('content')
-<form class="card form" id="formInput" method="POST" action="{{ route('input-data.store') }}" enctype="multipart/form-data">
+
+@if ($modeRevisi)
+
+<form class="card form" id="formInput"
+      method="POST"
+      action="{{ route('input-data.store') }}">
     @csrf
 
-    @if ($sumber ?? null)
-        <div class="alert alert-info form-prefill" role="status">
-            <div>
-                <strong>Pengajuan ulang atas permintaan revisi INTRAM</strong>
-                <p>
-                    Data diisi otomatis dari pengajuan sebelumnya
-                    ({{ $sumber->nomor_laporan }}).
-                    Periksa dan ubah bila perlu, lalu unggah dokumen
-                    pengajuan untuk moda yang diminta.
-                    Pengajuan moda sebelumnya tidak berubah.
-                </p>
-            </div>
+    <input type="hidden"
+           name="id_permintaan_revisi"
+           value="{{ $permintaanRevisi->id_permintaan_revisi }}">
+
+    <div class="card-head">
+        <h2>Pemenuhan Permintaan Revisi INTRAM</h2>
+        <p>Penambahan moda pada laporan yang sudah ada.</p>
+    </div>
+
+    @if ($errors->any())
+        <div class="alert alert-error" role="alert">
+            @foreach ($errors->all() as $pesan)
+                <p>{{ $pesan }}</p>
+            @endforeach
         </div>
     @endif
+
+    <div class="alert alert-info">
+        <strong>Tidak membuat laporan baru.</strong>
+        <p>Nomor laporan, data wilayah, komoditas,
+            dan dokumen pengajuan tetap dipertahankan.</p>
+    </div>
+
+    <section class="step">
+        <h3><span class="step-no">1</span> Informasi Permintaan</h3>
+
+        <div class="grid-2">
+            <div class="field">
+                <label>Nomor Laporan Induk</label>
+                <input readonly value="{{ $sumber->nomor_laporan }}">
+            </div>
+
+            <div class="field">
+                <label>Daerah Asal</label>
+                <input readonly value="{{ $sumber->kabKotaAsal?->nama_kab_kota }}">
+            </div>
+
+            <div class="field">
+                <label>Tujuan yang Direvisi</label>
+                <input readonly value="{{ $permintaanRevisi->nama_tujuan }}">
+            </div>
+
+            <div class="field">
+                <label>Moda yang Diminta</label>
+                <input readonly value="{{ $permintaanRevisi->nama_moda }}">
+            </div>
+
+            <div class="field">
+                <label>Moda Laporan Saat Ini</label>
+                <input readonly value="{{ $sumber->nama_moda }}">
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Catatan INTRAM</label>
+            <textarea readonly rows="4">{{ $permintaanRevisi->catatan }}</textarea>
+        </div>
+    </section>
+
+    <section class="step">
+        <h3><span class="step-no">2</span> Data Rute Laporan</h3>
+
+        @foreach ($sumber->detailTujuan as $t)
+            <div class="tujuan-card" style="margin-bottom:12px">
+                <strong>{{ $t->nama_tujuan }}</strong>
+
+                <p>Moda saat ini: {{ $t->nama_moda }}</p>
+
+                @if ($t->id_rute_subsidi_tujuan == $permintaanRevisi->id_rute_subsidi_tujuan)
+                    <p style="color:#0369a1">
+                        Penambahan moda: {{ $permintaanRevisi->nama_moda }}
+                    </p>
+                @endif
+
+                @foreach ($t->daftar_komoditas as $k)
+                    <p>
+                        {{ $k->nama_komoditas }}:
+                        {{ $k->jumlah }} {{ $k->satuan_data }}
+                    </p>
+                @endforeach
+            </div>
+        @endforeach
+    </section>
+
+    <div class="alert alert-info">
+        Moda yang terdampak akan menjalani proses
+        verifikasi kembali. Riwayat persetujuan sebelumnya
+        tetap tersimpan.
+    </div>
+
+    <div class="actions">
+        <a class="btn btn-outline"
+           href="{{ route('data-wilayah.index') }}">Batal</a>
+
+        <button type="submit" class="btn btn-primary">
+            Penuhi Permintaan Revisi
+        </button>
+    </div>
+</form>
+
+@else
+
+@if ($daftarRevisi->isNotEmpty())
+    <div class="card form" style="margin-bottom:16px">
+        <div class="card-head">
+            <h2>Permintaan Revisi INTRAM</h2>
+            <p>Pilih permintaan untuk menambahkan moda pada laporan terkait.</p>
+        </div>
+
+        @foreach ($daftarRevisi as $r)
+            <div class="tujuan-card" style="margin-bottom:10px">
+                <strong>{{ $r->nomor_laporan }}</strong>
+                <p>
+                    {{ $r->ruteAsal?->kabKotaAsal?->nama_kab_kota }}
+                    &rarr; {{ $r->nama_tujuan }}
+                </p>
+                <p>Moda tambahan: {{ $r->nama_moda }}</p>
+
+                <a class="btn btn-outline"
+                   href="{{ route('input-data.create', ['revisi' => $r->id_permintaan_revisi]) }}">
+                    Penuhi Revisi
+                </a>
+            </div>
+        @endforeach
+    </div>
+@endif
+
+<form class="card form" id="formInput" method="POST" action="{{ route('input-data.store') }}" enctype="multipart/form-data">
+    @csrf
 
     <div class="card-head">
         <h2>Sistem Formulir Digital Pengajuan Subsidi</h2>
@@ -88,7 +208,6 @@
                     data-provinsi="{{ $kabSaya->id_provinsi }}"
                     @if ($kabSayaData && count($kabSayaData['revisi']))
                         data-revisi="{{ implode(',', $kabSayaData['revisi']) }}"
-                        data-isi="{{ route('input-data.create', ['kab' => $kabSaya->id_kab_kota]) }}"
                     @endif
                     @if ($kabSayaData && count($kabSayaData['sudah']))
                         data-sudah="{{ implode(',', $kabSayaData['sudah']) }}"
@@ -208,7 +327,6 @@
                                 @endif
                                 @if (count($k['revisi']))
                                     data-revisi="{{ implode(',', $k['revisi']) }}"
-                                    data-isi="{{ route('input-data.create', ['kab' => $k['id']]) }}"
                                 @endif
                                 @if (count($k['sudah']))
                                     data-sudah="{{ implode(',', $k['sudah']) }}"
@@ -338,33 +456,6 @@
             <script type="application/json" id="data-sektor">@json($sektor)</script>
         </fieldset>
 
-        {{-- Pemilihan moda --}}
-        <fieldset class="field">
-            <legend>Pemilihan Moda Transportasi</legend>
-
-            <div class="chips">
-                @foreach ($moda as $m)
-                    <label class="chip">
-                        <input
-                            type="radio"
-                            name="id_moda"
-                            value="{{ $m->id_moda }}"
-                            required
-                            @checked((string) old('id_moda', $isian['id_moda'] ?? '') === (string) $m->id_moda)
-                        >
-                        <span>{{ $m->nama_moda }}</span>
-                    </label>
-                @endforeach
-            </div>
-
-            <p class="hint is-warn" id="modaHint" hidden></p>
-
-            @error('id_moda')
-                <p class="error">{{ $message }}</p>
-            @enderror
-        </fieldset>
-
-        {{-- ===================================================== --}}
         {{-- RUTE TUJUAN DAN KOMODITAS --}}
         {{-- ===================================================== --}}
 
@@ -387,6 +478,7 @@
                 $tujuanAwal = $oldTujuan->isNotEmpty()
                     ? $oldTujuan->map(fn ($t) => [
                         'id' => (int) ($t['id'] ?? 0),
+                        'moda' => array_values((array) ($t['moda'] ?? [])),
                         'nama' => $namaOld[$t['id'] ?? 0] ?? '',
                         'komoditas' => collect($t['komoditas'] ?? [])
                             ->map(fn ($k) => [
@@ -425,7 +517,7 @@
 
             <p class="tujuan-kosong" id="tujuanKosong">
                 Belum ada tujuan. Cari dan pilih kabupaten/kota di atas,
-                lalu tambahkan komoditas, jumlah, dan satuannya.
+                lalu pilih moda transportasi, komoditas, jumlah, dan satuannya.
             </p>
 
             {{-- Saran komoditas --}}
@@ -437,7 +529,8 @@
 
             <p class="hint">
                 Satu daerah asal dapat memiliki lebih dari satu tujuan.
-                Setiap tujuan dapat memiliki lebih dari satu komoditas.
+                Setiap tujuan dapat memiliki lebih dari satu moda
+                dan lebih dari satu komoditas.
                 Setiap komoditas harus memiliki jumlah dan satuan data.
             </p>
 
@@ -453,6 +546,7 @@
             <script type="application/json" id="data-tujuan-awal">@json($tujuanAwal)</script>
             <script type="application/json" id="data-komoditas">@json($komoditasSektor)</script>
             <script type="application/json" id="data-satuan">@json($pilihanSatuan)</script>
+            <script type="application/json" id="data-moda">@json($moda)</script>
 
         </div>
     </section>
@@ -460,6 +554,24 @@
     {{-- ========================================================= --}}
     {{-- 3. UPLOAD DOKUMEN --}}
     {{-- ========================================================= --}}
+
+    <section class="step">
+        <h3>Ringkasan Pengajuan Multimoda</h3>
+
+        <div class="ringkasan-multimoda">
+            <div><strong id="jumlahLP">0</strong><span>Laporan Induk</span></div>
+            <div><strong id="jumlahTujuan">0</strong><span>Rute Tujuan</span></div>
+            <div><strong id="jumlahModa">0</strong><span>Moda Unik</span></div>
+            <div><strong id="jumlahCHR">0</strong><span>Kebutuhan CHR</span></div>
+            <div><strong id="jumlahSRT">0</strong><span>SRT Akhir</span></div>
+        </div>
+
+        <p class="hint">
+            Satu laporan induk dapat memiliki beberapa tujuan dan moda.
+            CHR diproses per moda unik, sedangkan SRT diterbitkan
+            setelah seluruh persyaratan laporan terpenuhi.
+        </p>
+    </section>
 
     <section class="upload-card">
 
@@ -556,7 +668,7 @@
         </a>
 
         <button type="submit" class="btn btn-primary">
-            Tambah Data
+            Ajukan Laporan
         </button>
     </div>
 
@@ -566,7 +678,49 @@
 {{-- CSS --}}
 {{-- ============================================================= --}}
 
+@endif
+
 <style>
+    .moda-tujuan {
+        margin: 12px 0;
+        padding: 10px;
+        border: 1px solid #bae6fd;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .moda-tujuan legend {
+        font-size: .85rem;
+        font-weight: 600;
+        padding: 0 5px;
+    }
+
+    .ringkasan-multimoda {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+        gap: 12px;
+        margin: 12px 0;
+    }
+
+    .ringkasan-multimoda > div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        border-radius: 10px;
+        padding: 14px;
+    }
+
+    .ringkasan-multimoda strong {
+        font-size: 1.5rem;
+        color: #0369a1;
+    }
+
+    .ringkasan-multimoda span {
+        font-size: .8rem;
+        color: #475569;
+    }
     input.is-locked {
         background-color: #f1f5f9;
         color: #475569;
@@ -704,6 +858,10 @@
 
 <script>
 (() => {
+    if (!document.getElementById("data-tujuan-awal")) return;
+
+    if (!document.getElementById('data-kabkota')) return;
+
     const kab = JSON.parse(
         document.getElementById('data-kabkota').textContent
     );
@@ -718,6 +876,10 @@
 
     const satuanData = JSON.parse(
         document.getElementById('data-satuan').textContent || '[]'
+    );
+
+    const daftarModa = JSON.parse(
+        document.getElementById('data-moda').textContent || '[]'
     );
 
     const cari = document.getElementById('tujuanCari');
@@ -747,6 +909,9 @@
             Number(t.id),
             {
                 nama: t.nama,
+                moda: Array.isArray(t.moda)
+                    ? t.moda.map(Number)
+                    : [],
 
                 komoditas: (
                     t.komoditas && t.komoditas.length
@@ -860,6 +1025,29 @@
     }
 
     // Render seluruh tujuan dan komoditas.
+    function perbaruiRingkasan() {
+        const unik = new Set();
+
+        dipilih.forEach(d => {
+            d.moda.forEach(id => unik.add(id));
+        });
+
+        document.getElementById('jumlahLP').textContent =
+            dipilih.size ? 1 : 0;
+
+        document.getElementById('jumlahTujuan').textContent =
+            dipilih.size;
+
+        document.getElementById('jumlahModa').textContent =
+            unik.size;
+
+        document.getElementById('jumlahCHR').textContent =
+            unik.size;
+
+        document.getElementById('jumlahSRT').textContent =
+            dipilih.size && unik.size ? 1 : 0;
+    }
+
     function render(fokus) {
         rows.innerHTML = '';
 
@@ -906,6 +1094,49 @@
 
             kepala.append(nama, hid, hapusT);
             card.appendChild(kepala);
+
+            const fieldModa = document.createElement('fieldset');
+            fieldModa.className = 'field moda-tujuan';
+
+            const legend = document.createElement('legend');
+            legend.textContent = 'Moda Transportasi Tujuan';
+
+            const chips = document.createElement('div');
+            chips.className = 'chips';
+
+            daftarModa.forEach(m => {
+                const idModa = Number(m.id_moda);
+
+                const label = document.createElement('label');
+                label.className = 'chip';
+
+                const cek = document.createElement('input');
+                cek.type = 'checkbox';
+                cek.name = `tujuan[${i}][moda][]`;
+                cek.value = idModa;
+                cek.checked = d.moda.includes(idModa);
+
+                const teks = document.createElement('span');
+                teks.textContent = m.nama_moda;
+
+                cek.addEventListener('change', () => {
+                    if (cek.checked) {
+                        if (!d.moda.includes(idModa)) {
+                            d.moda.push(idModa);
+                        }
+                    } else {
+                        d.moda = d.moda.filter(x => x !== idModa);
+                    }
+
+                    perbaruiRingkasan();
+                });
+
+                label.append(cek, teks);
+                chips.appendChild(label);
+            });
+
+            fieldModa.append(legend, chips);
+            card.appendChild(fieldModa);
 
             // Header kolom.
             const head = document.createElement('div');
@@ -1065,6 +1296,8 @@
             rows.appendChild(card);
         });
 
+        perbaruiRingkasan();
+
         if (elFokus) {
             elFokus.focus();
         }
@@ -1104,8 +1337,15 @@
             li.onmousedown = e => {
                 e.preventDefault();
 
+                if (dipilih.size >= 20) {
+                    alert('Maksimal 20 rute tujuan per laporan.');
+                    tutupSaran();
+                    return;
+                }
+
                 dipilih.set(Number(k.id), {
                     nama: k.nama,
+                    moda: [],
                     komoditas: [kosongKom()]
                 });
 
@@ -1148,7 +1388,50 @@
         render();
     });
 
-    // Tampilkan data awal atau data revisi INTRAM.
+    const formInput = document.getElementById('formInput');
+
+    formInput.addEventListener('submit', e => {
+        let pesan = '';
+
+        if (!dipilih.size) {
+            pesan = 'Pilih minimal satu rute tujuan.';
+        }
+
+        for (const d of dipilih.values()) {
+            if (!d.moda.length) {
+                pesan = 'Pilih minimal satu moda untuk ' + d.nama + '.';
+                break;
+            }
+
+            if (d.komoditas.some(k =>
+                !String(k.nama).trim() ||
+                !Number.isFinite(Number(k.jumlah)) ||
+                Number(k.jumlah) <= 0 ||
+                !k.satuan_data
+            )) {
+                pesan = 'Lengkapi komoditas, jumlah, dan satuan untuk ' + d.nama + '.';
+                break;
+            }
+        }
+
+        if (!pesan) {
+            const fileKosong = Array.from(
+                formInput.querySelectorAll('input[type=file][data-upload]')
+            ).find(f => !f.files.length);
+
+            if (fileKosong) {
+                pesan = 'Lengkapi seluruh dokumen pengajuan.';
+            }
+        }
+
+        if (pesan) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            alert(pesan);
+        }
+    }, true);
+
+    // Tampilkan data awal.
     render();
 
 })();

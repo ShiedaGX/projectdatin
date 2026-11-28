@@ -10,7 +10,7 @@
   var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  DATA.forEach(function(r){ r.kl = kelas(r.j); r.sk = r.k.map(function(x){return x.s}); r.hay = (r.a+' '+r.p+' '+r.t+' '+r.m+' '+r.k.map(function(x){return x.n}).join(' ')).toLowerCase(); });
+  DATA.forEach(function(r){ r.kl = r.kl || kelas(r.j); r.sk = r.k.map(function(x){return x.s}); r.hay = (r.a+' '+r.p+' '+r.t+' '+r.m+' '+r.k.map(function(x){return x.n}).join(' ')).toLowerCase(); });
 
   var S = {moda:{}, prov:'', jarak:'', sektor:'', q:'', asal:null, tujuan:null, kom:null, top:{asal:5,tujuan:5,sektor:5,kom:5,prov:5}};
   var uniq = function(a){return Array.from(new Set(a))};
@@ -32,8 +32,34 @@
   }
   var rows = function(ex){return DATA.filter(function(r){return pass(r,ex)})};
   function count(list, keyFn, nameFn){
-    var m = {}; list.forEach(function(r){ keyFn(r).forEach(function(k){ var o=m[k.key]||(m[k.key]={key:k.key,nama:k.nama,n:0}); o.n++; }); });
+    var m = Object.create(null); list.forEach(function(r){ keyFn(r).forEach(function(k){ var o=m[k.key]||(m[k.key]={key:k.key,nama:k.nama,n:0}); o.n++; }); });
     return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n||String(a.nama).localeCompare(b.nama)});
+  }
+
+  /*
+   * Komoditas tersimpan pada tingkat tujuan.
+   * Satu entri dapat muncul pada beberapa hubungan moda,
+   * tetapi hanya dihitung sekali pada grafik komoditas.
+   */
+  function entriKomoditasUnik(list){
+    var seen = new Set(), hasil = [];
+
+    list.forEach(function(r){
+      r.k.forEach(function(x,i){
+
+        var key = x.e != null
+          ? String(x.e)
+          : String(r.id)+':'+String(r.di || r.ti)+':'+i;
+
+        if(seen.has(key)) return;
+
+        seen.add(key);
+
+        hasil.push(x);
+      });
+    });
+
+    return hasil;
   }
 
   /* ---------- kontrol filter ---------- */
@@ -73,12 +99,12 @@
     var uni=uniq(asal.concat(tuj));
     var tot=list.reduce(function(a,r){return a+r.j},0), avg=list.length?tot/list.length:0, mx=list.reduce(function(a,r){return Math.max(a,r.j)},0);
     var items=[
-      ['Total Hubungan',list.length,'Pasangan laporan dan tujuan',0],
+      ['Total Hubungan',list.length,'Kombinasi laporan, tujuan, dan moda',0],
       ['Daerah Asal',asal.length,'Kabupaten/kota asal unik',0],
       ['Simpul Tujuan',tuj.length,'Kabupaten/kota tujuan unik',0],
       ['Wilayah Terhubung',uni.length,'Gabungan asal dan tujuan unik',0],
       ['Rata-rata Jarak',Math.round(avg),'Garis lurus, terjauh '+nf.format(Math.round(mx))+' km',0,' km'],
-      ['Hubungan per Daerah',asal.length?list.length/asal.length:0,'Rata-rata tujuan tiap daerah asal',1]
+      ['Hubungan per Daerah',asal.length?list.length/asal.length:0,'Rata-rata hubungan tiap daerah asal',1]
     ];
     var el=$('ias-kpis');
     if(!el.children.length){ el.innerHTML = items.map(function(it,i){return '<article class="intram-connect-kpi"><span>'+it[0]+'</span><strong><b data-i="'+i+'">0</b>'+(it[4]?'<em>'+it[4]+'</em>':'')+'</strong><small></small></article>'}).join(''); }
@@ -142,9 +168,9 @@
     var e=rank('ias-asal',a,'asal','#087f83',function(it){return S.asal&&S.asal.id===Number(it.key)}); e.onclick=function(ev){var b=ev.target.closest('.ias-rank'); if(b) toggleFacet('asal',{id:Number(this._items[b.dataset.i].key),nama:this._items[b.dataset.i].nama}); moreHandler(ev)};
     var t=count(rows({tujuan:1}),function(r){return [{key:r.ti,nama:r.t}]});
     e=rank('ias-tujuan',t,'tujuan','#7c3aed',function(it){return S.tujuan&&S.tujuan.id===Number(it.key)}); e.onclick=function(ev){var b=ev.target.closest('.ias-rank'); if(b) toggleFacet('tujuan',{id:Number(this._items[b.dataset.i].key),nama:this._items[b.dataset.i].nama}); moreHandler(ev)};
-    var sl=rows({sektor:1}), sc=count(sl,function(r){return r.k.map(function(x){return {key:x.s,nama:x.s}})}), stot=sc.reduce(function(a,x){return a+x.n},0);
+    var sl=entriKomoditasUnik(rows({sektor:1})), sc=count(sl,function(x){return [{key:x.s,nama:x.s}]}), stot=sc.reduce(function(a,x){return a+x.n},0);
     e=rank('ias-sektor',sc,'sektor','#0d9488',function(it){return S.sektor===it.key},true,stot); e.onclick=function(ev){var b=ev.target.closest('.ias-rank'); if(b) toggleVal('sektor',this._items[b.dataset.i].key); moreHandler(ev)};
-    var kc=count(rows({kom:1}),function(r){return r.k.map(function(x){return {key:x.n.toLowerCase(),nama:x.n}})});
+    var kc=count(entriKomoditasUnik(rows({kom:1})),function(x){return [{key:x.n.toLowerCase(),nama:x.n}]});
     e=rank('ias-komoditas',kc,'kom','#2563eb',function(it){return S.kom===it.key}); e.onclick=function(ev){var b=ev.target.closest('.ias-rank'); if(b){var k=this._items[b.dataset.i].key; S.kom=S.kom===k?null:k; render()} moreHandler(ev)};
     var pv=count(rows({prov:1}),function(r){return [{key:r.p,nama:r.p}]});
     e=rank('ias-prov',pv,'prov','#d97706',function(it){return S.prov===it.key}); e.onclick=function(ev){var b=ev.target.closest('.ias-rank'); if(b) toggleVal('prov',this._items[b.dataset.i].key); moreHandler(ev)};

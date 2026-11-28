@@ -622,6 +622,107 @@
 @media(max-width:768px){.intram-dashboard .intram-connect-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.intram-dashboard .intram-connect-kpis{grid-template-columns:1fr 1fr;gap:9px}.intram-dashboard .intram-connect-kpi{padding:13px}.intram-dashboard .intram-connect-kpi strong{font-size:24px}}
 
+
+/* =============================================
+   IAS PRESERVE ORIGINAL ANALYSIS
+   ============================================= */
+
+/* Banner lebih ringkas */
+
+.intram-dashboard .intram-hero {
+    padding: 18px 26px 22px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+}
+
+.intram-dashboard .intram-hero-title {
+    font-size: clamp(23px, 2.2vw, 30px);
+    line-height: 1.3;
+    margin-bottom: 7px;
+}
+
+.intram-dashboard .intram-hero-description {
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 0;
+}
+
+/* Informasi administrasi pendukung */
+
+.intram-dashboard .ias-coverage-section {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #d5dfe8;
+}
+
+.intram-dashboard .ias-coverage-heading {
+    margin-bottom: 16px;
+}
+
+.intram-dashboard .ias-coverage-heading h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #18324d;
+    margin: 0 0 5px;
+}
+
+.intram-dashboard .ias-coverage-heading p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #52677c;
+    margin: 0;
+}
+
+.intram-dashboard .ias-coverage-section .intram-kpis {
+    margin-bottom: 18px;
+}
+
+.intram-dashboard .ias-coverage-section .intram-kpi {
+    min-width: 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.intram-dashboard .ias-coverage-section .intram-kpi-value {
+    font-size: 28px;
+}
+
+.intram-dashboard .ias-coverage-section .intram-kpi-label {
+    font-size: 12px;
+}
+
+.intram-dashboard .ias-coverage-section .intram-kpi-foot {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.intram-dashboard .ias-coverage-section .intram-card {
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+/*
+   CSS filter dan enam indikator konektivitas
+   sengaja tidak diubah.
+*/
+
+@media (max-width: 768px) {
+
+    .intram-dashboard .intram-hero {
+        padding: 16px 19px;
+    }
+
+    .intram-dashboard .ias-coverage-heading h2 {
+        font-size: 17px;
+    }
+
+    .intram-dashboard .ias-coverage-section .intram-kpi {
+        padding: 14px;
+    }
+
+}
+
 </style>
 
 <div class="intram-dashboard">
@@ -634,7 +735,7 @@
         <div class="intram-hero-top">
 
             <div class="intram-eyebrow">
-                SISTEM INFORMASI REGIONAL · INTRAM
+                INTEGRASI ANGKUTAN SUBSIDI · INTRAM
             </div>
 
             <div class="intram-logos">
@@ -663,22 +764,80 @@
             Dashboard Konektivitas Regional
         </h1>
 
-        <p class="intram-hero-description">
-            Ringkasan cakupan administrasi, potensi daerah, dan kebutuhan konektivitas untuk mendukung analisis transportasi bersubsidi.
-        </p>
+        <p class="intram-hero-description">Informasi kebutuhan konektivitas wilayah untuk mendukung perencanaan angkutan bersubsidi.</p>
 
-        <div class="intram-hero-tags">
-            <span>Data wilayah terintegrasi</span>
-            <span>Analisis konektivitas regional</span>
-            <span>Transportasi bersubsidi</span>
-        </div>
+
 
     </section>
 
     {{-- =====================================
          KPI
     ===================================== --}}
-    <section class="intram-kpis">
+    <section class="intram-connect-section" id="ias-section" aria-labelledby="intram-connect-heading">
+        <div class="intram-connect-title">
+            <div>
+                <h2 id="intram-connect-heading">Analisis Konektivitas Regional</h2>
+                <p>Ringkasan hubungan kebutuhan angkutan bersubsidi yang dapat dipetakan sesuai hak akses akun. Klik grafik atau gunakan filter untuk menelusuri data.</p>
+            </div>
+            <span class="intram-connect-pill">Verifikasi Final</span>
+        </div>
+
+        <div class="ias-filters" id="ias-filters">
+            <div class="ias-f ias-f-moda"><span class="ias-f-label">Moda</span><div class="ias-chips" id="f-moda"></div></div>
+            <div class="ias-f"><label class="ias-f-label" for="f-prov">Provinsi asal</label><select id="f-prov"></select></div>
+            <div class="ias-f"><label class="ias-f-label" for="f-jarak">Jarak</label><select id="f-jarak"></select></div>
+            <div class="ias-f"><label class="ias-f-label" for="f-sektor">Sektor</label><select id="f-sektor"></select></div>
+            <div class="ias-f ias-grow"><label class="ias-f-label" for="f-q">Cari</label><input id="f-q" type="search" placeholder="Daerah, provinsi, atau komoditas…" autocomplete="off"></div>
+        </div>
+        <div class="ias-status" id="ias-status" aria-live="polite"></div>
+
+        <div id="ias-empty" class="intram-empty" hidden>Belum ada hubungan konektivitas Verifikasi Final yang dapat dipetakan untuk akun ini.</div>
+        <div id="ias-body">
+            <div class="intram-connect-kpis" id="ias-kpis"></div>
+            <div class="intram-insight" id="ias-insight"></div>
+
+            <div class="intram-connect-grid">
+                <article class="intram-card">
+                    <div class="intram-card-heading"><h2>Distribusi Moda Transportasi</h2><p>Klik bagian donut atau legenda untuk menyaring moda.</p></div>
+                    <div class="intram-cdonut" id="ias-donut"></div>
+                </article>
+                <article class="intram-card">
+                    <div class="intram-card-heading"><h2>Sebaran Jarak Hubungan</h2><p>Klik batang untuk menyaring kelas jarak garis lurus.</p></div>
+                    <div class="intram-cols" id="ias-jarak"></div>
+                </article>
+            </div>
+
+            <div class="intram-connect-grid ias-gap">
+                <article class="intram-card"><div class="intram-card-heading"><h2>Daerah Asal</h2><p>Jumlah hubungan per daerah asal.</p></div><div id="ias-asal"></div></article>
+                <article class="intram-card"><div class="intram-card-heading"><h2>Simpul Tujuan</h2><p>Daerah yang paling banyak menjadi tujuan.</p></div><div id="ias-tujuan"></div></article>
+            </div>
+            <div class="intram-connect-grid ias-gap">
+                <article class="intram-card"><div class="intram-card-heading"><h2>Sektor Komoditas</h2><p>Porsi sektor dari seluruh entri komoditas.</p></div><div id="ias-sektor"></div></article>
+                <article class="intram-card"><div class="intram-card-heading"><h2>Komoditas</h2><p>Komoditas yang paling sering tercatat pada tujuan.</p></div><div id="ias-komoditas"></div></article>
+            </div>
+            <div class="intram-connect-grid ias-gap">
+                <article class="intram-card"><div class="intram-card-heading"><h2>Provinsi Asal</h2><p>Provinsi dengan hubungan terbanyak.</p></div><div id="ias-prov"></div></article>
+                <article class="intram-card"><div class="intram-card-heading"><h2>Rata-rata Jarak per Moda</h2><p>Jarak garis lurus rata-rata (km).</p></div><div id="ias-jmoda"></div></article>
+            </div>
+        </div>
+        <p class="intram-connect-note">Top sektor dan komoditas dihitung berdasarkan frekuensi entri komoditas, bukan total volume (satuan dapat berbeda). Sektor yang tidak dapat dipetakan secara unik dikelompokkan sebagai belum terpetakan / ambigu. Statistik ini hanya menghitung pengajuan Verifikasi Final dengan koordinat asal dan tujuan valid. Satu hubungan dihitung untuk setiap kombinasi laporan, tujuan, dan moda. Tujuan dengan beberapa moda menghasilkan beberapa hubungan. Entri komoditas yang sama tetap dihitung satu kali dalam grafik sektor dan komoditas. Jarak adalah garis lurus, bukan layanan transportasi aktual.</p>
+    </section>
+
+<section class="ias-coverage-section"
+         aria-labelledby="ias-coverage-heading">
+
+    <div class="ias-coverage-heading">
+        <h2 id="ias-coverage-heading">
+            Cakupan Data Wilayah
+        </h2>
+
+        <p>
+            Informasi referensi administrasi wilayah
+            dan potensi daerah dalam sistem IAS.
+        </p>
+    </div>
+
+<section class="intram-kpis">
 
         {{-- PROVINSI --}}
         <article class="intram-kpi">
@@ -906,60 +1065,8 @@
 
     </div>
 
+</section>
 
-    {{-- =====================================
-         ANALISIS KONEKTIVITAS (VERIFIKASI FINAL)
-         KPI dan grafik dashboard sebelumnya tetap utuh.
-    ===================================== --}}
-    <section class="intram-connect-section" id="ias-section" aria-labelledby="intram-connect-heading">
-        <div class="intram-connect-title">
-            <div>
-                <h2 id="intram-connect-heading">Analisis Konektivitas Regional</h2>
-                <p>Ringkasan hubungan kebutuhan angkutan bersubsidi yang dapat dipetakan sesuai hak akses akun. Klik grafik atau gunakan filter untuk menelusuri data.</p>
-            </div>
-            <span class="intram-connect-pill">Verifikasi Final</span>
-        </div>
-
-        <div class="ias-filters" id="ias-filters">
-            <div class="ias-f ias-f-moda"><span class="ias-f-label">Moda</span><div class="ias-chips" id="f-moda"></div></div>
-            <div class="ias-f"><label class="ias-f-label" for="f-prov">Provinsi asal</label><select id="f-prov"></select></div>
-            <div class="ias-f"><label class="ias-f-label" for="f-jarak">Jarak</label><select id="f-jarak"></select></div>
-            <div class="ias-f"><label class="ias-f-label" for="f-sektor">Sektor</label><select id="f-sektor"></select></div>
-            <div class="ias-f ias-grow"><label class="ias-f-label" for="f-q">Cari</label><input id="f-q" type="search" placeholder="Daerah, provinsi, atau komoditas…" autocomplete="off"></div>
-        </div>
-        <div class="ias-status" id="ias-status" aria-live="polite"></div>
-
-        <div id="ias-empty" class="intram-empty" hidden>Belum ada hubungan konektivitas Verifikasi Final yang dapat dipetakan untuk akun ini.</div>
-        <div id="ias-body">
-            <div class="intram-connect-kpis" id="ias-kpis"></div>
-            <div class="intram-insight" id="ias-insight"></div>
-
-            <div class="intram-connect-grid">
-                <article class="intram-card">
-                    <div class="intram-card-heading"><h2>Distribusi Moda Transportasi</h2><p>Klik bagian donut atau legenda untuk menyaring moda.</p></div>
-                    <div class="intram-cdonut" id="ias-donut"></div>
-                </article>
-                <article class="intram-card">
-                    <div class="intram-card-heading"><h2>Sebaran Jarak Hubungan</h2><p>Klik batang untuk menyaring kelas jarak garis lurus.</p></div>
-                    <div class="intram-cols" id="ias-jarak"></div>
-                </article>
-            </div>
-
-            <div class="intram-connect-grid ias-gap">
-                <article class="intram-card"><div class="intram-card-heading"><h2>Daerah Asal</h2><p>Jumlah hubungan per daerah asal.</p></div><div id="ias-asal"></div></article>
-                <article class="intram-card"><div class="intram-card-heading"><h2>Simpul Tujuan</h2><p>Daerah yang paling banyak menjadi tujuan.</p></div><div id="ias-tujuan"></div></article>
-            </div>
-            <div class="intram-connect-grid ias-gap">
-                <article class="intram-card"><div class="intram-card-heading"><h2>Sektor Komoditas</h2><p>Porsi sektor dari seluruh entri komoditas.</p></div><div id="ias-sektor"></div></article>
-                <article class="intram-card"><div class="intram-card-heading"><h2>Komoditas</h2><p>Komoditas yang paling sering tercatat pada tujuan.</p></div><div id="ias-komoditas"></div></article>
-            </div>
-            <div class="intram-connect-grid ias-gap">
-                <article class="intram-card"><div class="intram-card-heading"><h2>Provinsi Asal</h2><p>Provinsi dengan hubungan terbanyak.</p></div><div id="ias-prov"></div></article>
-                <article class="intram-card"><div class="intram-card-heading"><h2>Rata-rata Jarak per Moda</h2><p>Jarak garis lurus rata-rata (km).</p></div><div id="ias-jmoda"></div></article>
-            </div>
-        </div>
-        <p class="intram-connect-note">Top sektor dan komoditas dihitung berdasarkan frekuensi entri komoditas, bukan total volume (satuan dapat berbeda). Sektor yang tidak dapat dipetakan secara unik dikelompokkan sebagai belum terpetakan / ambigu. Statistik ini hanya menghitung pengajuan Verifikasi Final dengan koordinat asal dan tujuan valid. Satu pengajuan dengan beberapa tujuan dihitung sebagai beberapa hubungan. Jarak adalah garis lurus, bukan layanan transportasi aktual.</p>
-    </section>
 
     <script>window.__IAS_HUBUNGAN__ = @json($hubungan);</script>
     <script src="{{ asset('js/dashboard-konektivitas.js') }}"></script>

@@ -17,3 +17,11 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# DATIN - Local backup and temporary tests
+*.bak
+*.bak-*
+/storage/framework/test_*
+/storage/framework/hasil_*
+/storage/framework/audit_*
+/storage/framework/diagnosa_*

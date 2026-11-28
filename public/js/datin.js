@@ -721,13 +721,36 @@
 
   /* ---------- Cegah submit ganda ---------- */
   var form = $('#formInput');
+
   if (form) {
     var btn = $('button[type=submit]', form);
-    form.addEventListener('submit', function () {
-      if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+    var teksAsli = btn ? btn.textContent.trim() : '';
+    var sedangKirim = false;
+
+    form.addEventListener('submit', function (e) {
+      if (e.defaultPrevented) return;
+
+      if (sedangKirim) {
+        e.preventDefault();
+        return;
+      }
+
+      sedangKirim = true;
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Menyimpan...';
+      }
     });
+
     window.addEventListener('pageshow', function () {
-      if (btn) { btn.disabled = false; btn.textContent = 'Tambah Data'; }
+      sedangKirim = false;
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = teksAsli;
+      }
+
       batasiModa();
     });
   }

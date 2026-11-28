@@ -53,11 +53,21 @@ class SektorController extends Controller
                 $request->query->remove('analisis_satuan');
             }
         }
-        $analisis = $this->analisisPotensi($request, $semuaSektor);
+
+$analisis = $this->analisisPotensi($request, $semuaSektor);
+
+        $ringkasanTop = $tab === 'analisis'
+            ? $this->ringkasanTopKomoditas(
+                $semuaKomoditasCari,
+                $semuaSektor
+            )
+            : [];
+
 
         return view('admin.sektor.index', [
             'tab' => $tab,
             'analisis' => $analisis,
+            'ringkasanTop' => $ringkasanTop,
             'semuaKomoditasCari' => $semuaKomoditasCari,
             'hasilCariKomoditas' => $hasilCariKomoditas,
             'semuaSektor'    => $semuaSektor,
@@ -185,6 +195,299 @@ class SektorController extends Controller
             'jumlah_satuan' => $kelompokSatuan->count(),
             'kelompok_satuan' => $kelompokSatuan,
             'pemda_semua' => $pemdaSemua,
+        ];
+    }
+
+
+    /**
+     * Ringkasan frekuensi komoditas pada pengajuan final.
+     *
+     * Satu entri adalah satu rincian komoditas tujuan,
+     * bukan satu hubungan moda.
+     *
+     * Data lama hanya digunakan jika tujuan yang sama
+     * belum memiliki rincian versi baru.
+     */
+    private function ringkasanTopKomoditas(
+        $semuaKomoditas,
+        $semuaSektor
+    ): array
+    {
+        $masterNama = $semuaKomoditas->groupBy(
+            fn ($k) => mb_strtolower(
+                trim((string) $k->nama_komoditas)
+            )
+        );
+
+        $sektorMaster = $semuaSektor->keyBy('id_sektor');
+
+        // Format terbaru.
+
+        $baru = DB::table('rute_subsidi_tujuan_komoditas as d')
+            ->join(
+                'rute_subsidi as r',
+                'r.id_rute_subsidi',
+                '=',
+                'd.id_rute_subsidi'
+            )
+            ->join(
+                'kab_kota as asal',
+                'asal.id_kab_kota',
+                '=',
+                'r.id_kab_kota_asal'
+            )
+            ->where(
+                'r.status_pengajuan',
+                'Verifikasi Final'
+            )
+            ->select([
+                'd.nama_komoditas',
+                'r.id_kab_kota_asal',
+                'r.id_rute_subsidi',
+            ]);
+
+        // Format lama.
+
+        $lama = DB::table('rute_subsidi_tujuan as t')
+            ->join(
+                'rute_subsidi as r',
+                'r.id_rute_subsidi',
+                '=',
+                't.id_rute_subsidi'
+            )
+            ->join(
+                'kab_kota as asal',
+                'asal.id_kab_kota',
+                '=',
+                'r.id_kab_kota_asal'
+            )
+            ->where(
+                'r.status_pengajuan',
+                'Verifikasi Final'
+            )
+            ->whereNotExists(function ($sub) {
+
+                $sub->selectRaw('1')
+                    ->from(
+                        'rute_subsidi_tujuan_komoditas as d2'
+                    )
+                    ->whereColumn(
+                        'd2.id_rute_subsidi',
+                        't.id_rute_subsidi'
+                    )
+                    ->whereColumn(
+                        'd2.id_kab_kota_tujuan',
+                        't.id_kab_kota_tujuan'
+                    );
+
+            })
+            ->select([
+                't.komoditas as nama_komoditas',
+                'r.id_kab_kota_asal',
+                'r.id_rute_subsidi',
+            ]);
+
+        /*
+         * Tidak melakukan join ke tabel moda.
+         * Karena komoditas merupakan data tingkat tujuan,
+         * setiap rincian dibaca satu kali.
+         */
+
+        $sumber = $baru->unionAll($lama);
+
+        $komoditas = [];
+        $sektor = [];
+        $pemda = [];
+        $laporan = [];
+
+        $jumlahEntri = 0;
+        $belumTerpetakan = 0;
+
+        foreach (
+            DB::query()
+                ->fromSub($sumber, 'rincian')
+                ->cursor() as $row
+        ) {
+
+            $nama = mb_strtolower(
+                trim((string) $row->nama_komoditas)
+            );
+
+            if ($nama === '') {
+                continue;
+            }
+
+            $jumlahEntri++;
+
+            $pemda[(int) $row->id_kab_kota_asal] = true;
+            $laporan[(int) $row->id_rute_subsidi] = true;
+
+            $cocok = $masterNama->get($nama, collect());
+
+            $idSektor = null;
+            $idKomoditas = null;
+
+            $namaSektor = 'Belum terpetakan';
+
+            /*
+             * Sektor hanya ditetapkan jika nama komoditas
+             * merujuk pada satu sektor yang unik.
+             */
+
+            if (
+                $cocok->isNotEmpty()
+                && $cocok->pluck('id_sektor')->unique()->count() === 1
+            ) {
+
+                $master = $cocok->first();
+
+                $idSektor = (int) $master->id_sektor;
+                $idKomoditas = (int) $master->id_komoditas;
+
+                $dataSektor = $sektorMaster->get($idSektor);
+
+                if ($dataSektor) {
+
+                    $namaSektor = $dataSektor->nama_sektor;
+
+                } else {
+
+                    $idSektor = null;
+                    $idKomoditas = null;
+
+                }
+            }
+
+            if (!isset($komoditas[$nama])) {
+
+                $komoditas[$nama] = [
+                    'nama' => $nama,
+                    'id_komoditas' => $idKomoditas,
+                    'id_sektor' => $idSektor,
+                    'sektor' => $namaSektor,
+                    'entri' => 0,
+                    'pemda' => [],
+                ];
+
+            }
+
+            $komoditas[$nama]['entri']++;
+
+            $komoditas[$nama]['pemda'][
+                (int) $row->id_kab_kota_asal
+            ] = true;
+
+            if ($idSektor === null) {
+
+                $belumTerpetakan++;
+                continue;
+
+            }
+
+            if (!isset($sektor[$idSektor])) {
+
+                $sektor[$idSektor] = [
+                    'id_sektor' => $idSektor,
+                    'nama' => $namaSektor,
+                    'entri' => 0,
+                    'komoditas' => [],
+                    'pemda' => [],
+                ];
+
+            }
+
+            $sektor[$idSektor]['entri']++;
+
+            $sektor[$idSektor]['komoditas'][$nama] = true;
+
+            $sektor[$idSektor]['pemda'][
+                (int) $row->id_kab_kota_asal
+            ] = true;
+        }
+
+        // Urutan konsisten ketika frekuensi sama.
+
+        $urutkan = static function ($a, $b) {
+
+            return ($b['entri'] <=> $a['entri'])
+                ?: strnatcasecmp($a['nama'], $b['nama']);
+
+        };
+
+        $topKomoditas = collect(
+            array_values($komoditas)
+        )->map(function ($item) {
+
+            $item['jumlah_pemda'] = count($item['pemda']);
+
+            unset($item['pemda']);
+
+            return $item;
+
+        })->sort($urutkan)->take(5)->values();
+
+        $topSektor = collect(
+            array_values($sektor)
+        )->map(function ($item) {
+
+            $item['jumlah_pemda'] = count($item['pemda']);
+
+            $item['jumlah_komoditas'] = count(
+                $item['komoditas']
+            );
+
+            unset($item['pemda'], $item['komoditas']);
+
+            return $item;
+
+        })->sort($urutkan)->take(5)->values();
+
+        return [
+            'top_komoditas' => $topKomoditas,
+            'top_sektor' => $topSektor,
+
+            'seluruh_sektor' => collect(array_values($sektor))
+                ->map(function ($item) {
+
+                    $item['jumlah_pemda'] = count(
+                        $item['pemda']
+                    );
+
+                    $item['jumlah_komoditas'] = count(
+                        $item['komoditas']
+                    );
+
+                    unset(
+                        $item['pemda'],
+                        $item['komoditas']
+                    );
+
+                    return $item;
+
+                })->keyBy('id_sektor'),
+
+            'komposisi_sektor' => collect(array_values($komoditas))
+                ->filter(fn ($item) => $item['id_sektor'] !== null)
+                ->groupBy('id_sektor')
+                ->map(function ($items) use ($urutkan) {
+
+                    return $items->map(function ($item) {
+
+                        $item['jumlah_pemda'] = count($item['pemda']);
+
+                        unset($item['pemda']);
+
+                        return $item;
+
+                    })->sort($urutkan)->values();
+
+                }),
+            'jumlah_komoditas' => count($komoditas),
+            'jumlah_sektor' => count($sektor),
+            'jumlah_entri' => $jumlahEntri,
+            'jumlah_pemda' => count($pemda),
+            'jumlah_laporan' => count($laporan),
+            'belum_terpetakan' => $belumTerpetakan,
         ];
     }
 

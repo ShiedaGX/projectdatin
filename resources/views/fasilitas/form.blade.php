@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', $fasilitas ? 'Edit Fasilitas' : 'Tambah Fasilitas')
+@section('title', $fasilitas ? 'Ubah Fasilitas' : 'Tambah Fasilitas')
 
-@section('heading', $fasilitas ? 'Edit Fasilitas Transportasi' : 'Tambah Fasilitas Transportasi')
+@section('heading', $fasilitas ? 'Ubah Fasilitas Transportasi' : 'Tambah Fasilitas Transportasi')
 
-@section('subheading', 'Kelola data referensi fasilitas transportasi')
+
 
 @section('content')
 
@@ -441,6 +441,575 @@
             flex: 1;
         }
     }
+
+    /* ==========================================
+       IAS FACILITY WORKSPACE
+       ========================================== */
+
+    .facility-form-page {
+        width: 100%;
+        max-width: 1280px;
+        min-width: 0;
+        margin: 0 auto;
+    }
+
+    .facility-form-page > .facility-form-card {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* ==========================================
+       HEADER
+       ========================================== */
+
+    .facility-form-header {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 14px;
+
+        margin: 0 0 18px;
+        padding: 18px 20px;
+
+        background: #fff;
+        border: 1px solid #dce5ee;
+        border-radius: 11px;
+
+        box-sizing: border-box;
+    }
+
+    .facility-header-icon {
+        width: 45px;
+        height: 45px;
+
+        flex: 0 0 45px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #e7f7f4;
+        border: 1px solid #d0ece6;
+        border-radius: 10px;
+
+        color: #087e73;
+    }
+
+    .facility-header-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .facility-form-header > div:not(.facility-header-icon) {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .facility-form-header h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #173557;
+        margin: 0 0 4px;
+        line-height: 1.4;
+    }
+
+    .facility-form-header p {
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .facility-form-badge {
+        font-size: 11px;
+        padding: 6px 9px;
+        border-radius: 6px;
+        font-weight: 600;
+        background: #e7f7f4;
+        flex-shrink: 0;
+    }
+
+    /* ==========================================
+       WORKSPACE UTAMA
+       ========================================== */
+
+    .facility-workspace {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 0.82fr) minmax(0, 1.18fr);
+
+        grid-template-areas:
+            "identity location"
+            "status location"
+            "guidance location";
+
+        grid-template-rows: auto auto 1fr;
+
+        align-items: start;
+        gap: 15px;
+
+        min-width: 0;
+    }
+
+    .facility-identity {
+        grid-area: identity;
+    }
+
+    .facility-location {
+        grid-area: location;
+        align-self: stretch;
+    }
+
+    .facility-status {
+        grid-area: status;
+    }
+
+    .facility-guidance {
+        grid-area: guidance;
+    }
+
+    .facility-workspace > .facility-section {
+        min-width: 0;
+        margin: 0;
+        padding: 18px;
+
+        background: #fff;
+        border: 1px solid #dce5ee;
+        border-radius: 11px;
+
+        box-sizing: border-box;
+    }
+
+    /* ==========================================
+       SECTION HEADER
+       ========================================== */
+
+    .facility-section-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+
+        margin: 0 0 17px;
+        padding-bottom: 13px;
+
+        border-bottom: 1px solid #e5ebf2;
+    }
+
+    .facility-section-head > div {
+        min-width: 0;
+    }
+
+    .facility-section-number {
+        width: 29px;
+        height: 29px;
+
+        flex: 0 0 29px;
+
+        border-radius: 7px;
+        background: #e7f7f4;
+        color: #087e73;
+
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .facility-section-title {
+        font-size: 15px;
+        font-weight: 650;
+        line-height: 1.4;
+        color: #173557;
+    }
+
+    .facility-section-desc {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #64748b;
+    }
+
+    /* ==========================================
+       IDENTITAS
+       ========================================== */
+
+    .facility-identity .facility-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .facility-field {
+        min-width: 0;
+        margin-bottom: 15px;
+    }
+
+    .facility-identity > .facility-field:last-child,
+    .facility-status > .facility-field:last-child {
+        margin-bottom: 0;
+    }
+
+    .facility-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 7px;
+    }
+
+    .facility-input,
+    .facility-select {
+        width: 100%;
+        min-width: 0;
+        height: 39px;
+
+        padding: 0 11px;
+
+        border: 1px solid #d1dce8;
+        border-radius: 7px;
+
+        background: #fff;
+        font-size: 13px;
+
+        box-sizing: border-box;
+    }
+
+    .facility-input::placeholder {
+        color: #8a9aab;
+    }
+
+    .facility-input:focus,
+    .facility-select:focus {
+        border-color: #0d9488;
+        box-shadow: 0 0 0 3px rgba(13,148,136,.10);
+    }
+
+    .facility-help {
+        font-size: 11.5px;
+        color: #64748b;
+        line-height: 1.65;
+        margin-top: 6px;
+    }
+
+    .facility-error {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* Tom Select */
+
+    .facility-form-page .ts-control {
+        min-height: 39px;
+        padding: 9px 11px;
+        border-radius: 7px;
+        font-size: 12px;
+    }
+
+    .facility-form-page .ts-dropdown {
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    /* ==========================================
+       PETA GEOSPASIAL
+       ========================================== */
+
+    .facility-map-card {
+        margin-bottom: 17px;
+        border-radius: 9px;
+        border: 1px solid #dce5ee;
+        overflow: hidden;
+    }
+
+    .facility-map-header {
+        background: #f5f7fa;
+        padding: 12px 13px;
+        gap: 8px;
+    }
+
+    .facility-map-header h3 {
+        font-size: 13px;
+        font-weight: 650;
+        margin: 0 0 4px;
+    }
+
+    .facility-map-header p {
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: #64748b;
+    }
+
+    .facility-map-label {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 5px 7px;
+        border-radius: 5px;
+        flex-shrink: 0;
+    }
+
+    #facility-map {
+        width: 100%;
+        height: 440px;
+        min-height: 320px;
+        background: #e6eef4;
+        z-index: 1;
+    }
+
+    .facility-map-footer {
+        padding: 11px 13px;
+        gap: 9px;
+    }
+
+    .facility-map-status {
+        flex: 1;
+        min-width: 0;
+        color: #64748b;
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .facility-map-status.is-set {
+        color: #087e73;
+    }
+
+    .facility-map-status svg {
+        flex-shrink: 0;
+    }
+
+    .facility-map-reset {
+        padding: 7px 9px;
+        font-size: 11px;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    /* Input koordinat */
+
+    .facility-location .facility-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .facility-location .facility-field {
+        margin-bottom: 0;
+    }
+
+    .facility-location .facility-input {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================
+       KETENTUAN PENGISIAN
+       ========================================== */
+
+    .facility-guidance {
+        min-width: 0;
+        padding: 15px 17px;
+
+        background: #f6faf9;
+        border: 1px solid #d5e8e4;
+        border-radius: 9px;
+
+        color: #52677c;
+        font-size: 12px;
+        line-height: 1.7;
+
+        box-sizing: border-box;
+    }
+
+    .facility-guidance-heading {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+
+        margin-bottom: 9px;
+        color: #087e73;
+    }
+
+    .facility-guidance-heading strong {
+        font-size: 12px;
+        font-weight: 650;
+    }
+
+    .facility-guidance ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .facility-guidance li {
+        margin-bottom: 5px;
+    }
+
+    .facility-guidance li:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ==========================================
+       FOOTER
+       ========================================== */
+
+    .facility-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        margin-top: 18px;
+        padding: 14px 18px;
+
+        background: #fff;
+        border: 1px solid #dce5ee;
+        border-radius: 10px;
+    }
+
+    .facility-footer-note {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+
+        margin-right: auto;
+
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .facility-footer-note svg {
+        flex-shrink: 0;
+        color: #087e73;
+    }
+
+    .facility-form-actions .btn {
+        min-height: 39px;
+        padding: 0 15px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .facility-btn-save {
+        background: #0d9488;
+        border-color: #0d9488;
+        color: #fff;
+        min-width: 145px;
+    }
+
+    .facility-btn-save:hover {
+        background: #087e73;
+        border-color: #087e73;
+    }
+
+    .facility-btn-cancel {
+        min-width: 75px;
+    }
+
+    /* ==========================================
+       RESPONSIVE
+       ========================================== */
+
+    @media (min-width: 1600px) {
+
+        #facility-map {
+            height: 490px;
+        }
+
+    }
+
+    @media (max-width: 1100px) {
+
+        .facility-workspace {
+            grid-template-columns: minmax(0, 1fr);
+
+            grid-template-areas:
+                "identity"
+                "location"
+                "status"
+                "guidance";
+
+            grid-template-rows: auto;
+        }
+
+        .facility-identity .facility-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 14px;
+        }
+
+        #facility-map {
+            height: 380px;
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .facility-form-header {
+            flex-direction: row;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .facility-header-icon {
+            width: 36px;
+            height: 36px;
+            flex-basis: 36px;
+        }
+
+        .facility-header-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .facility-form-header h2 {
+            font-size: 16px;
+        }
+
+        .facility-form-badge {
+            display: none;
+        }
+
+        .facility-workspace {
+            gap: 12px;
+        }
+
+        .facility-workspace > .facility-section {
+            padding: 14px;
+        }
+
+        .facility-identity .facility-grid,
+        .facility-location .facility-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+        }
+
+        .facility-map-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        #facility-map {
+            height: 310px;
+            min-height: 280px;
+        }
+
+        .facility-footer-note {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .facility-form-actions .btn {
+            flex: 1;
+        }
+
+    }
+
 </style>
 
 
@@ -454,6 +1023,26 @@
 
         <div class="facility-form-header">
 
+<div class="facility-header-icon">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <path d="M3 21h18"/>
+        <path d="M5 21V9l7-6 7 6v12"/>
+        <path d="M9 21v-7h6v7"/>
+        <circle cx="12" cy="9" r="1"/>
+
+    </svg>
+
+</div>
+
+
             <div>
 
                 <h2>
@@ -461,8 +1050,7 @@
                 </h2>
 
                 <p>
-                    Kelola identitas, wilayah administratif,
-                    dan titik lokasi fasilitas transportasi.
+                    Lengkapi identitas dan lokasi fasilitas transportasi.
                 </p>
 
             </div>
@@ -495,35 +1083,7 @@
              INFORMASI
         ========================================= --}}
 
-        <div class="facility-info">
 
-            <svg
-                viewBox="0 0 24 24"
-                width="19"
-                height="19"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 11v5M12 8h.01"/>
-            </svg>
-
-            <div>
-                Fasilitas merupakan data referensi yang terpisah dari
-                pengajuan Pemda.
-
-                Kabupaten/kota digunakan untuk menghubungkan fasilitas
-                dengan master wilayah IAS.
-
-                Koordinat harus menunjukkan lokasi fasilitas sebenarnya,
-                bukan titik pusat kabupaten/kota.
-            </div>
-
-        </div>
 
 
         {{-- =========================================
@@ -547,7 +1107,10 @@
                  SECTION 1
             ========================================= --}}
 
-            <div class="facility-section">
+
+<div class="facility-workspace">
+
+    <div class="facility-section facility-identity">
 
                 <div class="facility-section-head">
 
@@ -562,8 +1125,7 @@
                         </h3>
 
                         <p class="facility-section-desc">
-                            Informasi dasar fasilitas transportasi
-                            yang akan digunakan sebagai data referensi.
+                            Lengkapi identitas fasilitas transportasi.
                         </p>
 
                     </div>
@@ -581,7 +1143,7 @@
                             class="facility-label"
                             for="ft-moda"
                         >
-                            Jenis Moda
+                            Moda Transportasi
                             <span class="facility-required">*</span>
                         </label>
 
@@ -668,7 +1230,7 @@
                         class="facility-label"
                         for="ft-kab"
                     >
-                        Kabupaten/Kota Terkait
+                        Kabupaten/Kota
                     </label>
 
                     <select
@@ -702,9 +1264,7 @@
                     </select>
 
                     <p class="facility-help">
-                        Cari wilayah dengan mengetik nama kabupaten/kota.
-                        Pemilihan wilayah akan memusatkan peta,
-                        tetapi tidak otomatis menentukan lokasi fasilitas.
+                        Pilih wilayah administratif fasilitas. Peta akan diarahkan ke wilayah tersebut tanpa mengubah koordinat fasilitas.
                     </p>
 
                     @error('id_kab_kota')
@@ -717,15 +1277,7 @@
 
             </div>
 
-
-            <div class="facility-divider"></div>
-
-
-            {{-- =========================================
-                 SECTION 2
-            ========================================= --}}
-
-            <div class="facility-section">
+    <div class="facility-section facility-location">
 
                 <div class="facility-section-head">
 
@@ -762,7 +1314,7 @@
                             </h3>
 
                             <p>
-                                Klik peta atau geser pin untuk mengatur koordinat.
+                                Klik peta atau geser penanda untuk menentukan lokasi.
                             </p>
 
                         </div>
@@ -844,7 +1396,7 @@
                                 <path d="M3 4v7h7"/>
                             </svg>
 
-                            Reset Tampilan
+                            Atur Ulang Peta
 
                         </button>
 
@@ -863,7 +1415,7 @@
                             class="facility-label"
                             for="ft-lat"
                         >
-                            Latitude
+                            Lintang (Latitude)
                             <span class="facility-required">*</span>
                         </label>
 
@@ -900,7 +1452,7 @@
                             class="facility-label"
                             for="ft-lon"
                         >
-                            Longitude
+                            Bujur (Longitude)
                             <span class="facility-required">*</span>
                         </label>
 
@@ -934,15 +1486,7 @@
 
             </div>
 
-
-            <div class="facility-divider"></div>
-
-
-            {{-- =========================================
-                 SECTION 3
-            ========================================= --}}
-
-            <div class="facility-section">
+    <div class="facility-section facility-status">
 
                 <div class="facility-section-head">
 
@@ -957,8 +1501,7 @@
                         </h3>
 
                         <p class="facility-section-desc">
-                            Atur apakah fasilitas dapat digunakan
-                            sebagai referensi dalam sistem.
+                            Tentukan status penggunaan fasilitas.
                         </p>
 
                     </div>
@@ -1024,11 +1567,80 @@
             </div>
 
 
+<div class="facility-guidance">
+
+    <div class="facility-guidance-heading">
+
+        <svg viewBox="0 0 24 24"
+             width="17"
+             height="17"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 8h.01"/>
+        </svg>
+
+        <strong>Ketentuan Pengisian</strong>
+
+    </div>
+
+    <ul>
+        <li>
+            Fasilitas merupakan data referensi yang terpisah
+            dari pengajuan Pemerintah Daerah.
+        </li>
+        <li>
+            Pilih kabupaten/kota sesuai wilayah administratif
+            fasilitas.
+        </li>
+        <li>
+            Koordinat harus menunjukkan lokasi fasilitas
+            sebenarnya, bukan titik pusat kabupaten/kota.
+        </li>
+        <li>
+            Tanda <span class="facility-required">*</span>
+            menunjukkan data yang wajib diisi.
+        </li>
+    </ul>
+
+</div>
+
+
+</div>
+
+
+
             {{-- =========================================
                  TOMBOL AKSI
             ========================================= --}}
 
             <div class="facility-form-actions">
+
+<div class="facility-footer-note">
+
+    <svg viewBox="0 0 24 24"
+         width="16"
+         height="16"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+
+    </svg>
+
+    Pastikan data fasilitas sudah sesuai sebelum disimpan.
+
+</div>
+
 
                 <a
                     href="{{ route('fasilitas.index') }}"

@@ -400,49 +400,26 @@ class RekomendasiController extends Controller
     ) {
         $user = $request->user();
 
-        $pengajuan = $rekomendasi->pengajuan;
+        abort_unless(
+            $user && $rekomendasi->bisaDiaksesOleh($user),
+            404
+        );
 
-        abort_unless($pengajuan, 404);
-
-        $rute = $pengajuan->rute;
-
-        $boleh = $user->isSuperAdmin()
-            || (
-                $user->isIntram()
-                && (
-                    $user->bisa('rekomendasi_teknis.unggah')
-                    || $user->bisa('cakupan.lihat_unggahan')
-                )
-            )
-            || (
-                $user->isModa()
-                && $user->id_moda !== null
-                && (int) $pengajuan->id_moda
-                    === (int) $user->id_moda
-            )
-            || (
-                $rute
-                && $rute->pemda
-                && $rute->pemda->id_user !== null
-                && (int) $rute->pemda->id_user
-                    === (int) $user->id_user
-            );
-
-        abort_unless($boleh, 404);
+        $disk = Storage::disk('local');
 
         abort_unless(
-            Storage::disk('local')->exists(
-                $rekomendasi->path_file
-            ),
+            is_string($rekomendasi->path_file)
+            && $rekomendasi->path_file !== ''
+            && $disk->exists($rekomendasi->path_file),
             404
         );
 
         return $request->boolean('unduh')
-            ? Storage::disk('local')->download(
+            ? $disk->download(
                 $rekomendasi->path_file,
                 $rekomendasi->nama_file
             )
-            : Storage::disk('local')->response(
+            : $disk->response(
                 $rekomendasi->path_file,
                 $rekomendasi->nama_file
             );

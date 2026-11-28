@@ -3,8 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\FasilitasTransportasi;
-use App\Models\RuteSubsidi;
-use App\Support\StatusPengajuan;
+use App\Support\KonektivitasRegional;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -40,60 +39,135 @@ class PetaGeospasialController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | QUERY PENGAJUAN BERDASARKAN HAK AKSES
+    | HUBUNGAN MULTIMODA BERDASARKAN HAK AKSES
     |--------------------------------------------------------------------------
     */
 
-    private function queryPengajuan($pengguna)
+    /*
+     * IAS GS.01 MULTIMODA
+     *
+     * Sumber data pengajuan menggunakan kontrak
+     * yang sama dengan Dashboard dan Peta Konektivitas.
+     */
+
+    private function pengajuanGeospasial($pengguna): array
     {
-        $query = RuteSubsidi::query()
-            ->where(
-                'status_pengajuan',
-                StatusPengajuan::FINAL
-            );
+        $pengajuan = [];
 
-        /*
-         * INTRAM dan SuperAdmin melihat seluruh
-         * pengajuan yang sudah final.
-         */
-        if ($this->bisaMelihatSemua($pengguna)) {
-            return $query;
+        foreach (
+            KonektivitasRegional::hubunganGeospasial($pengguna)
+            as $item
+        ) {
+            $asal = $item['asal'];
+            $tujuan = $item['tujuan'];
+
+            $pengajuan[] = [
+
+                // ID laporan induk.
+                'id' => (int) $item['id_rute_subsidi'],
+
+                // ID unik hubungan tujuan dan moda.
+                'id_hubungan' =>
+                    (int) $item['id_hubungan'],
+
+                'id_detail_tujuan' =>
+                    (int) $item['id_detail_tujuan'],
+
+                'id_rute_subsidi_moda' =>
+                    (int) $item['id_rute_subsidi_moda'],
+
+                'laporan' =>
+                    $item['nomor_laporan'],
+
+                'tanggal_pengajuan' =>
+                    $item['tanggal_pengajuan'] ?? null,
+
+                // Pertahankan format numerik untuk JS lama.
+                'moda' =>
+                    (int) $item['id_moda'],
+
+                'nama_moda' =>
+                    $item['nama_moda'],
+
+                'id_asal' =>
+                    (int) $asal->id_kab_kota,
+
+                'id_tujuan' =>
+                    (int) $tujuan->id_kab_kota,
+
+                'asal' =>
+                    $this->formatWilayah($asal),
+
+                'tujuan' =>
+                    $this->formatWilayah($tujuan),
+
+                'klasifikasi' =>
+                    $item['klasifikasi'],
+
+                'jarak' =>
+                    $item['jarak'],
+
+                'kelas_jarak' =>
+                    $item['kelas_jarak'],
+
+                'status_pengajuan' =>
+                    $item['status_pengajuan'],
+
+                'status_moda' =>
+                    $item['status_moda'],
+
+                'kategori_geospasial' =>
+                    $item['kategori_geospasial'],
+
+                'label_geospasial' =>
+                    $item['label_geospasial'],
+
+                'siklus_review' =>
+                    $item['siklus_review'],
+
+                'komoditas' =>
+                    $item['komoditas'],
+
+            ];
         }
 
-        /*
-         * Moda hanya melihat pengajuan sesuai
-         * dengan id_moda milik akunnya.
-         */
-        if ($pengguna->isModa()) {
-            if ($pengguna->id_moda === null) {
-                return $query->whereRaw('1 = 0');
+        return $pengajuan;
+    }
+
+    private function formatWilayah($kab): array
+    {
+        return [
+            'id' =>
+                (int) $kab->id_kab_kota,
+
+            'nama' =>
+                $kab->nama_lengkap,
+
+            'provinsi' =>
+                $kab->provinsi?->nama_provinsi ?? '',
+
+            'lat' =>
+                (float) $kab->latitude,
+
+            'lon' =>
+                (float) $kab->longitude,
+        ];
+    }
+
+    private function memilikiHubunganModa(
+        $pengguna,
+        int $idModa
+    ): bool {
+        foreach (
+            KonektivitasRegional::hubungan($pengguna)
+            as $item
+        ) {
+            if ((int) $item['id_moda'] === $idModa) {
+                return true;
             }
-
-            return $query->where(
-                'id_moda',
-                $pengguna->id_moda
-            );
         }
 
-        /*
-         * Pemda hanya melihat pengajuan
-         * yang berasal dari akun Pemda tersebut.
-         */
-        if ($this->adalahPemda($pengguna)) {
-            return $query->whereHas(
-                'pemda',
-                fn ($q) => $q->where(
-                    'id_user',
-                    $pengguna->id_user
-                )
-            );
-        }
-
-        /*
-         * Role lain tidak diberikan akses
-         * terhadap data pengajuan.
-         */
-        return $query->whereRaw('1 = 0');
+        return false;
     }
 
     /*
@@ -114,57 +188,7 @@ class PetaGeospasialController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $query = $this->queryPengajuan($pengguna);
-
-        $pengajuan = [];
-
-        $query
-            ->with([
-                'kabKotaAsal',
-                'tujuan',
-            ])
-            ->orderBy('id_rute_subsidi')
-            ->chunk(150, function ($batch) use (&$pengajuan) {
-
-                foreach ($batch as $rute) {
-
-                    $asal = $rute->kabKotaAsal;
-
-                    if (! $this->valid($asal)) {
-                        continue;
-                    }
-
-                    foreach ($rute->tujuan as $tujuan) {
-
-                        if (! $this->valid($tujuan)) {
-                            continue;
-                        }
-
-                        $pengajuan[] = [
-                            'id' => (int) $rute->id_rute_subsidi,
-
-                            'laporan' => $rute->nomor_laporan,
-
-                            'moda' => (int) $rute->id_moda,
-
-                            'id_asal' => (int) $asal->id_kab_kota,
-
-                            'asal' => [
-                                'nama' => $asal->nama_lengkap,
-                                'lat' => (float) $asal->latitude,
-                                'lon' => (float) $asal->longitude,
-                            ],
-
-                            'tujuan' => [
-                                'nama' => $tujuan->nama_lengkap,
-                                'lat' => (float) $tujuan->latitude,
-                                'lon' => (float) $tujuan->longitude,
-                            ],
-                        ];
-
-                    }
-                }
-            });
+        $pengajuan = $this->pengajuanGeospasial($pengguna);
 
         /*
         |--------------------------------------------------------------------------
@@ -201,6 +225,8 @@ class PetaGeospasialController extends Controller
 
             $modaDiizinkan = collect($pengajuan)
                 ->pluck('moda')
+                ->map(fn ($id) => (int) $id)
+                ->filter(fn ($id) => $id > 0)
                 ->unique()
                 ->values()
                 ->all();
@@ -398,6 +424,11 @@ class PetaGeospasialController extends Controller
 
             'pengajuanPeta' => $pengajuan,
 
+            'bolehAnalisisPraFinal' =>
+                \App\Support\KelayakanGeospasial::bolehPraFinal(
+                    $pengguna
+                ),
+
             'fasilitasDatabase' => $hasilFasilitas,
 
             'statistikFasilitas' => [
@@ -502,22 +533,7 @@ class PetaGeospasialController extends Controller
             * asin(min(1, sqrt($a)));
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | VALIDASI KOORDINAT KABUPATEN/KOTA
-    |--------------------------------------------------------------------------
-    */
-
-    private function valid($kab): bool
-    {
-        return $kab
-            && is_numeric($kab->latitude)
-            && is_numeric($kab->longitude)
-            && abs((float) $kab->latitude) <= 90
-            && abs((float) $kab->longitude) <= 180;
-    }
-
-    /*
+/*
     |--------------------------------------------------------------------------
     | VALIDASI KOORDINAT FASILITAS
     |--------------------------------------------------------------------------
@@ -574,10 +590,10 @@ class PetaGeospasialController extends Controller
                 ! $bolehMelihatRel
                 && $this->adalahPemda($pengguna)
             ) {
-                $bolehMelihatRel = $this
-                    ->queryPengajuan($pengguna)
-                    ->where('id_moda', 4)
-                    ->exists();
+                $bolehMelihatRel = $this->memilikiHubunganModa(
+                    $pengguna,
+                    4
+                );
             }
 
             abort_unless($bolehMelihatRel, 403);

@@ -72,11 +72,53 @@ Route::middleware(['auth', AkunAktif::class])->group(function () {
     Route::get('/peta-konektivitas', [PetaController::class, 'index'])
         ->name('peta.index');
 
+    // IAS CONNECTIVITY EXPORT
+
+    Route::post(
+        '/peta-konektivitas/export/xlsx',
+        [\App\Http\Controllers\PetaExportController::class, 'xlsx']
+    )
+        ->middleware(['auth', 'throttle:10,1'])
+        ->name('peta.export.xlsx');
+
+
     Route::get('/peta-geospasial', [PetaGeospasialController::class, 'index'])
         ->name('peta.geospasial');
 
     Route::get('/peta-geospasial/data/{layer}', [PetaGeospasialController::class, 'data'])
         ->name('peta.geospasial.data');
+
+    // IAS GSD.06 ROUTING API
+
+    Route::post(
+        '/peta-geospasial/routing',
+        [\App\Http\Controllers\RoutingController::class, 'calculate']
+    )
+        ->middleware('throttle:datin-routing')
+        ->name('peta.geospasial.routing');
+
+    // END IAS GSD.06 ROUTING API
+
+    // IAS GSD.03B1 ROAD API
+
+    Route::get(
+        '/peta-geospasial/jalan-pu/manifest',
+        [\App\Http\Controllers\JalanNasionalController::class, 'manifest']
+    )
+        ->middleware('throttle:240,1')
+        ->name('peta.geospasial.jalan.manifest');
+
+    Route::get(
+        '/peta-geospasial/jalan-pu/{level}/{province}',
+        [\App\Http\Controllers\JalanNasionalController::class, 'geometry']
+    )
+        ->where('level', 'lod[123]')
+        ->where('province', '[0-9]{2}')
+        ->middleware('throttle:240,1')
+        ->name('peta.geospasial.jalan.geometry');
+
+    // END IAS GSD.03B1 ROAD API
+
 
 
     Route::get(

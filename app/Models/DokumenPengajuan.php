@@ -1,35 +1,102 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class DokumenPengajuan extends Model
 {
     protected $table = 'dokumen_pengajuan';
+
     protected $primaryKey = 'id_dokumen_pengajuan';
+
     public $timestamps = true;
-    protected $casts = ['tanggal_upload' => 'datetime'];
-    protected $fillable = ['id_rute_subsidi', 'id_user', 'jenis_dokumen', 'nama_file', 'nomor_surat', 'path_file', 'versi_dokumen', 'tanggal_upload'];
 
-    public function rute(): BelongsTo { return $this->belongsTo(RuteSubsidi::class, 'id_rute_subsidi', 'id_rute_subsidi'); }
-    public function pengunggah(): BelongsTo { return $this->belongsTo(User::class, 'id_user', 'id_user'); }
+    protected $casts = [
+        'tanggal_upload' => 'datetime',
+    ];
 
-    /** Pemilik pengajuan, Super Admin, Intram, dan Moda yang moda-nya sama dengan moda pengajuan. */
+    protected $fillable = [
+        'id_rute_subsidi',
+        'id_user',
+        'jenis_dokumen',
+        'nama_file',
+        'nomor_surat',
+        'path_file',
+        'versi_dokumen',
+        'tanggal_upload',
+    ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relasi laporan induk
+    |--------------------------------------------------------------------------
+    */
+
+    public function rute(): BelongsTo
+    {
+        return $this->belongsTo(
+            RuteSubsidi::class,
+            'id_rute_subsidi',
+            'id_rute_subsidi'
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relasi pengunggah dokumen
+    |--------------------------------------------------------------------------
+    */
+
+    public function pengunggah(): BelongsTo
+    {
+        return $this->belongsTo(
+            User::class,
+            'id_user',
+            'id_user'
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Hak akses dokumen pengajuan
+    |--------------------------------------------------------------------------
+    |
+    | Dokumen pengajuan merupakan dokumen laporan induk.
+    |
+    | Pengguna yang dapat mengakses:
+    |
+    | 1. Pemda pemilik laporan.
+    | 2. Super Admin.
+    | 3. INTRAM.
+    | 4. User Moda yang terdaftar pada laporan tersebut.
+    |
+    | Pemeriksaan dilakukan berdasarkan laporan tertentu,
+    | bukan berdasarkan seluruh laporan milik Pemda.
+    |
+    | Dokumen CHR memiliki pemeriksaan akses tersendiri
+    | melalui model PengajuanSurat.
+    |
+    */
+
     public function bisaDiunduhOleh(User $user): bool
     {
         $rute = $this->rute;
+
+        if (!$rute) {
+            return false;
+        }
+
         $pemda = $rute->pemda;
 
-        if ($pemda->id_user !== null && (int) $pemda->id_user === (int) $user->id_user) {
-            return true;
-        }
-        if ($user->isSuperAdmin() || $user->isIntram()) {
-            return true;
+        if (!$pemda) {
+            return false;
         }
 
-        return $user->isModa() && $user->id_moda !== null && (int) $rute->id_moda === (int) $user->id_moda;
+        return $pemda->dokumenLaporanBisaDiunduhOleh(
+            $user,
+            $rute
+        );
     }
 }
