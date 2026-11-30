@@ -29,7 +29,9 @@ class PetaController extends Controller
         */
 
         foreach (
-            KonektivitasRegional::hubungan($pengguna)
+            ($pengguna->isIntram()
+                ? KonektivitasRegional::hubunganMonitoring($pengguna)
+                : KonektivitasRegional::hubungan($pengguna))
             as $item
         ) {
             $asal = $item['asal'];
@@ -91,6 +93,18 @@ class PetaController extends Controller
                 'id_rute_subsidi_moda' =>
                     $item['id_rute_subsidi_moda'],
 
+                'status_monitoring' =>
+                    $item['status_monitoring'] ?? null,
+
+                'status_pengajuan' =>
+                    $item['status_pengajuan'],
+
+                'status_moda' =>
+                    $item['status_moda'],
+
+                'siklus_review' =>
+                    $item['siklus_review'],
+
                 'laporan' =>
                     $item['nomor_laporan'],
 
@@ -141,6 +155,8 @@ class PetaController extends Controller
 
             'rutePeta' =>
                 $rutePeta,
+
+            'monitoringIntram' => $pengguna->isIntram(),
 
             'modaTerkunci' =>
                 $pengguna->isModa(),

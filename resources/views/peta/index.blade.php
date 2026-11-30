@@ -2,7 +2,7 @@
 
 @section('title', 'Peta Konektivitas Regional')
 @section('heading', 'Peta Konektivitas Regional')
-@section('subheading', 'Pengajuan Verifikasi Final')
+@section('subheading', ($monitoringIntram ?? false) ? 'Monitoring Pengajuan Subsidi' : 'Pengajuan Verifikasi Final')
 
 @section('content')
 
@@ -4355,7 +4355,15 @@
             <h2>Peta Kebutuhan Angkutan Bersubsidi</h2>
 
             <p>
-                Data berstatus <strong>Verifikasi Final</strong>
+                @if($monitoringIntram ?? false)
+                    Data <strong>Monitoring Pengajuan Subsidi</strong>
+                @else
+                    @if($monitoringIntram ?? false)
+                    Data <strong>Monitoring Pengajuan Subsidi</strong>
+                @else
+                    Data berstatus <strong>Verifikasi Final</strong>
+                @endif
+                @endif
                 sesuai hak akses akun yang sedang login.
                 Titik menggunakan koordinat kabupaten/kota
                 dalam database IAS.
@@ -4400,6 +4408,41 @@
                 <label>Klasifikasi daerah</label>
                 <div id="pk-klas" class="pk-toggles"></div>
             </div>
+
+            @if($monitoringIntram ?? false)
+
+                <div class="pk-field">
+
+                    <label for="pk-status-monitoring">
+                        Status pengajuan
+                    </label>
+
+                    <select id="pk-status-monitoring">
+                        <option value="">Semua status</option>
+                        <option value="baru">Pengajuan Baru Pemda</option>
+                        <option value="chr">Belum Terbit CHR</option>
+                        <option value="review">CHR Dalam Review</option>
+                        <option value="menunggu_chr">Menunggu Kelengkapan CHR</option>
+                        <option value="srt">Belum Terbit SRT</option>
+                        <option value="final">Verifikasi Final</option>
+                    </select>
+
+                </div>
+
+                <div class="pk-field">
+
+                    <label for="pk-monitoring-mode">
+                        Warna garis
+                    </label>
+
+                    <select id="pk-monitoring-mode">
+                        <option value="status">Status pengajuan</option>
+                        <option value="moda">Moda transportasi</option>
+                    </select>
+
+                </div>
+
+            @endif
 
             <div class="pk-field">
 
@@ -5025,7 +5068,7 @@
 
             <p>
                 Gambaran hubungan kebutuhan angkutan
-                bersubsidi berdasarkan pengajuan Verifikasi Final.
+                bersubsidi berdasarkan pengajuan sesuai hak akses.
             </p>
         </div>
 
@@ -5172,6 +5215,51 @@
 
     const points = @json($titikPeta);
     const routes = @json($rutePeta);
+
+    const monitoringIntram = @json($monitoringIntram ?? false);
+
+    const statusMonitoring = {
+        baru: {
+            label: 'Pengajuan Baru Pemda',
+            color: '#2563eb'
+        },
+        chr: {
+            label: 'Belum Terbit CHR',
+            color: '#d97706'
+        },
+        review: {
+            label: 'CHR Dalam Review',
+            color: '#0891b2'
+        },
+        menunggu_chr: {
+            label: 'Menunggu Kelengkapan CHR',
+            color: '#64748b'
+        },
+        srt: {
+            label: 'Belum Terbit SRT',
+            color: '#9333ea'
+        },
+        final: {
+            label: 'Verifikasi Final',
+            color: '#16a34a'
+        }
+    };
+
+    function cocokStatusMonitoring(r) {
+        if (!monitoringIntram) return true;
+
+        const status = document.getElementById(
+            'pk-status-monitoring'
+        )?.value || '';
+
+        return !status || r.status_monitoring === status;
+    }
+
+    function labelStatusMonitoring(r) {
+        return statusMonitoring[r.status_monitoring]?.label
+            || r.status_moda
+            || '-';
+    }
 
     const byId = new Map(
         points.map(p => [p.id, p])
@@ -6441,6 +6529,10 @@
 
         return routes.filter(r => {
 
+            if (!cocokStatusMonitoring(r)) {
+                return false;
+            }
+
             if (
                 !cocokPeriodePengajuan(
                     r,
@@ -7274,6 +7366,38 @@
                 Jarak lurus:
                 <strong>${esc(r.jarak)} km</strong>
             </p>
+
+            ${monitoringIntram ? `
+                <p>
+                    Status:
+                    <strong style="color:${
+                        statusMonitoring[r.status_monitoring]?.color
+                        || '#64748b'
+                    }">
+                        ${esc(labelStatusMonitoring(r))}
+                    </strong>
+                </p>
+                <p>
+                    Status Moda: ${esc(r.status_moda || '-')}
+                    · Siklus ${esc(String(r.siklus_review || 1))}
+                </p>
+            ` : ''}
+
+            ${monitoringIntram ? `
+                <p>
+                    Status:
+                    <strong style="color:${
+                        statusMonitoring[r.status_monitoring]?.color
+                        || '#64748b'
+                    }">
+                        ${esc(labelStatusMonitoring(r))}
+                    </strong>
+                </p>
+                <p>
+                    Status Moda: ${esc(r.status_moda || '-')}
+                    · Siklus ${esc(String(r.siklus_review || 1))}
+                </p>
+            ` : ''}
 
             ${tabelKomoditas(r)}
 
@@ -9732,7 +9856,7 @@
                 <span>
 
                     Peringkat berdasarkan jumlah hubungan
-                    pengajuan berstatus Verifikasi Final
+                    pengajuan sesuai status yang ditampilkan
                     sesuai filter aktif.
 
                     Pilih wilayah untuk memfokuskan peta
@@ -10059,6 +10183,12 @@
 
     function modeVisualisasiAktif() {
 
+        if (monitoringIntram) {
+            return document.getElementById(
+                'pk-monitoring-mode'
+            )?.value || 'status';
+        }
+
         return 'moda';
 
     }
@@ -10162,6 +10292,11 @@
 
     function warnaGarisVisual(r, mode) {
 
+        if (monitoringIntram && mode === 'status') {
+            return statusMonitoring[r.status_monitoring]?.color
+                || '#64748b';
+        }
+
         if (mode === 'klasifikasi') {
 
             // Gunakan palet klasifikasi IAS.
@@ -10253,6 +10388,28 @@
             'pk-legend-heading';
 
         legenda.replaceChildren();
+
+        if (monitoringIntram && mode === 'status') {
+
+            heading.textContent = 'Status Pengajuan:';
+
+            legenda.appendChild(heading);
+
+            Object.values(statusMonitoring).forEach(item => {
+                legenda.appendChild(
+                    itemLegendaVisual(item.label, item.color)
+                );
+            });
+
+            const desc = select('pk-visual-description');
+
+            if (desc) {
+                desc.textContent =
+                    'Warna garis mengikuti tahapan pengajuan subsidi.';
+            }
+
+            return;
+        }
 
         if (mode === 'klasifikasi') {
 
@@ -10407,9 +10564,7 @@
 
     function pasangModeVisualisasi() {
 
-        select('pk-visual-mode')
-
-            .addEventListener('change', () => {
+        select('pk-visual-mode')?.addEventListener('change', () => {
 
                 sembunyikanSmartTooltip();
 
@@ -10537,7 +10692,7 @@
 
         select('pk-empty').textContent =
 
-            'Belum ada rute Verifikasi Final yang ' +
+            (monitoringIntram ? 'Belum ada rute pengajuan yang ' : (monitoringIntram ? 'Belum ada rute pengajuan yang ' : 'Belum ada rute Verifikasi Final yang ')) +
 
             'sesuai filter dan memiliki koordinat lengkap.';
 
@@ -10946,6 +11101,10 @@
 
         return routes.filter(r => {
 
+            if (!cocokStatusMonitoring(r)) {
+                return false;
+            }
+
             if (
                 !cocokPeriodePengajuan(
                     r,
@@ -11068,7 +11227,7 @@
 
             deskripsi.textContent =
                 fmt(rs.length) +
-                ' hubungan Verifikasi Final sesuai filter';
+                (monitoringIntram ? ' hubungan pengajuan sesuai filter' : (monitoringIntram ? ' hubungan pengajuan sesuai filter' : ' hubungan Verifikasi Final sesuai filter'));
 
         }
 
@@ -12607,6 +12766,60 @@
 
     pasangModeVisualisasi();
 
+    if (monitoringIntram) {
+
+        document.getElementById('pk-status-monitoring')
+            ?.addEventListener('change', () => {
+                update();
+            });
+
+        document.getElementById('pk-monitoring-mode')
+            ?.addEventListener('change', () => {
+                update();
+            });
+
+        select('pk-reset-filter').addEventListener(
+            'click',
+            () => {
+                document.getElementById(
+                    'pk-status-monitoring'
+                ).value = '';
+
+                document.getElementById(
+                    'pk-monitoring-mode'
+                ).value = 'status';
+            },
+            true
+        );
+    }
+
+    if (monitoringIntram) {
+
+        document.getElementById('pk-status-monitoring')
+            ?.addEventListener('change', () => {
+                update();
+            });
+
+        document.getElementById('pk-monitoring-mode')
+            ?.addEventListener('change', () => {
+                update();
+            });
+
+        select('pk-reset-filter').addEventListener(
+            'click',
+            () => {
+                document.getElementById(
+                    'pk-status-monitoring'
+                ).value = '';
+
+                document.getElementById(
+                    'pk-monitoring-mode'
+                ).value = 'status';
+            },
+            true
+        );
+    }
+
     // IAS INTERACTIVE DETAIL CARD
 
     let iasInteractiveCard = null;
@@ -12745,7 +12958,7 @@
         const modeLabels = {
             moda: 'Moda transportasi',
             klasifikasi: 'Klasifikasi daerah',
-            intensitas: 'Intensitas hubungan'
+            intensitas: 'Intensitas hubungan', status: 'Status pengajuan'
         };
 
         const periode = periodePengajuanAktif
@@ -12762,6 +12975,11 @@
                     ? periode.awal + ' s.d. ' + periode.akhir
                     : 'Semua periode'
             ),
+
+            ...(monitoringIntram ? [
+                'Status pengajuan: ' +
+                    pilihan('pk-status-monitoring')
+            ] : []),
 
             'Moda: ' + pilihan('pk-moda'),
 

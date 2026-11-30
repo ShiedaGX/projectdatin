@@ -57,9 +57,21 @@ final class KonektivitasRegional
         );
     }
 
+    public static function hubunganMonitoring(User $pengguna): Generator
+    {
+        abort_unless($pengguna->isIntram(), 403);
+
+        yield from self::bacaHubungan(
+            $pengguna,
+            false,
+            true
+        );
+    }
+
     private static function bacaHubungan(
         User $pengguna,
-        bool $praFinal
+        bool $praFinal,
+        bool $monitoring = false
     ): Generator
     {
         /*
@@ -69,16 +81,26 @@ final class KonektivitasRegional
         */
 
         $query = RuteSubsidiTujuanModa::query()
-            ->whereHas('rute', function ($rute) use ($pengguna, $praFinal) {
+            ->whereHas('rute', function ($rute) use ($pengguna, $praFinal, $monitoring) {
                 $rute->whereIn(
                     'status_pengajuan',
-                    $praFinal
+                    $monitoring
                         ? [
-                            StatusPengajuan::FINAL,
+                            StatusPengajuan::MENUNGGU,
+                            'Diajukan',
+                            'Disetujui',
+                            StatusPengajuan::REVISI,
                             StatusPengajuan::V1,
                             StatusPengajuan::V2,
+                            StatusPengajuan::FINAL,
                         ]
-                        : [StatusPengajuan::FINAL]
+                        : ($praFinal
+                            ? [
+                                StatusPengajuan::FINAL,
+                                StatusPengajuan::V1,
+                                StatusPengajuan::V2,
+                            ]
+                            : [StatusPengajuan::FINAL])
                 );
 
                 if (
@@ -155,6 +177,16 @@ final class KonektivitasRegional
         ]);
 
 
+        if ($monitoring) {
+            $query->with([
+                'ruteModa.pengajuanSurat',
+                'rute.ruteModa.pengajuanSurat',
+                'rute.rekomendasiAktif',
+            ]);
+        }
+
+        $cacheSrt = [];
+
         if ($praFinal) {
 
             $query->with([
@@ -193,10 +225,7 @@ final class KonektivitasRegional
             $kategoriGeospasial =
                 KelayakanGeospasial::FINAL;
 
-            if (
-                $rute->status_pengajuan
-                    !== StatusPengajuan::FINAL
-            ) {
+            if (!$monitoring && $rute->status_pengajuan !== StatusPengajuan::FINAL) {
                 if (!$praFinal) {
                     continue;
                 }
@@ -234,6 +263,20 @@ final class KonektivitasRegional
                 && (int) $pengguna->id_moda !== $idModa
             ) {
                 continue;
+            }
+
+            $statusMonitoring = null;
+
+            if ($monitoring) {
+                $statusMonitoring = self::statusMonitoring(
+                    $rute,
+                    $relasiModa,
+                    $cacheSrt
+                );
+
+                if ($statusMonitoring === null) {
+                    continue;
+                }
             }
 
             $asal = $rute->kabKotaAsal;
@@ -321,6 +364,8 @@ final class KonektivitasRegional
                 'status_moda' =>
                     $relasiModa->status_pengajuan,
 
+                'status_monitoring' => $statusMonitoring,
+
                 'kategori_geospasial' =>
                     $kategoriGeospasial,
 
@@ -343,6 +388,114 @@ final class KonektivitasRegional
     | KOMODITAS PER TUJUAN
     |--------------------------------------------------------------------------
     */
+
+    private static function statusMonitoring(
+        $rute,
+        $moda,
+        array &$cacheSrt
+    ): ?string {
+        $status = StatusPengajuan::normalisasi(
+            $moda->status_pengajuan
+        );
+
+        $statusInduk = StatusPengajuan::normalisasi(
+            $rute->status_pengajuan
+        );
+
+        if ($status === StatusPengajuan::MENUNGGU) {
+            return 'baru';
+        }
+
+        if (!in_array($status, [
+            StatusPengajuan::V1,
+            StatusPengajuan::V2,
+            StatusPengajuan::FINAL,
+            'Disetujui',
+        ], true)) {
+            return null;
+        }
+
+        $chr = $moda->pengajuanSurat
+            ->filter(function ($surat) use ($rute, $moda) {
+                return (int) $surat->siklus_review
+                        === (int) $moda->siklus_review
+                    && (int) $surat->id_rute_subsidi
+                        === (int) $rute->id_rute_subsidi
+                    && (int) $surat->id_moda
+                        === (int) $moda->id_moda;
+            })
+            ->sortByDesc('id_pengajuan_surat')
+            ->first();
+
+        /*
+         * Pertahankan laporan final yang sudah ada,
+         * termasuk kompatibilitas data lama.
+         */
+
+        if ($statusInduk === StatusPengajuan::FINAL) {
+            return 'final';
+        }
+
+        if (!$chr) {
+            return 'chr';
+        }
+
+        if (in_array($chr->status, [
+            SuratOptions::TERKIRIM,
+            SuratOptions::DALAM_REVIEW,
+        ], true)) {
+            return 'review';
+        }
+
+        if ($chr->status !== SuratOptions::DISETUJUI) {
+            return 'chr';
+        }
+
+        /*
+         * SRT merupakan dokumen laporan induk.
+         * Semua CHR harus disetujui.
+         */
+
+        $id = (int) $rute->id_rute_subsidi;
+
+        if (!array_key_exists($id, $cacheSrt)) {
+
+            $semuaChr = $rute->semua_chr_disetujui;
+
+            $revisiTerbuka =
+                \App\Models\PermintaanRevisi::query()
+                    ->untukLaporan($id)
+                    ->terbuka()
+                    ->exists();
+
+            $cacheSrt[$id] = [
+                'semua_chr' => $semuaChr,
+                'revisi' => $revisiTerbuka,
+                'srt_aktif' => $rute->srt_aktif !== null,
+            ];
+        }
+
+        $kondisi = $cacheSrt[$id];
+
+        if (
+            !$kondisi['semua_chr']
+            || $kondisi['revisi']
+            || $statusInduk !== StatusPengajuan::V2
+        ) {
+            return 'menunggu_chr';
+        }
+
+        /*
+         * Jangan menyimpulkan final hanya
+         * berdasarkan keberadaan SRT aktif.
+         */
+
+        if ($kondisi['srt_aktif']) {
+            return 'menunggu_chr';
+        }
+
+        return 'srt';
+    }
 
     private static function komoditasTujuan(
         $rute,

@@ -186,7 +186,23 @@ const sangatJauh = jarak !== null && jarak >= 2000;
         for (const k of d.komoditas) {
             const n = norm(k.nama), u = norm(k.satuan_data);
             const q = Number(String(k.jumlah || '').replace(',', '.'));
-            if (!n || !u || !Number.isFinite(q) || q <= 0) continue;
+            if (!n) continue;
+
+            const jumlahValid =
+                String(k.jumlah ?? '').trim() !== '' &&
+                Number.isFinite(q) &&
+                q > 0;
+
+            const dataKuantitasLengkap =
+                jumlahValid && Boolean(u);
+
+            if (!dataKuantitasLengkap) {
+                catatan.add(
+                    k.nama + ': jumlah atau satuan belum tersedia. ' +
+                    'Rekomendasi menggunakan karakteristik komoditas ' +
+                    'dan kondisi geografis. Kapasitas muatan belum dapat dinilai.'
+                );
+            }
             const sektor = (cariSektor(n) || []).map(norm);
             if (/wisatawan|penumpang/.test(n) || /wisatawan|penumpang/.test(u)) {
                 orang = true;
@@ -202,7 +218,15 @@ const sangatJauh = jarak !== null && jarak >= 2000;
                 catatan.add(k.nama + ': kajian angkutan khusus dan izin diperlukan.'); continue;
             }
             barang = true;
-            const kg = /^(ton|tonase)$/.test(u) ? q*1000 : /^(kg|kilogram)$/.test(u) ? q : /^(kwintal|kuintal)$/.test(u) ? q*100 : null;
+            const kg = dataKuantitasLengkap
+                ? /^(ton|tonase)$/.test(u)
+                    ? q * 1000
+                    : /^(kg|kilogram)$/.test(u)
+                        ? q
+                        : /^(kwintal|kuintal)$/.test(u)
+                            ? q * 100
+                            : null
+                : null;
             if (kg !== null && kg >= 10000) besar = true;
             if (u === 'ekor' || /\bhidup\b/.test(n)) {
                 darat.add('angkutan hewan sesuai jenis'); laut.add('kapal dengan fasilitas angkutan hewan');

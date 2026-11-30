@@ -555,11 +555,11 @@ return $semua->map(function ($k) use ($referensi, $stasiun) {
                             (string) $k['nama']
                         ),
 
-                        'jumlah' => $k['jumlah'],
+                        'jumlah' => $k['jumlah'] ?? null,
 
                         'satuan_data' => trim(
-                            (string) $k['satuan_data']
-                        ),
+                            (string) ($k['satuan_data'] ?? '')
+                        ) ?: null,
                     ])
                     ->values()
                     ->all(),
@@ -627,10 +627,12 @@ return $semua->map(function ($k) use ($referensi, $stasiun) {
                 }
 
                 if (
-                    ! is_numeric($kom['jumlah'])
-                    || ! is_finite((float) $kom['jumlah'])
-                    || (float) $kom['jumlah'] <= 0
-                    || round((float) $kom['jumlah'], 2) <= 0
+                    $kom['jumlah'] !== null
+                    && (
+                        !is_numeric($kom['jumlah'])
+                        || !is_finite((float) $kom['jumlah'])
+                        || round((float) $kom['jumlah'], 2) <= 0
+                    )
                 ) {
                     throw ValidationException::withMessages([
                         "$field.jumlah" =>
@@ -638,12 +640,7 @@ return $semua->map(function ($k) use ($referensi, $stasiun) {
                     ]);
                 }
 
-                if ($kom['satuan_data'] === '') {
-                    throw ValidationException::withMessages([
-                        "$field.satuan_data" =>
-                            'Satuan data komoditas wajib diisi.',
-                    ]);
-                }
+                
             }
         }
 

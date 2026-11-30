@@ -62,6 +62,17 @@ final class PetaExportController extends Controller
     {
         abort_unless($request->user(), 403);
 
+        $monitoringIntram = $request->user()->isIntram();
+
+        $statusLabels = [
+            'baru' => 'Pengajuan Baru Pemda',
+            'chr' => 'Belum Terbit CHR',
+            'review' => 'CHR Dalam Review',
+            'menunggu_chr' => 'Menunggu Kelengkapan CHR',
+            'srt' => 'Belum Terbit SRT',
+            'final' => 'Verifikasi Final',
+        ];
+
         abort_unless(
             class_exists(\ZipArchive::class),
             503,
@@ -75,9 +86,15 @@ final class PetaExportController extends Controller
             'komoditas' => ['nullable', 'string', 'max:200'],
             'periode_awal' => ['nullable', 'date_format:Y-m-d'],
             'periode_akhir' => ['nullable', 'date_format:Y-m-d'],
-            'mode' => ['nullable', 'in:moda,klasifikasi,intensitas'],
+            'mode' => ['nullable', 'in:moda,klasifikasi,intensitas,status'],
             'keterangan_filter' => ['nullable', 'string', 'max:2000'],
         ]);
+
+        abort_if(
+            !$monitoringIntram
+                && ($data['mode'] ?? '') === 'status',
+            403
+        );
 
         $sektor = $this->normalisasi(
             $data['sektor'] ?? ''
@@ -114,7 +131,9 @@ final class PetaExportController extends Controller
 
         if ($diminta !== []) {
             foreach (
-                KonektivitasRegional::hubungan($request->user())
+                ($monitoringIntram
+                    ? KonektivitasRegional::hubunganMonitoring($request->user())
+                    : KonektivitasRegional::hubungan($request->user()))
                 as $item
             ) {
                 $id = (int) $item['id_hubungan'];
@@ -330,6 +349,23 @@ final class PetaExportController extends Controller
             $data['keterangan_filter'] ?? '-'
         ];
 
+        if ($monitoringIntram) {
+            $rows[] = [
+                'Cakupan data',
+                'Monitoring pengajuan subsidi INTRAM'
+            ];
+
+            foreach ($statusLabels as $key => $label) {
+                $jumlahStatus = count(array_filter(
+                    $hasil,
+                    fn ($item) =>
+                        ($item['status_monitoring'] ?? '') === $key
+                ));
+
+                $rows[] = [$label, $jumlahStatus];
+            }
+        }
+
         $rows[] = ['Hubungan konektivitas', count($hasil)];
         $rows[] = ['Daerah asal', count($asal)];
         $rows[] = ['Daerah tujuan', count($tujuan)];
@@ -423,6 +459,11 @@ final class PetaExportController extends Controller
             'Klasifikasi',
             'Jarak lurus (km)',
             'ID hubungan',
+            ...($monitoringIntram ? [
+                'Status Monitoring',
+                'Status Moda',
+                'Siklus Review',
+            ] : []),
         ]);
 
         $i = 0;
@@ -440,6 +481,12 @@ final class PetaExportController extends Controller
                 $item['klasifikasi'],
                 (float) $item['jarak'],
                 (int) $item['id_hubungan'],
+                ...($monitoringIntram ? [
+                    $statusLabels[$item['status_monitoring'] ?? '']
+                        ?? '-',
+                    $item['status_moda'] ?? '-',
+                    $item['siklus_review'] ?? null,
+                ] : []),
             ];
         }
 
@@ -530,7 +577,9 @@ final class PetaExportController extends Controller
             ['IAS - REKAP KONEKTIVITAS REGIONAL'],
             $rows,
             'Konektivitas Regional',
-            [36, 42, 30, 36, 34, 36, 26, 24, 30, 24, 26],
+            ($monitoringIntram
+                ? [36, 42, 30, 36, 34, 36, 26, 24, 30, 24, 26, 34, 30, 18]
+                : [36, 42, 30, 36, 34, 36, 26, 24, 30, 24, 26]),
             $bold
         );
 

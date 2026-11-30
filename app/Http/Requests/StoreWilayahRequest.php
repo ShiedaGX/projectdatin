@@ -217,14 +217,14 @@ class StoreWilayahRequest extends FormRequest
             ],
 
             'tujuan.*.komoditas.*.jumlah' => [
-                'required',
+                'nullable',
                 'numeric',
                 'gt:0',
                 'max:9999999999',
             ],
 
             'tujuan.*.komoditas.*.satuan_data' => [
-                'required',
+                'nullable',
                 'string',
                 Rule::in($satuanAktif),
             ],

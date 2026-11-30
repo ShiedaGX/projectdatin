@@ -415,46 +415,376 @@
         </fieldset>
 
         {{-- Potensi unggulan --}}
-        <fieldset class="field">
-            <legend>Potensi Unggulan Daerah</legend>
+<fieldset class="field">
+    <legend>Potensi Unggulan Daerah</legend>
 
-            <div class="stack">
-                @for ($i = 0; $i < 5; $i++)
-                    <input
-                        type="text"
-                        name="potensi[]"
-                        maxlength="200"
-                        autocomplete="off"
-                        aria-label="Potensi unggulan {{ $i + 1 }}"
-                        placeholder="{{ $i < 4 ? 'Masukkan Potensi Unggulan Daerah' : 'Lainnya' }}"
-                        value="{{ old('potensi.' . $i, $isian['potensi'][$i] ?? '') }}"
-                    >
-                @endfor
+    @php
+        $masterPotensi = \App\Models\MasterSektor::query()
+            ->with('komoditas')
+            ->orderBy('urutan')
+            ->get()
+            ->map(fn ($s) => [
+                'id' => $s->id_sektor,
+                'nama' => $s->nama_sektor,
+                'komoditas' => $s->komoditas
+                    ->sortBy('nama_komoditas')
+                    ->map(fn ($k) => [
+                        'id' => $k->id_komoditas,
+                        'nama' => $k->nama_komoditas,
+                    ])
+                    ->values()
+                    ->all(),
+            ])->values();
 
-                <ul
-                    class="ac-list sektor-list"
-                    id="sektorList"
-                    role="listbox"
-                    aria-label="Saran sektor potensi"
-                    hidden
-                ></ul>
+        $potensiAwal = old(
+            'potensi',
+            $isian['potensi'] ?? []
+        );
+    @endphp
+
+    <style>
+        #potensiAsalRows .potensi-asal-row {
+            border: 1px solid #dbe5eb;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 9px;
+            background: #fff;
+        }
+
+        #potensiAsalRows .potensi-asal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        #potensiAsalRows .potensi-asal-control {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        #potensiAsalRows .potensi-asal-control input {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        #potensiAsalRows .potensi-asal-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        #potensiAsalRows .potensi-asal-legacy {
+            color: #b45309;
+            font-size: 12px;
+        }
+
+        @media (max-width: 560px) {
+            #potensiAsalRows .potensi-asal-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+        }
+    </style>
+
+    <div class="stack" id="potensiAsalRows">
+
+        @for ($i = 0; $i < 5; $i++)
+            <div class="potensi-asal-row">
+
+                <small style="display:block;font-weight:700;margin-bottom:10px">
+                    Potensi {{ $i + 1 }}
+                </small>
+
+                <div class="potensi-asal-grid">
+
+                    <div class="potensi-asal-control">
+                        <label class="potensi-asal-label">
+                            Sektor
+                        </label>
+
+                        <input
+                            type="text"
+                            class="potensi-asal-sektor"
+                            list="daftar-sektor-{{ $i }}"
+                            placeholder="Cari sektor..."
+                            autocomplete="off"
+                            aria-label="Sektor potensi {{ $i + 1 }}"
+                        >
+
+                        <datalist id="daftar-sektor-{{ $i }}">
+                            @foreach ($masterPotensi as $s)
+                                <option value="{{ $s['nama'] }}"></option>
+                            @endforeach
+                        </datalist>
+                    </div>
+
+                    <div class="potensi-asal-control">
+                        <label class="potensi-asal-label">
+                            Komoditas
+                        </label>
+
+                        <input
+                            type="text"
+                            class="potensi-asal-komoditas"
+                            list="daftar-komoditas-{{ $i }}"
+                            placeholder="Cari komoditas..."
+                            autocomplete="off"
+                            aria-label="Komoditas potensi {{ $i + 1 }}"
+                        >
+
+                        <datalist id="daftar-komoditas-{{ $i }}">
+                        </datalist>
+                    </div>
+
+                </div>
+
+                <input
+                    type="hidden"
+                    name="potensi[]"
+                    class="potensi-asal-value"
+                    value="{{ $potensiAwal[$i] ?? '' }}"
+                >
+
+                <small
+                    class="potensi-asal-legacy"
+                    style="display:block;margin-top:7px"
+                    hidden>
+                </small>
+
             </div>
+        @endfor
 
-            <p class="hint" id="potensiHint" aria-live="polite">
-                Isi satu potensi pada setiap kolom.
-                Ketik atau klik kolom untuk melihat saran sektor.
-            </p>
+    </div>
 
-            @error('potensi')
-                <p class="error">{{ $message }}</p>
-            @enderror
+    <p class="hint" id="potensiHint">
+        Cari atau pilih sektor dan komoditas.
+        Komoditas yang dipilih akan otomatis mengisi sektor
+        apabila hanya cocok dengan satu sektor.
+        Minimal satu dan maksimal lima potensi.
+    </p>
 
-            @error('potensi.*')
-                <p class="error">{{ $message }}</p>
-            @enderror
+    @error('potensi')
+        <p class="error">{{ $message }}</p>
+    @enderror
 
-            <script type="application/json" id="data-sektor">@json($sektor)</script>
-        </fieldset>
+    @error('potensi.*')
+        <p class="error">{{ $message }}</p>
+    @enderror
+
+    <script>
+    (() => {
+        const master = @json($masterPotensi);
+
+        const norm = value => String(value ?? '')
+            .trim()
+            .toLocaleLowerCase('id');
+
+        const rows = document.querySelectorAll(
+            '#potensiAsalRows .potensi-asal-row'
+        );
+
+        rows.forEach(row => {
+
+            const sektor = row.querySelector(
+                '.potensi-asal-sektor'
+            );
+
+            const komoditas = row.querySelector(
+                '.potensi-asal-komoditas'
+            );
+
+            const nilai = row.querySelector(
+                '.potensi-asal-value'
+            );
+
+            const legacy = row.querySelector(
+                '.potensi-asal-legacy'
+            );
+
+            const daftar = document.getElementById(
+                komoditas.getAttribute('list')
+            );
+
+            const awal = nilai.value.trim();
+
+            function cariSektor() {
+                return master.find(s =>
+                    norm(s.nama) === norm(sektor.value)
+                );
+            }
+
+            function isiDaftarKomoditas() {
+                const s = cariSektor();
+
+                const daftarKomoditas = s
+                    ? s.komoditas
+                    : master.flatMap(x => x.komoditas);
+
+                const unik = new Map();
+
+                daftarKomoditas.forEach(k => {
+                    if (!unik.has(norm(k.nama))) {
+                        unik.set(norm(k.nama), k.nama);
+                    }
+                });
+
+                daftar.replaceChildren();
+
+                [...unik.values()].forEach(nama => {
+                    daftar.appendChild(
+                        new Option(nama)
+                    );
+                });
+            }
+
+            function sinkron() {
+                const s = cariSektor();
+
+                let pilihan = [];
+
+                if (s) {
+                    pilihan = s.komoditas.filter(k =>
+                        norm(k.nama) === norm(komoditas.value)
+                    );
+                } else {
+                    master.forEach(x => {
+                        x.komoditas.forEach(k => {
+                            if (
+                                norm(k.nama) === norm(komoditas.value)
+                            ) {
+                                pilihan.push({
+                                    sektor: x,
+                                    komoditas: k
+                                });
+                            }
+                        });
+                    });
+
+                    if (pilihan.length === 1) {
+                        sektor.value = pilihan[0].sektor.nama;
+                        isiDaftarKomoditas();
+                        nilai.value =
+                            `${pilihan[0].sektor.nama} (${pilihan[0].komoditas.nama})`;
+
+                        legacy.hidden = true;
+                        return;
+                    }
+                }
+
+                if (s && pilihan.length === 1) {
+                    nilai.value =
+                        `${s.nama} (${pilihan[0].nama})`;
+
+                    legacy.hidden = true;
+                } else {
+                    nilai.value = '';
+                }
+            }
+
+            sektor.addEventListener('input', () => {
+                isiDaftarKomoditas();
+                sinkron();
+            });
+
+            sektor.addEventListener('change', () => {
+                const s = cariSektor();
+
+                if (s) {
+                    const cocok = s.komoditas.some(k =>
+                        norm(k.nama) === norm(komoditas.value)
+                    );
+
+                    if (!cocok) {
+                        komoditas.value = '';
+                    }
+                }
+
+                isiDaftarKomoditas();
+                sinkron();
+            });
+
+            komoditas.addEventListener('input', () => {
+                const kata = norm(komoditas.value);
+
+                // Cari komoditas di seluruh master.
+                // Jika hanya ada satu sektor yang cocok,
+                // sektor akan terisi otomatis.
+                const cocok = [];
+
+                master.forEach(s => {
+                    s.komoditas.forEach(k => {
+                        if (norm(k.nama) === kata && kata !== '') {
+                            cocok.push({s, k});
+                        }
+                    });
+                });
+
+                if (cocok.length === 1) {
+                    sektor.value = cocok[0].s.nama;
+                    isiDaftarKomoditas();
+                }
+
+                sinkron();
+            });
+
+            komoditas.addEventListener('change', sinkron);
+
+            // Pulihkan data lama.
+            if (awal) {
+                const pasangan = awal.match(/^(.+?)\s*\((.+)\)$/);
+
+                if (pasangan) {
+                    const s = master.find(x =>
+                        norm(x.nama) === norm(pasangan[1])
+                    );
+
+                    const k = s?.komoditas.find(x =>
+                        norm(x.nama) === norm(pasangan[2])
+                    );
+
+                    if (s && k) {
+                        sektor.value = s.nama;
+                        komoditas.value = k.nama;
+                        isiDaftarKomoditas();
+                        sinkron();
+                    } else {
+                        legacy.textContent =
+                            'Potensi lama: ' + awal;
+                        legacy.hidden = false;
+                    }
+                } else {
+                    const cocok = [];
+
+                    master.forEach(s => {
+                        s.komoditas.forEach(k => {
+                            if (norm(k.nama) === norm(awal)) {
+                                cocok.push({s, k});
+                            }
+                        });
+                    });
+
+                    if (cocok.length === 1) {
+                        sektor.value = cocok[0].s.nama;
+                        komoditas.value = cocok[0].k.nama;
+                        isiDaftarKomoditas();
+                        sinkron();
+                    } else {
+                        legacy.textContent =
+                            'Potensi lama: ' + awal;
+                        legacy.hidden = false;
+                    }
+                }
+            }
+
+            isiDaftarKomoditas();
+        });
+
+    })();
+    </script>
+</fieldset>
 
         {{-- RUTE TUJUAN DAN KOMODITAS --}}
         {{-- ===================================================== --}}
@@ -517,7 +847,7 @@
 
             <p class="tujuan-kosong" id="tujuanKosong">
                 Belum ada tujuan. Cari dan pilih kabupaten/kota di atas,
-                lalu pilih moda transportasi, komoditas, jumlah, dan satuannya.
+                lalu pilih moda transportasi dan komoditas. Jumlah dan satuan bersifat opsional.
             </p>
 
             {{-- Saran komoditas --}}
@@ -531,7 +861,7 @@
                 Satu daerah asal dapat memiliki lebih dari satu tujuan.
                 Setiap tujuan dapat memiliki lebih dari satu moda
                 dan lebih dari satu komoditas.
-                Setiap komoditas harus memiliki jumlah dan satuan data.
+                Jumlah dan satuan data boleh dikosongkan apabila belum diketahui.
             </p>
 
             @error('tujuan')
@@ -785,12 +1115,82 @@
 
     .kom-row {
         margin-top: .35rem;
+        position: relative;
+    }
+
+    .kom-row:focus-within {
+        z-index: 20;
     }
 
     .kom-row input,
     .kom-row select {
         width: 100%;
         min-width: 0;
+    }
+
+    /* Autocomplete komoditas: tampil langsung saat pengguna mengetik. */
+    .kom-autocomplete {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .kom-autocomplete:focus-within {
+        z-index: 30;
+    }
+
+    .kom-autocomplete > input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .kom-saran {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        max-height: 220px;
+        overflow-y: auto;
+        padding: 4px;
+        margin: 0;
+        list-style: none;
+        background: #fff;
+        border: 1px solid #bae6fd;
+        border-radius: 9px;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, .14);
+    }
+
+    .kom-saran[hidden] {
+        display: none !important;
+    }
+
+    .kom-saran button {
+        display: block;
+        width: 100%;
+        padding: 9px 10px;
+        border: 0;
+        border-radius: 6px;
+        background: #fff;
+        color: #0f172a;
+        text-align: left;
+        font: inherit;
+        font-size: .86rem;
+        cursor: pointer;
+    }
+
+    .kom-saran button:hover,
+    .kom-saran button:focus {
+        outline: none;
+        background: #ecfeff;
+        color: #0e7490;
+    }
+
+    .kom-saran-kosong {
+        padding: 9px 10px;
+        color: #64748b;
+        font-size: .8rem;
     }
 
     .kom-row .sektor {
@@ -845,7 +1245,7 @@
             grid-template-columns: 1fr 1fr 2rem;
         }
 
-        .kom-row input:first-child,
+        .kom-row .kom-autocomplete,
         .kom-row .sektor {
             grid-column: 1 / -1;
         }
@@ -1164,7 +1564,7 @@
         satuan.name =
             `tujuan[${i}][komoditas][${m}][satuan_data]`;
 
-        satuan.required = true;
+        satuan.required = false;
 
         satuan.setAttribute(
             'aria-label',
@@ -1280,7 +1680,23 @@ const sangatJauh = jarak !== null && jarak >= 2000;
         for (const k of d.komoditas) {
             const n = norm(k.nama), u = norm(k.satuan_data);
             const q = Number(String(k.jumlah || '').replace(',', '.'));
-            if (!n || !u || !Number.isFinite(q) || q <= 0) continue;
+            if (!n) continue;
+
+            const jumlahValid =
+                String(k.jumlah ?? '').trim() !== '' &&
+                Number.isFinite(q) &&
+                q > 0;
+
+            const dataKuantitasLengkap =
+                jumlahValid && Boolean(u);
+
+            if (!dataKuantitasLengkap) {
+                catatan.add(
+                    k.nama + ': jumlah atau satuan belum tersedia. ' +
+                    'Rekomendasi menggunakan karakteristik komoditas ' +
+                    'dan kondisi geografis. Kapasitas muatan belum dapat dinilai.'
+                );
+            }
             const sektor = (cariSektor(n) || []).map(norm);
             if (/wisatawan|penumpang/.test(n) || /wisatawan|penumpang/.test(u)) {
                 orang = true;
@@ -1296,7 +1712,15 @@ const sangatJauh = jarak !== null && jarak >= 2000;
                 catatan.add(k.nama + ': kajian angkutan khusus dan izin diperlukan.'); continue;
             }
             barang = true;
-            const kg = /^(ton|tonase)$/.test(u) ? q*1000 : /^(kg|kilogram)$/.test(u) ? q : /^(kwintal|kuintal)$/.test(u) ? q*100 : null;
+            const kg = dataKuantitasLengkap
+                ? /^(ton|tonase)$/.test(u)
+                    ? q * 1000
+                    : /^(kg|kilogram)$/.test(u)
+                        ? q
+                        : /^(kwintal|kuintal)$/.test(u)
+                            ? q * 100
+                            : null
+                : null;
             if (kg !== null && kg >= 10000) besar = true;
             if (u === 'ekor' || /\bhidup\b/.test(n)) {
                 darat.add('angkutan hewan sesuai jenis'); laut.add('kapal dengan fasilitas angkutan hewan');
@@ -1604,8 +2028,8 @@ if (typeof d.iasManual === 'undefined') {
                         delete d.salinDari;
                         return;
                     }
-                    if (!pertama.komoditas.length || pertama.komoditas.some(k => !String(k.nama || '').trim() || !String(k.jumlah ?? '').trim() || !k.satuan_data)) {
-                        alert('Lengkapi komoditas, jumlah dan satuan pada tujuan pertama terlebih dahulu.');
+                    if (!pertama.komoditas.length || pertama.komoditas.some(k => !String(k.nama || '').trim())) {
+                        alert('Isi nama komoditas pada tujuan pertama terlebih dahulu.');
                         cekSalin.checked = false;
                         return;
                     }
@@ -1732,13 +2156,29 @@ fieldModa.append(bantuanModa, resetModa);
                 kom.required = true;
                 kom.placeholder = 'Contoh: Udang';
 
-                kom.setAttribute('list', 'komoditasList');
+                // Gunakan autocomplete custom agar saran muncul saat mengetik,
+                // bukan menunggu pengguna mengklik ulang kolom.
                 kom.autocomplete = 'off';
-
                 kom.setAttribute(
                     'aria-label',
                     `Komoditas ${m + 1} ke ${d.nama}`
                 );
+
+                const komWrap = document.createElement('div');
+                komWrap.className = 'kom-autocomplete';
+
+                const daftarSaranKom = document.createElement('div');
+                daftarSaranKom.className = 'kom-saran';
+                daftarSaranKom.id = `saran-komoditas-${id}-${m}`;
+                daftarSaranKom.setAttribute('role', 'listbox');
+                daftarSaranKom.hidden = true;
+
+                kom.setAttribute('role', 'combobox');
+                kom.setAttribute('aria-autocomplete', 'list');
+                kom.setAttribute('aria-expanded', 'false');
+                kom.setAttribute('aria-controls', daftarSaranKom.id);
+
+                komWrap.append(kom, daftarSaranKom);
 
                 // Sektor otomatis.
                 const sek = document.createElement('span');
@@ -1757,6 +2197,89 @@ fieldModa.append(bantuanModa, resetModa);
                         k.satuanOtomatis = Boolean(rekomendasiBaru);
                         satuan.value = k.satuan_data;
                     }
+
+                    // Filter dan tampilkan referensi pada setiap perubahan karakter.
+                    tampilkanSaranKomoditas();
+                });
+
+                function tutupSaranKomoditas() {
+                    daftarSaranKom.replaceChildren();
+                    daftarSaranKom.hidden = true;
+                    kom.setAttribute('aria-expanded', 'false');
+                }
+
+                function pilihKomoditas(namaPilihan) {
+                    kom.value = namaPilihan;
+                    kom.dispatchEvent(new Event('input', { bubbles: true }));
+                    tutupSaranKomoditas();
+                    kom.focus();
+                }
+
+                function tampilkanSaranKomoditas() {
+                    const kata = String(kom.value || '').trim().toLocaleLowerCase('id');
+                    daftarSaranKom.replaceChildren();
+
+                    if (!kata) {
+                        tutupSaranKomoditas();
+                        return;
+                    }
+
+                    const hasil = [];
+                    const sudahAda = new Set();
+
+                    komoditas.forEach(item => {
+                        const namaItem = String(item.nama || '').trim();
+                        const kunci = namaItem.toLocaleLowerCase('id');
+
+                        if (namaItem && kunci.includes(kata) && !sudahAda.has(kunci)) {
+                            sudahAda.add(kunci);
+                            hasil.push(namaItem);
+                        }
+                    });
+
+                    hasil.slice(0, 10).forEach(namaItem => {
+                        const opsi = document.createElement('button');
+                        opsi.type = 'button';
+                        opsi.setAttribute('role', 'option');
+                        opsi.textContent = namaItem;
+                        opsi.addEventListener('mousedown', event => {
+                            // Mencegah input kehilangan fokus sebelum opsi dipilih.
+                            event.preventDefault();
+                            pilihKomoditas(namaItem);
+                        });
+                        daftarSaranKom.appendChild(opsi);
+                    });
+
+                    if (!hasil.length) {
+                        const kosong = document.createElement('div');
+                        kosong.className = 'kom-saran-kosong';
+                        kosong.textContent = 'Tidak ada komoditas yang cocok. Anda tetap dapat menggunakan nama yang diketik.';
+                        daftarSaranKom.appendChild(kosong);
+                    }
+
+                    daftarSaranKom.hidden = false;
+                    kom.setAttribute('aria-expanded', 'true');
+                }
+
+                kom.addEventListener('focus', () => {
+                    if (kom.value.trim()) tampilkanSaranKomoditas();
+                });
+
+                kom.addEventListener('keydown', event => {
+                    if (event.key === 'Escape') {
+                        tutupSaranKomoditas();
+                    } else if (event.key === 'Enter' && !daftarSaranKom.hidden) {
+                        const opsiPertama = daftarSaranKom.querySelector('button[role="option"]');
+                        if (opsiPertama) {
+                            event.preventDefault();
+                            pilihKomoditas(opsiPertama.textContent);
+                        }
+                    }
+                });
+
+                kom.addEventListener('blur', () => {
+                    // Beri kesempatan event mousedown pada pilihan berjalan lebih dulu.
+                    window.setTimeout(tutupSaranKomoditas, 120);
                 });
 
                 // Jumlah (type text + inputmode decimal supaya tampil sama dengan kolom lain)
@@ -1768,10 +2291,10 @@ fieldModa.append(bantuanModa, resetModa);
                     `tujuan[${i}][komoditas][${m}][jumlah]`;
 
                 jumlah.value = k.jumlah;
-                jumlah.required = true;
+                jumlah.required = false;
                 jumlah.maxLength = 15;
                 jumlah.autocomplete = 'off';
-                jumlah.placeholder = 'Contoh: 12.5';
+                jumlah.placeholder = 'Opsional';
 
                 jumlah.setAttribute(
                     'aria-label',
@@ -1809,7 +2332,7 @@ fieldModa.append(bantuanModa, resetModa);
 
                 x.type = 'button';
                 x.className = 'hapus';
-                x.textContent = '×';
+                x.textContent = '\u00D7';
 
                 x.setAttribute(
                     'aria-label',
@@ -1826,7 +2349,7 @@ fieldModa.append(bantuanModa, resetModa);
                 };
 
                 row.append(
-                    kom,
+                    komWrap,
                     sek,
                     jumlah,
                     satuan,
@@ -1870,9 +2393,7 @@ fieldModa.append(bantuanModa, resetModa);
 
 const lengkap = d.komoditas.length > 0 &&
     d.komoditas.every(k =>
-        String(k.nama || '').trim() &&
-        String(k.satuan_data || '').trim() &&
-        Number(k.jumlah) > 0
+        String(k.nama || '').trim()
     );
 
 if (!d.iasManual && lengkap && utama.length) {
@@ -1933,7 +2454,7 @@ chips.querySelectorAll('label.chip').forEach(label => {
 perbaruiRingkasan();
 const daftar = document.createElement('ul');
                 daftar.style.cssText = 'padding-left:20px;margin:6px 0';
-                for (const teks of hasil.length ? hasil : ['Lengkapi komoditas, jumlah dan satuan untuk melihat saran.']) {
+                for (const teks of hasil.length ? hasil : ['Isi nama komoditas untuk melihat saran. Jumlah dan satuan bersifat opsional.']) {
                     const li = document.createElement('li');
                     li.textContent = teks;
                     daftar.appendChild(li);
@@ -1989,8 +2510,7 @@ const daftar = document.createElement('ul');
 
             li.setAttribute('role', 'option');
 
-            li.textContent = k.nama + ' — ' + k.provinsi;
-
+            li.textContent = k.nama + " - " + k.provinsi;
             li.onmousedown = e => {
                 e.preventDefault();
 
@@ -2061,12 +2581,18 @@ const daftar = document.createElement('ul');
             }
 
             if (d.komoditas.some(k =>
-                !String(k.nama).trim() ||
-                !Number.isFinite(Number(k.jumlah)) ||
-                Number(k.jumlah) <= 0 ||
-                !k.satuan_data
+                                !String(k.nama ?? '').trim() ||
+                (
+                    String(k.jumlah ?? '').trim() !== '' &&
+                    (
+                        !Number.isFinite(
+                            Number(k.jumlah)
+                        ) ||
+                        Number(k.jumlah) <= 0
+                    )
+                )
             )) {
-                pesan = 'Lengkapi komoditas, jumlah, dan satuan untuk ' + d.nama + '.';
+                pesan = 'Isi nama komoditas dan pastikan jumlah valid jika diisi untuk ' + d.nama + '.';
                 break;
             }
         }
@@ -2094,4 +2620,35 @@ const daftar = document.createElement('ul');
 })();
 </script>
 
+
+
+<style id="fix-komoditas-remove">
+.kom-row .hapus {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #dc2626 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 25px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    cursor: pointer;
+}
+
+.kom-row .hapus:hover:not(:disabled) {
+    color: #991b1b !important;
+    background: #fef2f2 !important;
+    border-radius: 6px;
+}
+
+.kom-row .hapus:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+</style>
 @endsection
