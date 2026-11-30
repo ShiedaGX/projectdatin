@@ -4436,8 +4436,8 @@
                     </label>
 
                     <select id="pk-monitoring-mode">
+                        <option value="moda" selected>Moda transportasi</option>
                         <option value="status">Status pengajuan</option>
-                        <option value="moda">Moda transportasi</option>
                     </select>
 
                 </div>
@@ -4726,6 +4726,28 @@
             <span>
                 Jelajahi rute, simpul wilayah, dan potensi komoditas
             </span>
+
+            <div
+                id="pk-active-status"
+                role="status"
+                aria-live="polite"
+                style="display:flex;align-items:center;gap:8px;margin-top:9px;padding:7px 10px;background:#f1f8fb;border:1px solid #dceaf1;border-radius:8px;font-size:11px;color:#405268;width:fit-content;max-width:100%;flex-wrap:wrap;"
+            >
+                <span
+                    id="pk-active-status-dot"
+                    style="width:8px;height:8px;border-radius:50%;background:#64748b;flex-shrink:0;"
+                ></span>
+
+                <strong id="pk-active-status-label">
+                    Semua status
+                </strong>
+
+                <span style="color:#94a3b8;">|</span>
+
+                <span id="pk-active-status-count">
+                    Data sesuai filter: 0
+                </span>
+            </div>
 
         </div>
 
@@ -7430,19 +7452,45 @@
         return [...kelompok.entries()]
 
             .sort((a, b) =>
-
                 String(byId.get(a[0])?.nama || '')
-
                     .localeCompare(
                         String(byId.get(b[0])?.nama || ''),
                         'id'
                     )
-
             )
 
             .map(([id, daftar], index) => {
 
                 const wilayah = byId.get(id);
+
+                // Kelompokkan berdasarkan laporan induk,
+                // bukan berdasarkan moda transportasi.
+
+                const laporanMap = new Map();
+
+                daftar.forEach(r => {
+
+                    const nomor = String(
+                        r.laporan || ''
+                    ).trim();
+
+                    const key = r.id != null
+                        ? 'laporan:' + String(r.id)
+                        : nomor
+                            ? 'nomor:' + nomor
+                            : 'relasi:' + String(routeKeys.get(r));
+
+                    if (!laporanMap.has(key)) {
+                        laporanMap.set(key, []);
+                    }
+
+                    laporanMap.get(key).push(r);
+
+                });
+
+                const laporanList = [
+                    ...laporanMap.values()
+                ];
 
                 return `
 
@@ -7457,48 +7505,98 @@
                         </h4>
 
                         <p>
-                            ${daftar.length} hubungan pengajuan
+                            ${laporanList.length} laporan pengajuan
+                            · ${daftar.length} hubungan konektivitas
                         </p>
 
-                        ${daftar.map((r, i) => `
+                        ${laporanList.map(items => {
 
-                            <div class="pk-report-card">
+                            const utama = items[0];
 
-                                <div class="pk-report-number">
-                                    Pengajuan ${i + 1}
+                            const modaUnik = [
+                                ...new Set(
+                                    items.map(r =>
+                                        String(r.moda || '-').trim()
+                                    )
+                                )
+                            ];
+
+                            return `
+
+                                <div class="pk-report-card">
+
+                                    <div class="pk-report-number">
+                                        Laporan Induk
+                                    </div>
+
+                                    <p>
+                                        <strong>
+                                            ${esc(utama.laporan)}
+                                        </strong>
+                                    </p>
+
+                                    <p>
+                                        ${esc(utama.klasifikasi)}
+                                        · ${modaUnik.map(m => esc(m)).join(', ')}
+                                    </p>
+
+                                    ${items.map(r => `
+
+                                        <div class="pk-report-mode">
+
+                                            <p>
+                                                Moda Transportasi:
+                                                <strong>
+                                                    ${esc(r.moda || '-')}
+                                                </strong>
+                                            </p>
+
+                                            <p>
+                                                Jarak lurus:
+                                                <strong>
+                                                    ${esc(r.jarak)} km
+                                                </strong>
+                                            </p>
+
+                                            ${monitoringIntram ? `
+
+                                                <p>
+                                                    Status:
+                                                    <strong style="color:${
+                                                        statusMonitoring[r.status_monitoring]?.color
+                                                        || '#64748b'
+                                                    }">
+                                                        ${esc(labelStatusMonitoring(r))}
+                                                    </strong>
+                                                </p>
+
+                                                <p>
+                                                    Status Moda:
+                                                    ${esc(r.status_moda || '-')}
+                                                    · Siklus ${esc(String(r.siklus_review || 1))}
+                                                </p>
+
+                                            ` : ''}
+
+                                            <button
+                                                type="button"
+                                                class="pk-report-focus"
+                                                data-route-index="${routeKeys.get(r)}"
+                                            >
+                                                Lihat rute ${esc(r.moda || '')} pada peta →
+                                            </button>
+
+                                        </div>
+
+                                    `).join('')}
+
+                                    ${tabelKomoditas(utama)}
+
                                 </div>
 
-                                <p>
-                                    <strong>
-                                        ${esc(r.laporan)}
-                                    </strong>
-                                </p>
+                            `;
 
-                                <p>
-                                    ${esc(r.klasifikasi)}
-                                    · ${esc(r.moda)}
-                                </p>
-
-                                <p>
-                                    Jarak lurus:
-                                    <strong>
-                                        ${esc(r.jarak)} km
-                                    </strong>
-                                </p>
-
-                                ${tabelKomoditas(r)}
-
-                                <button
-                                    type="button"
-                                    class="pk-report-focus"
-                                    data-route-index="${routeKeys.get(r)}"
-                                >
-                                    Lihat rute pada peta →
-                                </button>
-
-                            </div>
-
-                        `).join('')}
+                        }).join('')}
 
                     </div>
 
@@ -7509,7 +7607,6 @@
             .join('');
 
     }
-
     // =====================================================
     // DETAIL DAERAH ASAL DAN TUJUAN
     // =====================================================
@@ -9503,11 +9600,21 @@
         const dx = x2 - x1;
         const dy = y2 - y1;
 
-        const bend = .18;
+        // Pisahkan lengkungan berdasarkan moda transportasi.
+        // Titik asal dan tujuan tetap sama.
+        const bendModa = {
+            1: 0.08,
+            2: 0.24,
+            3: -0.18,
+            4: -0.06
+        };
+
+        const bend = bendModa[Number(r.id_moda)] ?? 0.18;
 
         return `M${x1},${y1}Q${mx-dy*bend},${my+dx*bend} ${x2},${y2}`;
 
     }
+
 
     // =====================================================
     // UPDATE PETA
@@ -10533,6 +10640,82 @@
 
     }
 
+    // IAS: KETERANGAN STATUS FILTER PADA HEADER PETA
+
+    function perbaruiKeteranganStatusPeta(jumlahData = 0) {
+
+        const filter = document.getElementById('pk-status-monitoring');
+        const indikator = document.getElementById('pk-active-status');
+
+        if (!indikator) return;
+
+        if (!filter) {
+            indikator.style.display = 'none';
+            return;
+        }
+
+        indikator.style.display = 'flex';
+
+        const status = filter.value;
+
+        const daftarStatus = {
+            '': {
+                label: 'Semua status',
+                warna: '#64748b'
+            },
+            baru: {
+                label: 'Pengajuan Baru Pemda',
+                warna: '#2563eb'
+            },
+            chr: {
+                label: 'Belum Terbit CHR',
+                warna: '#d97706'
+            },
+            review: {
+                label: 'CHR Dalam Review',
+                warna: '#0891b2'
+            },
+            menunggu_chr: {
+                label: 'Menunggu Kelengkapan CHR',
+                warna: '#64748b'
+            },
+            srt: {
+                label: 'Belum Terbit SRT',
+                warna: '#9333ea'
+            },
+            final: {
+                label: 'Verifikasi Final',
+                warna: '#15803d'
+            }
+        };
+
+        const aktif = daftarStatus[status] || daftarStatus[''];
+
+        document.getElementById('pk-active-status-label')
+            .textContent = aktif.label;
+
+        document.getElementById('pk-active-status-dot')
+            .style.backgroundColor = aktif.warna;
+
+        document.getElementById('pk-active-status-label')
+            .style.color = aktif.warna;
+
+        document.getElementById('pk-active-status-count')
+            .textContent = 'Data sesuai filter: ' + jumlahData;
+
+        if (!filter.dataset.statusIndicatorBound) {
+
+            filter.addEventListener('change', () => {
+                const dataAktif = typeof shown === 'function'
+                    ? shown()
+                    : [];
+
+                perbaruiKeteranganStatusPeta(dataAktif.length);
+            });
+
+            filter.dataset.statusIndicatorBound = '1';
+        }
+    }
     function siapkanVisualisasiKonektivitas(rs) {
 
         const mode =
@@ -10543,6 +10726,7 @@
 
         canvas.dataset.visualMode =
             mode;
+        perbaruiKeteranganStatusPeta(rs.length);
 
         renderLegendaVisual(mode);
 

@@ -59,7 +59,10 @@ final class KonektivitasRegional
 
     public static function hubunganMonitoring(User $pengguna): Generator
     {
-        abort_unless($pengguna->isIntram(), 403);
+        abort_unless(
+            $pengguna->isIntram() || $pengguna->isModa(),
+            403
+        );
 
         yield from self::bacaHubungan(
             $pengguna,

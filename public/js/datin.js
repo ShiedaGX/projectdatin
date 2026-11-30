@@ -709,6 +709,56 @@
     });
   });
 
+  /* ---------- Pencarian realtime Approval CHR ---------- */
+  (function () {
+    var input = $('#ap-q');
+
+    if (!input || !input.form) return;
+
+    var form = input.form;
+    var timer = null;
+    var delay = 350;
+
+    function batalkanPencarian() {
+      if (timer !== null) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+    }
+
+    function jadwalkanPencarian() {
+      batalkanPencarian();
+
+      timer = window.setTimeout(function () {
+        timer = null;
+
+        if (typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else {
+          form.submit();
+        }
+      }, delay);
+    }
+
+    input.addEventListener('input', jadwalkanPencarian);
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        batalkanPencarian();
+      }
+    });
+
+    input.addEventListener('compositionstart', batalkanPencarian);
+    input.addEventListener('compositionend', jadwalkanPencarian);
+
+    form.addEventListener('change', function (e) {
+      if (e.target !== input) {
+        batalkanPencarian();
+      }
+    }, true);
+
+    form.addEventListener('submit', batalkanPencarian);
+  })();
   /* ---------- Filter otomatis & konfirmasi hapus ---------- */
   $$('[data-autosubmit]').forEach(function (el) {
     el.addEventListener('change', function () { el.form.submit(); });

@@ -510,7 +510,12 @@ final class PengajuanSuratSnapshotService
                     $pengirim->full_name,
 
                 'instansi' =>
-                    $pengirim->instansi,
+                    trim((string) $rute->pemda->nama_pemda) !== ''
+                        ? trim((string) $rute->pemda->nama_pemda)
+                        : (
+                            $rute->pemda->kabKota?->nama_lengkap
+                            ?? '-'
+                        ),
 
                 'id_moda' =>
                     $this->id(

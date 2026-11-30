@@ -62,7 +62,9 @@ final class PetaExportController extends Controller
     {
         abort_unless($request->user(), 403);
 
-        $monitoringIntram = $request->user()->isIntram();
+        $monitoringIntram =
+            $request->user()->isIntram()
+            || $request->user()->isModa();
 
         $statusLabels = [
             'baru' => 'Pengajuan Baru Pemda',
@@ -352,7 +354,7 @@ final class PetaExportController extends Controller
         if ($monitoringIntram) {
             $rows[] = [
                 'Cakupan data',
-                'Monitoring pengajuan subsidi INTRAM'
+                'Monitoring pengajuan subsidi sesuai cakupan akun'
             ];
 
             foreach ($statusLabels as $key => $label) {

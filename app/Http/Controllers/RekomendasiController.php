@@ -34,13 +34,14 @@ class RekomendasiController extends Controller
                 'status_pengajuan',
                 StatusPengajuan::GRUP['disetujui']
             )
-            ->with(
+            ->with([
                 'kabKotaAsal.provinsi',
                 'kabKotaAsal.wilayah',
                 'moda',
+                'ruteModa.moda',
                 'pengajuanSurat',
-                'rekomendasi'
-            )
+                'rekomendasi',
+            ])
             ->when($f['q'] !== '', function ($q) use ($f) {
                 $like = '%'
                     . addcslashes($f['q'], '\\%_')
@@ -77,10 +78,18 @@ class RekomendasiController extends Controller
                     }
                 });
             })
-            ->when(
-                $f['moda'],
-                fn ($q, $m) => $q->where('id_moda', $m)
-            )
+            ->when($f['moda'], function ($q, $m) {
+                $q->where(function ($w) use ($m) {
+                    $w->where('id_moda', $m)
+                        ->orWhereHas(
+                            'ruteModa',
+                            fn ($rm) => $rm->where(
+                                'id_moda',
+                                $m
+                            )
+                        );
+                });
+            })
             ->when(
                 $f['status'] === 'menunggu-chr',
                 fn ($q) => $q->whereDoesntHave(
@@ -133,13 +142,15 @@ class RekomendasiController extends Controller
     {
         $this->pastikanLaporan($rute);
 
-        $rute->load(
+        $rute->load([
             'pengajuanSurat.dokumen',
             'pengajuanSurat.user',
             'rekomendasi.user',
+            'rekomendasiInduk.user',
             'tujuan',
-            'detailKomoditasTujuan'
-        );
+            'detailKomoditasTujuan',
+            'ruteModa.moda',
+        ]);
 
         $chr = $rute->pengajuanSurat
             ->sortByDesc('id_pengajuan_surat')
@@ -165,7 +176,7 @@ class RekomendasiController extends Controller
     }
 
     /**
-     * Unggah atau perbarui Surat Rekomendasi Teknis.
+     * Unggah atau perbarui satu SRT untuk satu laporan induk.
      */
     public function simpan(
         Request $request,
@@ -200,12 +211,11 @@ class RekomendasiController extends Controller
             'berkas.max' => 'Ukuran berkas maksimal '
                 . intdiv(SuratOptions::MAKS_KB, 1024)
                 . ' MB.',
-            'berkas.uploaded' => 'Berkas gagal diunggah. Periksa batas upload_max_filesize pada server.',
+            'berkas.uploaded' => 'Berkas gagal diunggah. Periksa batas upload server.',
             'catatan.max' => 'Catatan maksimal :max karakter.',
         ]);
 
         $nomorSurat = trim((string) $data['nomor_surat']);
-
         $catatan = trim((string) ($data['catatan'] ?? ''));
 
         if ($nomorSurat === '') {
@@ -231,79 +241,155 @@ class RekomendasiController extends Controller
                 &$usang,
                 &$mengganti
             ) {
-                // Kunci laporan induk terlebih dahulu.
+                // Kunci laporan induk.
                 $laporan = RuteSubsidi::where(
                     'id_rute_subsidi',
                     $rute->id_rute_subsidi
                 )->lockForUpdate()->firstOrFail();
 
-                // Kunci CHR yang sudah disetujui.
-                $chr = $laporan->pengajuanSurat()
-                    ->where(
-                        'status',
-                        SuratOptions::DISETUJUI
-                    )
-                    ->orderByDesc('id_pengajuan_surat')
+                /*
+                 * VALIDASI CHR MULTIMODA
+                 */
+
+                $daftarModa = $laporan->ruteModa()
+                    ->lockForUpdate()
+                    ->get();
+
+                $chrTerpilih = null;
+
+                if ($daftarModa->isNotEmpty()) {
+
+                    foreach ($daftarModa as $relasi) {
+
+                        if (!in_array(
+                            $relasi->status_pengajuan,
+                            [
+                                StatusPengajuan::V2,
+                                StatusPengajuan::FINAL,
+                            ],
+                            true
+                        )) {
+                            throw ValidationException::withMessages([
+                                'berkas' => 'Seluruh Moda harus mencapai Verifikasi 2 sebelum SRT diunggah.',
+                            ]);
+                        }
+
+                        $chrModa = $relasi
+                            ->pengajuanSuratSiklusAktif()
+                            ->where(
+                                'status',
+                                SuratOptions::DISETUJUI
+                            )
+                            ->orderByDesc('id_pengajuan_surat')
+                            ->lockForUpdate()
+                            ->first();
+
+                        if (!$chrModa) {
+                            throw ValidationException::withMessages([
+                                'berkas' => 'Seluruh CHR dari setiap Moda pada siklus aktif harus disetujui terlebih dahulu.',
+                            ]);
+                        }
+
+                        if (!$chrTerpilih) {
+                            $chrTerpilih = $chrModa;
+                        }
+                    }
+
+                } else {
+
+                    // Kompatibilitas laporan satu Moda lama.
+                    $chrTerpilih = $laporan->pengajuanSurat()
+                        ->where(
+                            'status',
+                            SuratOptions::DISETUJUI
+                        )
+                        ->orderByDesc('id_pengajuan_surat')
+                        ->lockForUpdate()
+                        ->first();
+
+                    if (!$chrTerpilih) {
+                        throw ValidationException::withMessages([
+                            'berkas' => 'Surat CHR harus disetujui sebelum SRT diunggah.',
+                        ]);
+                    }
+
+                    if (
+                        $laporan->id_moda !== null
+                        && (int) $chrTerpilih->id_moda
+                            !== (int) $laporan->id_moda
+                    ) {
+                        throw ValidationException::withMessages([
+                            'berkas' => 'Moda Surat CHR tidak sesuai dengan laporan.',
+                        ]);
+                    }
+                }
+
+                /*
+                 * CARI SATU SRT BERDASARKAN LAPORAN INDUK
+                 */
+
+                $lama = RekomendasiTeknis::where(
+                    'id_rute_subsidi',
+                    $laporan->id_rute_subsidi
+                )
+                    ->orderByDesc('id_rekomendasi_teknis')
                     ->lockForUpdate()
                     ->first();
 
-                if (! $chr) {
-                    throw ValidationException::withMessages([
-                        'berkas' => 'Surat Rekomendasi Teknis hanya dapat diunggah setelah Surat CHR laporan ini disetujui.',
-                    ]);
+                // Dukungan SRT lama yang belum punya relasi induk.
+                if (!$lama) {
+                    $lama = RekomendasiTeknis::whereNull(
+                        'id_rute_subsidi'
+                    )
+                        ->whereHas(
+                            'pengajuan',
+                            fn ($q) => $q->where(
+                                'id_rute_subsidi',
+                                $laporan->id_rute_subsidi
+                            )
+                        )
+                        ->orderByDesc('id_rekomendasi_teknis')
+                        ->lockForUpdate()
+                        ->first();
                 }
-
-                if (
-                    (int) $chr->id_moda
-                    !== (int) $laporan->id_moda
-                ) {
-                    throw ValidationException::withMessages([
-                        'berkas' => 'Moda Surat CHR tidak sesuai dengan laporan Pemda.',
-                    ]);
-                }
-
-                // Periksa rekomendasi yang sudah ada.
-                $lama = RekomendasiTeknis::where(
-                    'id_pengajuan_surat',
-                    $chr->id_pengajuan_surat
-                )->lockForUpdate()->first();
 
                 $mengganti = $lama !== null;
 
-                // Unggahan pertama wajib melalui Verifikasi 2.
                 if (
-                    ! $lama
+                    !$lama
                     && $laporan->status_pengajuan
                         !== StatusPengajuan::V2
                 ) {
                     throw ValidationException::withMessages([
-                        'berkas' => 'Laporan harus berstatus Verifikasi 2 sebelum Surat Rekomendasi Teknis pertama diunggah.',
+                        'berkas' => 'Laporan harus berstatus Verifikasi 2 sebelum SRT pertama diunggah.',
                     ]);
                 }
 
-                // Penggantian dokumen hanya untuk laporan final.
                 if (
                     $lama
                     && $laporan->status_pengajuan
                         !== StatusPengajuan::FINAL
                 ) {
                     throw ValidationException::withMessages([
-                        'berkas' => 'Status laporan dan rekomendasi teknis tidak konsisten. Hubungi administrator.',
+                        'berkas' => 'Status laporan dan SRT tidak konsisten.',
                     ]);
                 }
 
-                // Simpan berkas baru.
+                /*
+                 * SIMPAN BERKAS
+                 */
+
                 $baru = $file->store(
-                    "rekomendasi_teknis/{$chr->id_pengajuan_surat}",
+                    "rekomendasi_teknis/{$laporan->id_rute_subsidi}",
                     'local'
                 );
 
                 $disk = Storage::disk('local');
 
                 if (
-                    ! is_string($baru)
+                    !is_string($baru)
                     || $baru === ''
-                    || ! $disk->exists($baru)
+                    || !$disk->exists($baru)
                     || $disk->size($baru) <= 0
                 ) {
                     throw ValidationException::withMessages([
@@ -312,6 +398,14 @@ class RekomendasiController extends Controller
                 }
 
                 $atribut = [
+                    'id_pengajuan_surat' =>
+                        $lama?->id_pengajuan_surat
+                        ?? $chrTerpilih->id_pengajuan_surat,
+
+                    'id_rute_subsidi' =>
+                        $laporan->id_rute_subsidi,
+
+                    'is_aktif' => true,
                     'id_user' => $user->id_user,
                     'nama_file' => $file->getClientOriginalName(),
                     'nomor_surat' => $nomorSurat,
@@ -322,20 +416,26 @@ class RekomendasiController extends Controller
                         : null,
                 ];
 
+                /*
+                 * SATU SRT AKTIF PER LAPORAN INDUK
+                 */
+
+                $laporan->rekomendasiInduk()
+                    ->where('is_aktif', true)
+                    ->update([
+                        'is_aktif' => false,
+                    ]);
+
                 if ($lama) {
-                    // Penggantian dokumen tidak mengulang verifikasi.
+
                     $usang = $lama->path_file;
 
                     $lama->update($atribut);
-                } else {
-                    RekomendasiTeknis::create(
-                        $atribut + [
-                            'id_pengajuan_surat' =>
-                                $chr->id_pengajuan_surat,
-                        ]
-                    );
 
-                    // Verifikasi 2 -> Verifikasi Final.
+                } else {
+
+                    RekomendasiTeknis::create($atribut);
+
                     $laporan->update([
                         'status_pengajuan' =>
                             StatusPengajuan::FINAL,
@@ -344,44 +444,49 @@ class RekomendasiController extends Controller
                     VerifikasiPengajuan::create([
                         'id_rute_subsidi' =>
                             $laporan->id_rute_subsidi,
+
                         'id_user' => $user->id_user,
+
                         'tahap_verifikasi' =>
                             StatusPengajuan::TAHAP_INTRAM,
+
                         'status_verifikasi' =>
                             StatusPengajuan::FINAL,
+
                         'catatan_verifikasi' =>
-                            'Surat Rekomendasi Teknis diunggah INTRAM.',
+                            'Satu Surat Rekomendasi Teknis laporan induk diunggah INTRAM.',
+
                         'tanggal_verifikasi' => now(),
                     ]);
                 }
             });
+
         } catch (ValidationException $e) {
+
             $this->bersihkanBerkas($baru);
 
             throw $e;
+
         } catch (\Throwable $e) {
+
             $this->bersihkanBerkas($baru);
 
             report($e);
 
             return back()->with(
                 'error',
-                'Surat Rekomendasi Teknis gagal disimpan. Silakan coba lagi atau hubungi administrator.'
+                'Surat Rekomendasi Teknis gagal disimpan. Silakan coba kembali.'
             );
         }
 
-        // Hapus berkas lama hanya setelah transaksi berhasil.
+        // Hapus berkas lama setelah transaksi berhasil.
         if ($usang && $usang !== $baru) {
             $this->bersihkanBerkas($usang);
         }
 
         $pesan = $mengganti
-            ? 'Surat Rekomendasi Teknis untuk '
-                . $rute->nomor_laporan
-                . ' berhasil diperbarui. Status laporan tetap Verifikasi Final.'
-            : 'Surat Rekomendasi Teknis untuk '
-                . $rute->nomor_laporan
-                . ' berhasil diunggah dan kini tampil pada Pemda dan Moda. Status laporan menjadi Verifikasi Final.';
+            ? 'Surat Rekomendasi Teknis berhasil diperbarui. Status laporan tetap Verifikasi Final.'
+            : 'Satu Surat Rekomendasi Teknis berhasil diunggah untuk seluruh Moda pada laporan.';
 
         return redirect()
             ->route(
@@ -392,7 +497,7 @@ class RekomendasiController extends Controller
     }
 
     /**
-     * Pratinjau atau unduh rekomendasi teknis.
+     * Pratinjau atau unduh SRT.
      */
     public function dokumen(
         Request $request,
@@ -426,12 +531,11 @@ class RekomendasiController extends Controller
     }
 
     /**
-     * Membersihkan berkas tanpa mengganggu transaksi
-     * yang sudah berhasil.
+     * Hapus berkas sementara atau berkas lama.
      */
     private function bersihkanBerkas($path): void
     {
-        if (! is_string($path) || $path === '') {
+        if (!is_string($path) || $path === '') {
             return;
         }
 
@@ -457,14 +561,15 @@ class RekomendasiController extends Controller
     private function filter(Request $r): array
     {
         $moda = (string) $r->query('moda', '');
-
         $status = (string) $r->query('status', '');
 
         return [
             'q' => trim((string) $r->query('q', '')),
+
             'moda' => ctype_digit($moda)
                 ? (int) $moda
                 : null,
+
             'status' => array_key_exists(
                 $status,
                 self::STATUS_OPSI

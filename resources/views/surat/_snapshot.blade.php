@@ -368,6 +368,23 @@
 
             <div class="chr-snapshot-body">
 
+                @if (!empty($nomorBagian))
+
+                    <h3 class="rv-h">
+
+                        <span class="step-no">{{ $nomorBagian }}</span>
+
+                        {{ $judulBagian ?? 'Data Pengajuan Pemda' }}
+
+                    </h3>
+
+                    <p class="muted rv-hs">
+                        Informasi laporan dan kondisi data pada saat
+                        Surat CHR dikirim.
+                    </p>
+
+                @endif
+
                 {{-- IDENTITAS LAPORAN --}}
 
                 <div class="chr-snapshot-block">

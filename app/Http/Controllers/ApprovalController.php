@@ -140,34 +140,7 @@ class ApprovalController extends Controller
                     SuratOptions::DRAF
                 )->find((int) $pilih);
             }
-        } else {
-            $dipilih = $this->query($f)
-                ->whereIn('status', [
-                    SuratOptions::DALAM_REVIEW,
-                    SuratOptions::TERKIRIM,
-                ])
-                ->whereIn(
-                    'id_pengajuan_surat',
-                    $this->queryAktif()
-                        ->select('id_pengajuan_surat')
-                )
-                ->whereHas(
-                    'ruteModa',
-                    fn ($q) => $q->where(
-                        'status_pengajuan',
-                        StatusPengajuan::V1
-                    )
-                )
-                ->reorder()
-                ->orderByRaw(
-                    'CASE WHEN status = ? THEN 0 ELSE 1 END',
-                    [SuratOptions::DALAM_REVIEW]
-                )
-                ->orderBy('dikirim_at')
-                ->orderBy('id_pengajuan_surat')
-                ->first();
         }
-
         $detail = $dipilih
             ? $this->detail($dipilih)
             : [];
@@ -1955,16 +1928,16 @@ class ApprovalController extends Controller
             );
         }
 
-        if ($f['siklus'] === 'aktif') {
-            $q->whereIn(
+        if ($f['siklus'] === 'riwayat') {
+            // Riwayat: seluruh CHR selain CHR aktif terbaru.
+            $q->whereNotIn(
                 'id_pengajuan_surat',
                 $this->queryAktif()
                     ->select('id_pengajuan_surat')
             );
-        }
-
-        if ($f['siklus'] === 'riwayat') {
-            $q->whereNotIn(
+        } else {
+            // Default dan filter aktif: hanya CHR aktif terbaru.
+            $q->whereIn(
                 'id_pengajuan_surat',
                 $this->queryAktif()
                     ->select('id_pengajuan_surat')

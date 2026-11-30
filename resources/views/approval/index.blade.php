@@ -278,7 +278,7 @@
 
         <div class="field">
 
-            <label for="ap-siklus">Siklus CHR</label>
+            <label for="ap-siklus">Siklus Pengajuan</label>
 
             <select id="ap-siklus"
                     name="siklus"
@@ -286,7 +286,7 @@
 
                 <option value="aktif"
                     @selected(($filter['siklus'] ?? 'aktif') === 'aktif')>
-                    CHR aktif
+                    CHR Aktif
                 </option>
 
                 <option value="riwayat"
@@ -449,7 +449,7 @@
                             @if ($terbaruBaris)
 
                                 <small class="t-teal">
-                                    CHR aktif terbaru
+                                    CHR Aktif terbaru
                                 </small>
 
                             @elseif ($relasiBaris && !$aktifBaris)
@@ -788,7 +788,7 @@
                 @if ($relasiDetailValid && $aktifDetail && $terbaruDetail)
 
                     <small class="t-teal">
-                        CHR aktif terbaru
+                        CHR Aktif terbaru
                     </small>
 
                 @elseif ($relasiDetailValid)
@@ -879,6 +879,8 @@
                 @include('surat._snapshot', [
                     'historis' => $snapshotDetail,
                     'tampilkanDokumenPemda' => false,
+                    'nomorBagian' => $snapshotValidDetail ? 1 : null,
+                    'judulBagian' => 'Data Pengajuan Pemda Saat CHR Dikirim',
                 ])
 
                 @if ($bolehLihatDokumenAktual)
@@ -891,7 +893,7 @@
 
                     <h3 class="rv-h">
 
-                        <span class="step-no">1</span>
+                        <span class="step-no">2</span>
 
                         Dokumen Surat CHR (Berkas Terkini)
 
@@ -1300,9 +1302,7 @@
 
                             @if ($dipilih->catatan_review)
 
-                                <p class="rv-note">
-                                    {{ $dipilih->catatan_review }}
-                                </p>
+                                <p class="rv-note"><span>{{ trim($dipilih->catatan_review) }}</span></p>
 
                             @endif
 
@@ -1817,9 +1817,19 @@
 
                                 @if ($e['catatan'])
 
-                                    <p class="rv-note">
-                                        {{ $e['catatan'] }}
-                                    </p>
+                                    @php
+    $catatanRiwayat = preg_replace(
+        '/^[ \t]+|[ \t]+$/m',
+        '',
+        trim((string) $e['catatan'])
+    );
+    $catatanRiwayat = preg_replace(
+        "/\n{2,}/",
+        "\n",
+        $catatanRiwayat
+    );
+@endphp
+<p class="rv-note"><span>{{ $catatanRiwayat }}</span></p>
 
                                 @endif
 

@@ -264,6 +264,29 @@ final class ChrHistoris
             $dataTampilan = self::bersihkanPayload(
                 $payload
             );
+            /*
+             * FALLBACK NAMA INSTANSI PEMDA
+             * Menggunakan data Pemda dalam snapshot.
+             * Tidak mengubah payload asli atau hash snapshot.
+             */
+            $namaInstansi = trim((string) data_get(
+                $dataTampilan,
+                'pemda.nama_pemda',
+                ''
+            ));
+
+            if ($namaInstansi === '') {
+                $namaInstansi = trim((string) data_get(
+                    $dataTampilan,
+                    'wilayah_asal.nama_lengkap',
+                    ''
+                ));
+            }
+
+            if ($namaInstansi !== '') {
+                $dataTampilan['pengirim']['instansi'] =
+                    $namaInstansi;
+            }
 
             return self::hasil(
                 self::VALID,
