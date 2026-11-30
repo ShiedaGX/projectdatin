@@ -851,6 +851,181 @@
         }
     }
 </style>
+<style>
+.moda-tujuan .chips {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px !important;
+}
+
+.moda-tujuan .chips label.chip {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    justify-content: center;
+    gap: 7px;
+    min-height: 100px;
+    padding: 14px !important;
+    border: 1px solid #dbe4ee !important;
+    border-radius: 12px !important;
+    background: #fff;
+    cursor: pointer;
+    transition: .18s ease;
+    outline: none !important;
+}
+
+.moda-tujuan .chips label.chip:hover {
+    border-color: #0891b2 !important;
+    transform: translateY(-1px);
+}
+
+.moda-tujuan .chip > span {
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155 !important;
+}
+
+.moda-tujuan .chip > input {
+    display: block !important;
+    position: absolute !important;
+    top: 13px !important;
+    right: 13px !important;
+    left: auto !important;
+    width: 16px !important;
+    height: 16px !important;
+    opacity: 1 !important;
+    accent-color: #0891b2;
+    clip: auto !important;
+    clip-path: none !important;
+}
+
+.moda-tujuan .chip.ias-selected {
+    background: #ecfeff !important;
+    border-color: #0891b2 !important;
+}
+
+.moda-tujuan .ias-moda-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.moda-tujuan .ias-moda-status {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.moda-tujuan .ias-recommended .ias-moda-status {
+    color: #15803d;
+}
+
+.moda-tujuan .ias-alternative .ias-moda-status {
+    color: #b45309;
+}
+
+.ias-reset-moda {
+    margin-top: 10px;
+    padding: 7px 12px;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    background: #f0f9ff;
+    color: #0369a1;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ias-moda-help {
+    display: block;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.5;
+}
+</style>
+<style>
+.moda-tujuan .ias-moda-icon {
+    display: none !important;
+}
+
+.moda-tujuan .chips label.chip {
+    min-height: 70px !important;
+    padding: 14px !important;
+    gap: 5px !important;
+}
+
+.moda-tujuan .chip > span {
+    padding-right: 22px !important;
+}
+
+.moda-tujuan .ias-moda-status {
+    font-size: 11px !important;
+}
+</style>
+<style>
+.moda-tujuan .chips label.chip {
+    display: grid !important;
+    grid-template-columns: 36px 1fr;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 4px !important;
+    min-height: 78px !important;
+    padding: 13px 30px 13px 13px !important;
+    border-radius: 12px !important;
+}
+
+.moda-tujuan .ias-moda-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.moda-tujuan .ias-moda-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.moda-tujuan .ias-selected .ias-moda-icon {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+.moda-tujuan .chip > span {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 !important;
+    font-size: 13px !important;
+}
+
+.moda-tujuan .ias-moda-status {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 10px !important;
+    line-height: 1.4;
+}
+
+.moda-tujuan .chip > input {
+    z-index: 3;
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+.moda-tujuan .ias-moda-icon,
+.moda-tujuan .ias-moda-status {
+    pointer-events: none;
+}
+</style>
 
 {{-- ============================================================= --}}
 {{-- JAVASCRIPT RUTE TUJUAN --}}
@@ -1048,6 +1223,315 @@
             dipilih.size && unik.size ? 1 : 0;
     }
 
+    // Saran indikatif; tidak mengubah pilihan moda atau payload pengajuan.
+    function saranModa(d, id) {
+        const asalData = kab.find(k => Number(k.id) === Number(asal()?.value));
+        const tujuanData = kab.find(k => Number(k.id) === Number(id));
+        const norm = x => String(x || '').trim().toLowerCase();
+        // Kelompok kepulauan, bukan bukti koneksi jalan atau layanan aktif.
+        const a = asalData?.land_part_id;
+const b = tujuanData?.land_part_id;
+
+const sama = !!(a && b && a === b);
+const beda = !!(a && b && a !== b);
+
+function jarakGeografis(p1, p2) {
+    const raw = [
+        p1?.latitude, p1?.longitude,
+        p2?.latitude, p2?.longitude
+    ];
+
+    if (raw.some(v => v === null || v === undefined || String(v).trim() === '')) {
+        return null;
+    }
+
+    const [lat1, lon1, lat2, lon2] = raw.map(Number);
+
+    if (![lat1, lon1, lat2, lon2].every(Number.isFinite)) {
+        return null;
+    }
+
+    if (Math.abs(lat1) > 90 || Math.abs(lat2) > 90 ||
+        Math.abs(lon1) > 180 || Math.abs(lon2) > 180) {
+        return null;
+    }
+
+    const rad = x => x * Math.PI / 180;
+    const dLat = rad(lat2 - lat1);
+    const dLon = rad(lon2 - lon1);
+
+    const h =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(rad(lat1)) *
+        Math.cos(rad(lat2)) *
+        Math.sin(dLon / 2) ** 2;
+
+    return 6371 * 2 * Math.asin(
+        Math.sqrt(Math.max(0, Math.min(1, h)))
+    );
+}
+
+const jarak = jarakGeografis(asalData, tujuanData);
+
+const jauh = jarak !== null && jarak >= 1000;
+const sangatJauh = jarak !== null && jarak >= 2000;
+        const darat = new Set(), laut = new Set(), udara = new Set(), catatan = new Set();
+        let barang = false, orang = false, besar = false;
+        for (const k of d.komoditas) {
+            const n = norm(k.nama), u = norm(k.satuan_data);
+            const q = Number(String(k.jumlah || '').replace(',', '.'));
+            if (!n || !u || !Number.isFinite(q) || q <= 0) continue;
+            const sektor = (cariSektor(n) || []).map(norm);
+            if (/wisatawan|penumpang/.test(n) || /wisatawan|penumpang/.test(u)) {
+                orang = true;
+                darat.add('angkutan penumpang'); laut.add('kapal penumpang'); udara.add('penerbangan penumpang');
+                catatan.add('Jumlah perjalanan bukan jumlah penumpang dalam satu keberangkatan.');
+                continue;
+            }
+            if (sektor.includes('pariwisata')) {
+                catatan.add(k.nama + ': konfirmasi apakah indikator perjalanan orang atau barang.');
+                continue;
+            }
+            if (/\b(gas alam|lng|lpg|bahan berbahaya)\b/.test(n)) {
+                catatan.add(k.nama + ': kajian angkutan khusus dan izin diperlukan.'); continue;
+            }
+            barang = true;
+            const kg = /^(ton|tonase)$/.test(u) ? q*1000 : /^(kg|kilogram)$/.test(u) ? q : /^(kwintal|kuintal)$/.test(u) ? q*100 : null;
+            if (kg !== null && kg >= 10000) besar = true;
+            if (u === 'ekor' || /\bhidup\b/.test(n)) {
+                darat.add('angkutan hewan sesuai jenis'); laut.add('kapal dengan fasilitas angkutan hewan');
+                catatan.add('Hewan hidup: konfirmasi jenis, karantina dan kapasitas.');
+            } else if (/\b(udang|ikan|kepiting|daging|susu|buah|sayur)\b/.test(n) || sektor.some(x => /perikanan|hortikultura/.test(x))) {
+                darat.add('truk sesuai kebutuhan suhu'); laut.add('kapal dengan penanganan suhu sesuai'); udara.add('kargo mudah rusak jika mendesak');
+                catatan.add('Komoditas mudah rusak: konfirmasi bentuk dan kebutuhan rantai dingin.');
+            } else {
+                darat.add('truk barang'); laut.add('kapal barang');
+            }
+        }
+        const hasil = [];
+const utama = [];
+const alternatif = [];
+
+if (!barang && !orang) {
+    return {
+        hasil: [...catatan],
+        utama,
+        alternatif
+    };
+}
+
+if (jarak !== null) {
+    hasil.push(
+        'Jarak geografis: sekitar ' +
+        Math.round(jarak).toLocaleString('id-ID') +
+        ' km (garis lurus).'
+    );
+}
+
+if (!sama && !beda) {
+    hasil.push(
+        'Poligon daratan belum teridentifikasi. ' +
+        'Rekomendasi utama belum dapat ditentukan.'
+    );
+
+    return {
+        hasil: hasil.concat([...catatan]),
+        utama,
+        alternatif
+    };
+}
+
+if (sama) {
+    utama.push('darat');
+
+    hasil.push(
+        'Satu poligon daratan. Darat menjadi prioritas ' +
+        'apabila jaringan jalan memadai.'
+    );
+}
+
+if (beda) {
+    utama.push('darat');
+
+    hasil.push(
+        'Lintas poligon daratan. Darat berperan sebagai ' +
+        'penghubung menuju simpul transportasi.'
+    );
+}
+
+// Rekomendasi angkutan barang
+
+if (barang) {
+    if (beda) {
+        utama.push('laut');
+
+        hasil.push(
+            'Barang: kandidat Darat - Laut - Darat.'
+        );
+    } else {
+        alternatif.push('laut');
+
+        hasil.push(
+            'Barang: prioritaskan angkutan darat sesuai karakteristik muatan.'
+        );
+    }
+
+    if (besar) {
+        catatan.add(
+            'Volume besar memerlukan kajian kapasitas dan frekuensi ' +
+            'angkutan apabila benar-benar didistribusikan.'
+        );
+    }
+
+    if (udara.size) {
+        catatan.add(
+            'Kargo udara hanya dipertimbangkan untuk kebutuhan ' +
+            'mendesak dan muatan yang memenuhi persyaratan.'
+        );
+    }
+}
+
+// Rekomendasi angkutan penumpang
+
+if (orang) {
+    if (beda && jauh) {
+        utama.push('udara');
+
+        hasil.push(
+            'Penumpang: Udara menjadi kandidat prioritas ' +
+            'untuk perjalanan lintas daratan jarak jauh.'
+        );
+
+        hasil.push(
+            'Pola penumpang: Darat - Udara - Darat.'
+        );
+
+        if (!barang) {
+            alternatif.push('laut');
+        }
+    } else if (beda) {
+        utama.push('laut');
+
+        alternatif.push('udara');
+
+        hasil.push(
+            'Penumpang: Laut sebagai kandidat utama; ' +
+            'Udara sebagai alternatif.'
+        );
+    } else if (sangatJauh) {
+        utama.push('udara');
+
+        hasil.push(
+            'Penumpang: pertimbangkan Udara karena jarak geografis yang jauh.'
+        );
+    } else {
+        alternatif.push('udara');
+
+        hasil.push(
+            'Penumpang: prioritaskan Darat jika akses jalan memadai.'
+        );
+    }
+}
+
+if (darat.size) {
+    hasil.push(
+        'Darat: ' + [...darat].join('; ') + '.'
+    );
+}
+
+if (laut.size) {
+    hasil.push(
+        'Laut: ' + [...laut].join('; ') + '.'
+    );
+}
+
+if (udara.size) {
+    alternatif.push('udara');
+
+    hasil.push(
+        'Udara: ' + [...udara].join('; ') + '.'
+    );
+}
+
+if (barang && orang) {
+    catatan.add(
+        'Rekomendasi barang dan penumpang merupakan kebutuhan ' +
+        'layanan terpisah, bukan satu perjalanan angkutan.'
+    );
+}
+
+const stasiunAsal = asalData?.stasiun || [];
+const stasiunTujuan = tujuanData?.stasiun || [];
+
+const adaKAAsal = stasiunAsal.length > 0;
+const adaKATujuan = stasiunTujuan.length > 0;
+
+if (sama && adaKAAsal && adaKATujuan) {
+
+    const layananKA = [];
+
+    if (barang && besar && jarak !== null && jarak >= 100) {
+        layananKA.push('KA Barang');
+    }
+
+    if (orang) {
+        layananKA.push('KA Penumpang');
+    }
+
+    if (layananKA.length) {
+        alternatif.push('kereta api');
+
+        hasil.push(
+            'Kereta Api: kandidat ' + layananKA.join(' dan ') +
+            ' berdasarkan keberadaan fasilitas di kedua wilayah.'
+        );
+
+        hasil.push(
+            'Referensi stasiun asal: ' +
+            stasiunAsal.slice(0, 3).join(', ') + '.'
+        );
+
+        hasil.push(
+            'Referensi stasiun tujuan: ' +
+            stasiunTujuan.slice(0, 3).join(', ') + '.'
+        );
+
+        hasil.push(
+            'Pola kandidat: Darat - Kereta Api - Darat.'
+        );
+
+        catatan.add(
+            'Koneksi rel, jenis layanan stasiun dan kapasitas ' +
+            'Kereta Api masih memerlukan verifikasi.'
+        );
+    }
+
+} else if (beda && (adaKAAsal || adaKATujuan)) {
+
+    hasil.push(
+        'Kereta Api dapat dikaji sebagai segmen regional ' +
+        'pada wilayah yang memiliki fasilitas stasiun.'
+    );
+
+} else if (sama && (adaKAAsal || adaKATujuan)) {
+
+    catatan.add(
+        'Referensi stasiun hanya tersedia pada salah satu wilayah. ' +
+        'Perlu kajian akses ke stasiun penghubung.'
+    );
+}
+
+const rekomendasi = [...new Set(utama)];
+
+return {
+    hasil: hasil.concat([...catatan]),
+    utama: rekomendasi,
+    alternatif: [...new Set(alternatif)].filter(
+        m => !rekomendasi.includes(m)
+    )
+};
+    }
+
     function render(fokus) {
         rows.innerHTML = '';
 
@@ -1059,6 +1543,10 @@
 
         dipilih.forEach((d, id) => {
             const i = n++;
+
+if (typeof d.iasManual === 'undefined') {
+    d.iasManual = d.moda.length > 0;
+}
 
             const card = document.createElement('div');
             card.className = 'tujuan-card';
@@ -1095,6 +1583,55 @@
             kepala.append(nama, hid, hapusT);
             card.appendChild(kepala);
 
+            if (i > 0) {
+                const [idPertama, pertama] = dipilih.entries().next().value;
+                const labelSalin = document.createElement('label');
+                labelSalin.style.cssText = 'display:flex;align-items:center;gap:8px;margin:10px 0;cursor:pointer';
+                const cekSalin = document.createElement('input');
+                cekSalin.type = 'checkbox';
+                cekSalin.checked = d.salinDari === idPertama;
+                cekSalin.style.cssText = 'width:auto;flex:none;margin:0';
+                const teksSalin = document.createElement('span');
+                teksSalin.textContent = 'Salin komoditas dari tujuan pertama (' + pertama.nama + ')';
+                labelSalin.append(cekSalin, teksSalin);
+                card.appendChild(labelSalin);
+                const infoSalin = document.createElement('small');
+                infoSalin.style.cssText = 'display:block;margin:0 0 10px;line-height:1.5';
+                infoSalin.textContent = 'Menyalin nama, jumlah dan satuan sekali saja. Hasil dapat diedit; melepas centang tidak menghapus data. Pastikan jumlah memang berlaku untuk tujuan ini.';
+                card.appendChild(infoSalin);
+                cekSalin.addEventListener('change', () => {
+                    if (!cekSalin.checked) {
+                        delete d.salinDari;
+                        return;
+                    }
+                    if (!pertama.komoditas.length || pertama.komoditas.some(k => !String(k.nama || '').trim() || !String(k.jumlah ?? '').trim() || !k.satuan_data)) {
+                        alert('Lengkapi komoditas, jumlah dan satuan pada tujuan pertama terlebih dahulu.');
+                        cekSalin.checked = false;
+                        return;
+                    }
+                    if (d.komoditas.some(k => String(k.nama || '').trim() || String(k.jumlah ?? '').trim() || k.satuan_data) && !window.confirm('Ganti daftar komoditas tujuan ini dengan daftar dari tujuan pertama?')) {
+                        cekSalin.checked = false;
+                        return;
+                    }
+                    d.komoditas = pertama.komoditas.map(k => ({...k}));
+                    d.salinDari = idPertama;
+                    render();
+                });
+                card.addEventListener('input', e => {
+                    if (e.target.closest('.kom-row')) {
+                        delete d.salinDari;
+                        cekSalin.checked = false;
+                    }
+                });
+                card.addEventListener('change', e => {
+                    if (e.target.closest('.kom-row')) {
+                        delete d.salinDari;
+                        cekSalin.checked = false;
+                    }
+                });
+            }
+
+
             const fieldModa = document.createElement('fieldset');
             fieldModa.className = 'field moda-tujuan';
 
@@ -1120,6 +1657,8 @@
                 teks.textContent = m.nama_moda;
 
                 cek.addEventListener('change', () => {
+    d.moda = d.moda.map(Number);
+                    d.iasManual = true;
                     if (cek.checked) {
                         if (!d.moda.includes(idModa)) {
                             d.moda.push(idModa);
@@ -1136,7 +1675,31 @@
             });
 
             fieldModa.append(legend, chips);
-            card.appendChild(fieldModa);
+
+const bantuanModa = document.createElement('small');
+bantuanModa.className = 'ias-moda-help';
+bantuanModa.textContent =
+    'Saran IAS dipilih otomatis. Anda dapat menyesuaikan pilihan moda.';
+
+const resetModa = document.createElement('button');
+resetModa.type = 'button';
+resetModa.className = 'ias-reset-moda';
+resetModa.textContent = 'Terapkan ulang saran IAS';
+
+resetModa.onclick = () => {
+    const saran = saranModa(d, id);
+
+    if (!saran.utama.length) {
+        alert('Belum tersedia rekomendasi utama.');
+        return;
+    }
+
+    d.iasManual = false;
+    refreshSaran();
+};
+
+fieldModa.append(bantuanModa, resetModa);
+
 
             // Header kolom.
             const head = document.createElement('div');
@@ -1257,6 +1820,7 @@
                 x.disabled = d.komoditas.length === 1;
 
                 x.onclick = () => {
+                    delete d.salinDari;
                     d.komoditas.splice(m, 1);
                     render();
                 };
@@ -1287,12 +1851,105 @@
             tambah.textContent = '+ Tambah komoditas';
 
             tambah.onclick = () => {
+                delete d.salinDari;
                 d.komoditas.push(kosongKom());
                 render(id);
             };
 
             card.appendChild(tambah);
 
+            const panel = document.createElement('div');
+            panel.style.cssText = 'margin:12px 0;padding:12px;border:1px solid #0891b2;border-radius:8px;line-height:1.5';
+            panel.setAttribute('aria-live', 'polite');
+            function refreshSaran() {
+                panel.replaceChildren();
+                const judul = document.createElement('strong');
+                judul.textContent = 'Saran Moda IAS (indikatif)';
+                panel.appendChild(judul);
+                const {hasil, utama, alternatif} = saranModa(d, id);
+
+const lengkap = d.komoditas.length > 0 &&
+    d.komoditas.every(k =>
+        String(k.nama || '').trim() &&
+        String(k.satuan_data || '').trim() &&
+        Number(k.jumlah) > 0
+    );
+
+if (!d.iasManual && lengkap && utama.length) {
+    d.moda = daftarModa.filter(m =>
+        utama.includes(
+            String(m.nama_moda).trim().toLowerCase()
+        )
+    ).map(m => Number(m.id_moda));
+}
+
+const ikonModa = {
+    darat: '<rect x="2" y="5" width="13" height="12" rx="2"/><path d="M15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+    laut: '<path d="M12 3v4M8 7h8v6M5 13l7-3 7 3-3 6H8zM2 21c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/>',
+    udara: '<path d="M17 21v-8l-5-3V4a2 2 0 0 0-4 0v6l-5 3v8l7-3 7 3Z" transform="translate(2 0)"/>',
+    'kereta api': '<rect x="4" y="3" width="16" height="15" rx="4"/><path d="M4 11h16M12 3v8M8 18l-3 3M16 18l3 3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>'
+};
+
+chips.querySelectorAll('label.chip').forEach(label => {
+    const nama = label.querySelector('span')
+        .textContent.trim().toLowerCase();
+
+    const cek = label.querySelector('input');
+    const recommended = utama.includes(nama);
+    const optional = alternatif.includes(nama);
+
+    cek.checked = d.moda.map(Number).includes(Number(cek.value));
+
+    label.classList.toggle('ias-selected', cek.checked);
+    label.classList.toggle('ias-recommended', recommended);
+    label.classList.toggle('ias-alternative', optional);
+
+    let ikon = label.querySelector('.ias-moda-icon');
+
+    if (!ikon) {
+        ikon = document.createElement('div');
+        ikon.className = 'ias-moda-icon';
+        ikon.setAttribute('aria-hidden', 'true');
+        label.insertBefore(ikon, label.querySelector('span'));
+    }
+
+    ikon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ikonModa[nama] || '') + '</svg>';
+
+    let tag = label.querySelector('.ias-moda-status');
+
+    if (!tag) {
+        tag = document.createElement('small');
+        tag.className = 'ias-moda-status';
+        label.appendChild(tag);
+    }
+
+    tag.textContent = recommended
+        ? 'Direkomendasikan'
+        : optional
+            ? 'Alternatif'
+            : 'Belum direkomendasikan';
+});
+
+perbaruiRingkasan();
+const daftar = document.createElement('ul');
+                daftar.style.cssText = 'padding-left:20px;margin:6px 0';
+                for (const teks of hasil.length ? hasil : ['Lengkapi komoditas, jumlah dan satuan untuk melihat saran.']) {
+                    const li = document.createElement('li');
+                    li.textContent = teks;
+                    daftar.appendChild(li);
+                }
+                panel.appendChild(daftar);
+                const catatan = document.createElement('small');
+                catatan.textContent = 'Pilihan tetap di tangan Pemda. Belum memverifikasi jaringan, simpul, jadwal, biaya atau kapasitas aktual. Jumlah potensi bukan otomatis volume kiriman.';
+                panel.appendChild(catatan);
+            }
+            card.addEventListener('input', event => {
+    if (chips.contains(event.target)) return;
+    refreshSaran();
+});
+            card.addEventListener('change', refreshSaran);
+            refreshSaran();
+            card.append(panel, fieldModa);
             rows.appendChild(card);
         });
 

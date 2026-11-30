@@ -1,0 +1,71 @@
+{
+    "version":  1,
+    "source":  "ASDP Indonesia Ferry",
+    "source_url":  "https://www.asdp.id/peta-lintasan-komersil",
+    "coordinate_status":  "PERLU_VERIFIKASI",
+    "routes":  [
+                   {
+                       "id":  "F001",
+                       "asal":  "Merak",
+                       "tujuan":  "Bakauheni",
+                       "id_asal":  null,
+                       "id_tujuan":  null,
+                       "titik_asal":  {
+                                          "lon":  106.0002,
+                                          "lat":  -5.9333,
+                                          "daratan":  "JAWA",
+                                          "nama":  "Pelabuhan Penyeberangan Merak"
+                                      },
+                       "titik_tujuan":  {
+                                            "lon":  105.75,
+                                            "lat":  -5.8667,
+                                            "daratan":  "SUMATERA",
+                                            "nama":  "Pelabuhan Penyeberangan Bakauheni"
+                                        },
+                       "status_koordinat":  "INDIKATIF",
+                       "sumber_koordinat":  "redBus - Referensi lokasi pelabuhan"
+                   },
+                   {
+                       "id":  "F002",
+                       "asal":  "Ketapang",
+                       "tujuan":  "Gilimanuk",
+                       "id_asal":  583,
+                       "id_tujuan":  410
+                   },
+                   {
+                       "id":  "F003",
+                       "asal":  "Padangbai",
+                       "tujuan":  "Lembar",
+                       "id_asal":  612,
+                       "id_tujuan":  619
+                   },
+                   {
+                       "id":  "F004",
+                       "asal":  "Sape",
+                       "tujuan":  "Labuan Bajo",
+                       "id_asal":  615,
+                       "id_tujuan":  649
+                   },
+                   {
+                       "id":  "F005",
+                       "asal":  "Bajoe",
+                       "tujuan":  "Kolaka",
+                       "id_asal":  822,
+                       "id_tujuan":  808
+                   },
+                   {
+                       "id":  "F006",
+                       "asal":  "Sei Selari",
+                       "tujuan":  "Karimun",
+                       "id_asal":  null,
+                       "id_tujuan":  null
+                   },
+                   {
+                       "id":  "F007",
+                       "asal":  "Mengkapan",
+                       "tujuan":  "Karimun",
+                       "id_asal":  null,
+                       "id_tujuan":  null
+                   }
+               ]
+}

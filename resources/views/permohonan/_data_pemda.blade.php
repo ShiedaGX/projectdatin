@@ -364,7 +364,9 @@
 
                     @endif
 
-                </div>
+
+@include('permohonan._analisis_ias')
+</div>
 
             @empty
 

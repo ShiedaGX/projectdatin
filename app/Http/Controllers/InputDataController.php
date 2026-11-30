@@ -229,14 +229,39 @@ class InputDataController extends Controller
                 ];
             })->values(),
 
-            'saran' => $semua->map(fn ($k) => [
-                'id' => $k->id_kab_kota,
+            'saran' => (function () use ($semua) {
+    $path = resource_path('data/ias-land-classification.json');
 
-                'nama' => $k->nama_kab_kota,
+    $referensi = collect(
+        is_file($path)
+            ? (json_decode(file_get_contents($path), true) ?? [])
+            : []
+    )->keyBy('id');
 
-                'provinsi' =>
-                    $k->provinsi?->nama_provinsi ?? '',
-            ])->values(),
+    $stasiun = \Illuminate\Support\Facades\DB::table('fasilitas_transportasi as f')
+    ->join('moda as m', 'm.id_moda', '=', 'f.id_moda')
+    ->where('m.nama_moda', 'like', '%kereta%')
+    ->where('f.aktif', 1)
+    ->select('f.id_kab_kota', 'f.nama')
+    ->distinct()
+    ->get()
+    ->groupBy('id_kab_kota');
+
+return $semua->map(function ($k) use ($referensi, $stasiun) {
+        return [
+            'id' => $k->id_kab_kota,
+            'nama' => $k->nama_kab_kota,
+            'provinsi' => $k->provinsi?->nama_provinsi ?? '',
+            'latitude' => is_numeric($k->latitude) ? (float) $k->latitude : null,
+            'longitude' => is_numeric($k->longitude) ? (float) $k->longitude : null,
+            'stasiun' => $stasiun->get($k->id_kab_kota, collect())
+                ->pluck('nama')->values()->all(),
+            'land_part_id' => $referensi->get(
+                $k->id_kab_kota
+            )['land_part_id'] ?? null,
+        ];
+    })->values();
+})(),
         ]);
     }
 

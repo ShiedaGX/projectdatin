@@ -300,7 +300,7 @@
                     <path d="M9 4v14M15 6v14"/>
                 </svg>
 
-                <span>Data Wilayah</span>
+                <span>Pengajuan Subsidi</span>
             </a>
 
             <a href="{{ route('peta.index') }}"

@@ -1058,9 +1058,66 @@
 
                     </section>
 
-                    @include('permohonan._data_pemda', [
-                        'no' => 2
-                    ])
+                    @php
+    // IAS_INTRAM_V5
+    // Ambil seluruh moda per tujuan dari laporan ini,
+    // bukan dari relasi tujuan yang sudah difilter CHR.
+
+    $iasModaPerTujuan = \Illuminate\Support\Facades\DB::table(
+        'rute_subsidi_tujuan_moda as tm'
+    )
+        ->join(
+            'rute_subsidi_tujuan as t',
+            't.id_rute_subsidi_tujuan',
+            '=',
+            'tm.id_rute_subsidi_tujuan'
+        )
+        ->join(
+            'rute_subsidi_moda as rm',
+            'rm.id_rute_subsidi_moda',
+            '=',
+            'tm.id_rute_subsidi_moda'
+        )
+        ->join(
+            'moda as m',
+            'm.id_moda',
+            '=',
+            'rm.id_moda'
+        )
+        ->where(
+            'tm.id_rute_subsidi',
+            $rute->id_rute_subsidi
+        )
+        ->whereColumn(
+            't.id_rute_subsidi',
+            'tm.id_rute_subsidi'
+        )
+        ->whereColumn(
+            'rm.id_rute_subsidi',
+            'tm.id_rute_subsidi'
+        )
+        ->select(
+            't.id_kab_kota_tujuan',
+            'm.nama_moda'
+        )
+        ->distinct()
+        ->get()
+        ->groupBy('id_kab_kota_tujuan')
+        ->map(fn ($items) => $items
+            ->pluck('nama_moda')
+            ->filter()
+            ->unique()
+            ->values()
+            ->all()
+        );
+@endphp
+
+@include('permohonan._data_pemda', [
+    'no' => 2,
+    'iasContext' => 'intram',
+    'iasModaPerTujuan' => $iasModaPerTujuan,
+    'iasChrModa' => $dipilih->moda->nama_moda ?? '',
+])
 
                     @include('permohonan._dokumen', [
                         'no' => 3,

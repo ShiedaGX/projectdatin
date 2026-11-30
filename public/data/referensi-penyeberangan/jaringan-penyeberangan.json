@@ -1,0 +1,2826 @@
+{
+    "edges":  [
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "jangkar",
+                      "tujuan":  "pulauraas",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tambelan",
+                      "tujuan":  "sintete",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "singkil",
+                      "tujuan":  "gunungsitoli",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tarjun",
+                      "tujuan":  "stagen",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "namlea",
+                      "tujuan":  "telukbara",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kolaka",
+                      "tujuan":  "bajoe",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "pulauraas",
+                      "tujuan":  "jangkar",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "fakfak",
+                      "tujuan":  "wahai",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kampungbalak",
+                      "tujuan":  "seiselari",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sintete",
+                      "tujuan":  "tambelan",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "garongkong",
+                      "tujuan":  "paciran",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tanjungserdang",
+                      "tujuan":  "batulicin",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bastiong",
+                      "tujuan":  "rum",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tomia",
+                      "tujuan":  "kaledupa",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "siberut",
+                      "tujuan":  "tuapejat",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tanjungbalaikarimun",
+                      "tujuan":  "telagapunggur",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "alaiinsit",
+                      "tujuan":  "dumai",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "singkil",
+                      "tujuan":  "sinabang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "airnanang",
+                      "tujuan":  "geser",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tambelan",
+                      "tujuan":  "tanjunguban",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "lamteng",
+                      "tujuan":  "balohan",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kayoa",
+                      "tujuan":  "babang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sinabang",
+                      "tujuan":  "singkil",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "lamteng",
+                      "tujuan":  "uleelhue",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "wahai",
+                      "tujuan":  "fakfak",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telukbara",
+                      "tujuan":  "sanana",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kalianget",
+                      "tujuan":  "pulauraas",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "saumlaki",
+                      "tujuan":  "dobo",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tual",
+                      "tujuan":  "dobo",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "larat",
+                      "tujuan":  "tual",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telagapunggur",
+                      "tujuan":  "tanjunguban",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "batulicin",
+                      "tujuan":  "tanjungserdang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tuapejat",
+                      "tujuan":  "siberut",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kendal",
+                      "tujuan":  "kumai",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kolonedale",
+                      "tujuan":  "baturube",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kaledupa",
+                      "tujuan":  "tomia",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sinabang",
+                      "tujuan":  "meulaboh",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sikakap",
+                      "tujuan":  "tuapejat",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "melonguane",
+                      "tujuan":  "likupang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "lembar",
+                      "tujuan":  "padangbai",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "karimunjawa",
+                      "tujuan":  "jepara",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tanjungbalaikarimun",
+                      "tujuan":  "seiselari",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "melonguane",
+                      "tujuan":  "pananaru",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "geser",
+                      "tujuan":  "gorom",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "jangkar",
+                      "tujuan":  "sapudi",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bakalang",
+                      "tujuan":  "baranusa",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "pulaubanyak",
+                      "tujuan":  "singkil",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "melonguane",
+                      "tujuan":  "marampit",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "nusapenida",
+                      "tujuan":  "padangbai",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "waipirit",
+                      "tujuan":  "hunimua",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telukgurita",
+                      "tujuan":  "ilwaki",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "alaiinsit",
+                      "tujuan":  "kampungbalak",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tanjungru",
+                      "tujuan":  "sadai",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "rum",
+                      "tujuan":  "bastiong",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "marampit",
+                      "tujuan":  "melonguane",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "pulauraas",
+                      "tujuan":  "kalianget",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bastiong",
+                      "tujuan":  "sidangole",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "dobo",
+                      "tujuan":  "tual",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "hunimua",
+                      "tujuan":  "waipirit",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "ujung",
+                      "tujuan":  "kamal",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "jangkar",
+                      "tujuan":  "kalianget",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "geser",
+                      "tujuan":  "airnanang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "seiselari",
+                      "tujuan":  "kampungbalak",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tual",
+                      "tujuan":  "kaimana",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "labuhanbajo",
+                      "tujuan":  "sape",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telukbara",
+                      "tujuan":  "namlea",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "wasior",
+                      "tujuan":  "nabire",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telagapunggur",
+                      "tujuan":  "kualatungkal",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sibolga",
+                      "tujuan":  "gunungsitoli",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tanjunguban",
+                      "tujuan":  "matak",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "gunungsitoli",
+                      "tujuan":  "sibolga",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "balohan",
+                      "tujuan":  "lamteng",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "likupang",
+                      "tujuan":  "pananaru",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "baturube",
+                      "tujuan":  "kolonedale",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bajoe",
+                      "tujuan":  "kolaka",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kayangan",
+                      "tujuan":  "pototano",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telagapunggur",
+                      "tujuan":  "seiselari",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kamal",
+                      "tujuan":  "ujung",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "binongko",
+                      "tujuan":  "tomia",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tuapejat",
+                      "tujuan":  "sikakap",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "stagen",
+                      "tujuan":  "tarjun",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kampungbalak",
+                      "tujuan":  "alaiinsit",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "alaiinsit",
+                      "tujuan":  "pecahbuyung",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "galala",
+                      "tujuan":  "namlea",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "singkil",
+                      "tujuan":  "pulaubanyak",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "benjina",
+                      "tujuan":  "dobo",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "batulicin",
+                      "tujuan":  "garongkong",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bitung",
+                      "tujuan":  "tagulandang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "seiselari",
+                      "tujuan":  "tanjungbalaikarimun",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bastiong",
+                      "tujuan":  "moti",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "dumai",
+                      "tujuan":  "alaiinsit",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tanjunguban",
+                      "tujuan":  "tambelan",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kalianget",
+                      "tujuan":  "jangkar",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tagulandang",
+                      "tujuan":  "biaro",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "meulaboh",
+                      "tujuan":  "sinabang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tanjunguban",
+                      "tujuan":  "telagapunggur",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "pecahbuyung",
+                      "tujuan":  "alaiinsit",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kariangau",
+                      "tujuan":  "penajam",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bitung",
+                      "tujuan":  "melonguane",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bastiong",
+                      "tujuan":  "sofifi",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telagapunggur",
+                      "tujuan":  "tanjungbalaikarimun",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "tomia",
+                      "tujuan":  "binongko",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "lamerang",
+                      "tujuan":  "dobo",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "marampit",
+                      "tujuan":  "miangas",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "dobo",
+                      "tujuan":  "saumlaki",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "pananaru",
+                      "tujuan":  "amurang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "melonguane",
+                      "tujuan":  "bitung",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "amurang",
+                      "tujuan":  "pananaru",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "gorontalo",
+                      "tujuan":  "pagimana",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sibolga",
+                      "tujuan":  "telukdalam",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "ilwaki",
+                      "tujuan":  "telukgurita",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "jepara",
+                      "tujuan":  "karimunjawa",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "pototano",
+                      "tujuan":  "kayangan",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "gunungsitoli",
+                      "tujuan":  "singkil",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "seiselari",
+                      "tujuan":  "telagapunggur",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "merak",
+                      "tujuan":  "bakauheni",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "garongkong",
+                      "tujuan":  "batulicin",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sapudi",
+                      "tujuan":  "kalianget",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kualatungkal",
+                      "tujuan":  "telagapunggur",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "kumai",
+                      "tujuan":  "kendal",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sadai",
+                      "tujuan":  "tanjungru",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "dobo",
+                      "tujuan":  "benjina",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sidangole",
+                      "tujuan":  "bastiong",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "telukdalam",
+                      "tujuan":  "sibolga",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "sape",
+                      "tujuan":  "labuhanbajo",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "jangkar",
+                      "tujuan":  "kangean",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "padangbai",
+                      "tujuan":  "nusapenida",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bastiong",
+                      "tujuan":  "batangdua",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "biaro",
+                      "tujuan":  "likupang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "matak",
+                      "tujuan":  "tanjunguban",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "larat",
+                      "tujuan":  "wunlah",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "bakauheni",
+                      "tujuan":  "merak",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "namlea",
+                      "tujuan":  "galala",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "pagimana",
+                      "tujuan":  "gorontalo",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "penajam",
+                      "tujuan":  "kariangau",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "padangbai",
+                      "tujuan":  "lembar",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "baranusa",
+                      "tujuan":  "bakalang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "biaro",
+                      "tujuan":  "tagulandang",
+                      "sumber":  "BIG"
+                  },
+                  {
+                      "status_operasional":  "BELUM_DIVERIFIKASI",
+                      "asal":  "nabire",
+                      "tujuan":  "wasior",
+                      "sumber":  "BIG"
+                  }
+              ],
+    "ports":  [
+                  {
+                      "id":  "kesui",
+                      "lon":  132.73779299999998,
+                      "nama":  "Kesui",
+                      "kode":  "KSU",
+                      "lat":  -5.673209,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "raha",
+                      "lon":  122.734869,
+                      "nama":  "Raha",
+                      "kode":  "RHA",
+                      "lat":  -4.861033,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tambelan",
+                      "lon":  107.548396,
+                      "nama":  "Tambelan",
+                      "kode":  "TMB",
+                      "lat":  0.975965,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kaledupa",
+                      "lon":  123.770398,
+                      "nama":  "Kaledupa",
+                      "kode":  "KLD",
+                      "lat":  -5.508851,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "torobulu",
+                      "lon":  122.454249,
+                      "nama":  "Torobulu",
+                      "kode":  "TRB",
+                      "lat":  -4.445357,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "dumai",
+                      "lon":  101.416139,
+                      "nama":  "Dumai",
+                      "kode":  "DUI",
+                      "lat":  1.694333,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "saketa",
+                      "lon":  127.845445,
+                      "nama":  "Saketa",
+                      "kode":  "SKE",
+                      "lat":  -0.35901700000000003,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kualatungkal",
+                      "lon":  103.48346,
+                      "nama":  "Kuala Tungkal",
+                      "kode":  "KGL",
+                      "lat":  -0.805386,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "ndao",
+                      "lon":  122.675068,
+                      "nama":  "Ndao",
+                      "kode":  "NDA",
+                      "lat":  -10.81647,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "uleelhue",
+                      "lon":  95.293694,
+                      "nama":  "Ulee lhue",
+                      "kode":  "ULL",
+                      "lat":  5.5647220000000006,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "bitung",
+                      "lon":  125.199222,
+                      "nama":  "Bitung",
+                      "kode":  "BTG",
+                      "lat":  1.442389,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "baubau",
+                      "lon":  122.615833,
+                      "nama":  "Bau Bau",
+                      "kode":  "BBU",
+                      "lat":  -5.4572220000000007,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "ilwaki",
+                      "lon":  126.403825,
+                      "nama":  "Ilwaki",
+                      "kode":  "ILW",
+                      "lat":  -7.928133,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "marapokot",
+                      "lon":  121.328956,
+                      "nama":  "Marapokot",
+                      "kode":  "MPT",
+                      "lat":  -8.516763000000001,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "amurang",
+                      "lon":  124.549539,
+                      "nama":  "Amurang",
+                      "kode":  "AMU",
+                      "lat":  1.202345,
+                      "jenis_kapal":  "KMP. PORODISA"
+                  },
+                  {
+                      "id":  "tanjungkapalrupat",
+                      "lon":  101.457882,
+                      "nama":  "Tanjung Kapal / Rupat",
+                      "kode":  "RPT",
+                      "lat":  1.725548,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "ancam",
+                      "lon":  117.24732361,
+                      "nama":  "Ancam",
+                      "kode":  "ACM",
+                      "lat":  3.1185288,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kayoa",
+                      "lon":  127.445684,
+                      "nama":  "Kayoa",
+                      "kode":  "KYO",
+                      "lat":  0.119941,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "telagapunggur",
+                      "lon":  104.131574,
+                      "nama":  "Telaga Punggur",
+                      "kode":  "TPR",
+                      "lat":  1.0336150000000002,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "teor",
+                      "lon":  131.757866,
+                      "nama":  "Teor",
+                      "kode":  "TOR",
+                      "lat":  -4.727645,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bobong",
+                      "lon":  124.383092,
+                      "nama":  "Bobong",
+                      "kode":  "BBG",
+                      "lat":  -1.951101,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tolitoli",
+                      "lon":  120.800157,
+                      "nama":  "Toli-Toli",
+                      "kode":  "TTO",
+                      "lat":  1.051511,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "patumbukan",
+                      "lon":  120.495389,
+                      "nama":  "Patumbukan",
+                      "kode":  "PTT",
+                      "lat":  -6.390583,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "muntoktanjungkalian",
+                      "lon":  105.132848,
+                      "nama":  "Muntok / Tanjung Kalian",
+                      "kode":  "MTK",
+                      "lat":  -2.0839559999999997,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "larat",
+                      "lon":  131.714742,
+                      "nama":  "Larat",
+                      "kode":  "LRA",
+                      "lat":  -7.150773,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "boniton",
+                      "lon":  123.443545,
+                      "nama":  "Boniton",
+                      "kode":  "BNT",
+                      "lat":  -1.50841,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "meulaboh",
+                      "lon":  96.038931,
+                      "nama":  "Meulaboh",
+                      "kode":  "MLH",
+                      "lat":  4.209261,
+                      "jenis_kapal":  "KMP. TELUK SINABANG"
+                  },
+                  {
+                      "id":  "garongkong",
+                      "lon":  119.611736,
+                      "nama":  "Garongkong",
+                      "kode":  "GRK",
+                      "lat":  -4.379097,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "taipa",
+                      "lon":  119.858307,
+                      "nama":  "Taipa",
+                      "kode":  "TIP",
+                      "lat":  -0.779081,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tarakanjuwatalaut",
+                      "lon":  117.594577,
+                      "nama":  "Tarakan / Juwata Laut",
+                      "kode":  "TRK",
+                      "lat":  3.284816,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "namlea",
+                      "lon":  127.083935,
+                      "nama":  "Namlea",
+                      "kode":  "NML",
+                      "lat":  -3.268158,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulaubaai",
+                      "lon":  102.305889,
+                      "nama":  "Pulau Baai",
+                      "kode":  "PBI",
+                      "lat":  -3.904056,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulauraas",
+                      "lon":  114.496105,
+                      "nama":  "Pulau Raas",
+                      "kode":  "RLS",
+                      "lat":  -7.1370700000000005,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sanana",
+                      "lon":  125.949831,
+                      "nama":  "Sanana",
+                      "kode":  "SNV",
+                      "lat":  -1.988292,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "daruba",
+                      "lon":  128.290829,
+                      "nama":  "Daruba",
+                      "kode":  "DRB",
+                      "lat":  2.049848,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tanjungbalaikarimun",
+                      "lon":  103.353151,
+                      "nama":  "Tanjung Balai Karimun",
+                      "kode":  "TBK",
+                      "lat":  1.006421,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kamaru",
+                      "lon":  123.068387,
+                      "nama":  "Kamaru",
+                      "kode":  "KMA",
+                      "lat":  -5.176799,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "moa",
+                      "lon":  127.786697,
+                      "nama":  "Moa",
+                      "kode":  "MOA",
+                      "lat":  -8.155454,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "telukbungus",
+                      "lon":  100.3995,
+                      "nama":  "Teluk Bungus",
+                      "kode":  "TBS",
+                      "lat":  -1.030056,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pagimana",
+                      "lon":  122.659351,
+                      "nama":  "Pagimana",
+                      "kode":  "PGM",
+                      "lat":  -0.796216,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sintete",
+                      "lon":  109.07280964,
+                      "nama":  "Sintete",
+                      "kode":  "STT",
+                      "lat":  1.20032868,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sikakap",
+                      "lon":  100.202,
+                      "nama":  "Sikakap",
+                      "kode":  "SKK",
+                      "lat":  -2.775444,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "gorontalo",
+                      "lon":  123.07003,
+                      "nama":  "Gorontalo",
+                      "kode":  "GRL",
+                      "lat":  0.498013,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pananaru",
+                      "lon":  125.548786,
+                      "nama":  "Pananaru",
+                      "kode":  "PNN",
+                      "lat":  3.435233,
+                      "jenis_kapal":  "KMP. PORODISA"
+                  },
+                  {
+                      "id":  "wahai",
+                      "lon":  129.514146,
+                      "nama":  "Wahai",
+                      "kode":  "WAI",
+                      "lat":  -2.792384,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kabaruanmangarang",
+                      "lon":  126.746092,
+                      "nama":  "Kabaruan / Mangarang",
+                      "kode":  "KAB",
+                      "lat":  3.814825,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kampungbalak",
+                      "lon":  102.462496,
+                      "nama":  "Kampung Balak",
+                      "kode":  "KBK",
+                      "lat":  0.93035,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulausiompu",
+                      "lon":  122.536897,
+                      "nama":  "Pulau Siompu",
+                      "kode":  "SSO",
+                      "lat":  -5.630093,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "gunaksa",
+                      "lon":  115.433382,
+                      "nama":  "Gunaksa",
+                      "kode":  "GNK",
+                      "lat":  -8.572957,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "marore",
+                      "lon":  125.477083,
+                      "nama":  "Marore",
+                      "kode":  "MRR",
+                      "lat":  4.730111,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "rotepantaibaru",
+                      "lon":  123.232931,
+                      "nama":  "Rote / Pantai Baru",
+                      "kode":  "RNR",
+                      "lat":  -10.605614,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulaupanjang",
+                      "lon":  110.630973,
+                      "nama":  "Pulau Panjang",
+                      "kode":  "-",
+                      "lat":  -6.5776340000000006,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "dongkala",
+                      "lon":  122.045278,
+                      "nama":  "Dongkala",
+                      "kode":  "DGK",
+                      "lat":  -5.318889,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "jazirahsalahutuwaai",
+                      "lon":  128.326029,
+                      "nama":  "Jazirah Salahutu / Waai",
+                      "kode":  "SZM",
+                      "lat":  -3.557367,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sedanau",
+                      "lon":  108.039138,
+                      "nama":  "Sedanau",
+                      "kode":  "SDU",
+                      "lat":  3.796694,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "karimunjawa",
+                      "lon":  110.440224,
+                      "nama":  "Karimun Jawa",
+                      "kode":  "KJM",
+                      "lat":  -5.883953,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "leti",
+                      "lon":  127.709993,
+                      "nama":  "Leti",
+                      "kode":  "LTI",
+                      "lat":  -8.162353,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "mengkapan",
+                      "lon":  102.251111,
+                      "nama":  "Mengkapan",
+                      "kode":  "MKP",
+                      "lat":  0.967778,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "timampu",
+                      "lon":  121.425514,
+                      "nama":  "Timampu",
+                      "kode":  "TMA",
+                      "lat":  -2.6584939999999997,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "merak",
+                      "lon":  105.998956,
+                      "nama":  "Merak",
+                      "kode":  "MER",
+                      "lat":  -5.932341,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "musilirung",
+                      "lon":  126.681715,
+                      "nama":  "Musi / Lirung",
+                      "kode":  "MUS",
+                      "lat":  3.947828,
+                      "jenis_kapal":  "KMP. BAWAL"
+                  },
+                  {
+                      "id":  "biaro",
+                      "lon":  125.363228,
+                      "nama":  "Biaro",
+                      "kode":  "BIA",
+                      "lat":  2.126839,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "pulaukadatua",
+                      "lon":  122.520787,
+                      "nama":  "Pulau Kadatua",
+                      "kode":  "KKA",
+                      "lat":  -5.5066429999999995,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "siaudago",
+                      "lon":  125.392226,
+                      "nama":  "Siau / Dago",
+                      "kode":  "SIA",
+                      "lat":  2.682362,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "airnanang",
+                      "lon":  130.817947,
+                      "nama":  "Airnanang",
+                      "kode":  "ARX",
+                      "lat":  -3.828111,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulaulembeh",
+                      "lon":  125.208528,
+                      "nama":  "Pulau Lembeh",
+                      "kode":  "LBH",
+                      "lat":  1.432528,
+                      "jenis_kapal":  "KMP. TUDE"
+                  },
+                  {
+                      "id":  "gebe",
+                      "lon":  129.427145,
+                      "nama":  "Gebe",
+                      "kode":  "GBE",
+                      "lat":  -0.077152,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kangean",
+                      "lon":  115.230331,
+                      "nama":  "Kangean",
+                      "kode":  "KNN",
+                      "lat":  -6.840785,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "padangbai",
+                      "lon":  115.508156,
+                      "nama":  "Padangbai",
+                      "kode":  "PDB",
+                      "lat":  -8.532545,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tomia",
+                      "lon":  123.89392,
+                      "nama":  "Tomia",
+                      "kode":  "TOM",
+                      "lat":  -5.7357039999999992,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "seiselari",
+                      "lon":  102.147861,
+                      "nama":  "Sei Selari",
+                      "kode":  "SSZ",
+                      "lat":  1.3781389999999998,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "saumlaki",
+                      "lon":  131.294444,
+                      "nama":  "Saumlaki",
+                      "kode":  "SUM",
+                      "lat":  -7.9825,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "parigitoboli",
+                      "lon":  120.178999,
+                      "nama":  "Parigi/ Toboli",
+                      "kode":  "TOI",
+                      "lat":  -0.81184800000000013,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "majingklak",
+                      "lon":  108.799722,
+                      "nama":  "Majingklak",
+                      "kode":  "MJG",
+                      "lat":  -7.675556,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulaubanyak",
+                      "lon":  97.408061,
+                      "nama":  "Pulau Banyak",
+                      "kode":  "PBY",
+                      "lat":  2.297525,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pamatata",
+                      "lon":  120.517611,
+                      "nama":  "Pamatata",
+                      "kode":  "PMA",
+                      "lat":  -5.835198,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "labuhanhaji",
+                      "lon":  96.997833,
+                      "nama":  "Labuhan Haji",
+                      "kode":  "LHA",
+                      "lat":  3.54725,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "wakai",
+                      "lon":  121.865833,
+                      "nama":  "Wakai",
+                      "kode":  "WKI",
+                      "lat":  -0.410278,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bombana",
+                      "lon":  122.064752,
+                      "nama":  "Bombana",
+                      "kode":  "BMB",
+                      "lat":  -4.773455,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "elat",
+                      "lon":  132.99963699999998,
+                      "nama":  "Elat",
+                      "kode":  "EAT",
+                      "lat":  -5.648971,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "hunimua",
+                      "lon":  128.18896099999998,
+                      "nama":  "Hunimua",
+                      "kode":  "HNM",
+                      "lat":  -3.677504,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulangpisaubahaur",
+                      "lon":  114.117,
+                      "nama":  "Pulang Pisau /Bahaur",
+                      "kode":  "BHR",
+                      "lat":  -3.1727,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sapudi",
+                      "lon":  114.327171,
+                      "nama":  "Sapudi",
+                      "kode":  "SPX",
+                      "lat":  -7.165406,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "jepara",
+                      "lon":  110.647607,
+                      "nama":  "Jepara",
+                      "kode":  "JPR",
+                      "lat":  -6.590733,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "likupang",
+                      "lon":  125.012989,
+                      "nama":  "Likupang",
+                      "kode":  "LKP",
+                      "lat":  1.696875,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "nabire",
+                      "lon":  135.582612,
+                      "nama":  "Nabire",
+                      "kode":  "NMA",
+                      "lat":  -3.237903,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "nusapenida",
+                      "lon":  115.553953,
+                      "nama":  "Nusa Penida",
+                      "kode":  "NPN",
+                      "lat":  -8.672731,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tanjungapiapi",
+                      "lon":  104.805314,
+                      "nama":  "Tanjung Api-Api",
+                      "kode":  "TAA",
+                      "lat":  -2.3726000000000003,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "biasmunjul",
+                      "lon":  115.459372,
+                      "nama":  "Bias Munjul",
+                      "kode":  "BMJ",
+                      "lat":  -8.688363,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulaupadangsagusagulukit",
+                      "lon":  102.331371,
+                      "nama":  "Pulau Padang / Sagu-sagu Lukit",
+                      "kode":  "PPD",
+                      "lat":  0.962722,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "telukbatang",
+                      "lon":  109.769,
+                      "nama":  "Teluk Batang",
+                      "kode":  "TBB",
+                      "lat":  -1.0065,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "moti",
+                      "lon":  127.41963,
+                      "nama":  "Moti",
+                      "kode":  "MOT",
+                      "lat":  0.475711,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "lenggarawawonii",
+                      "lon":  122.991342,
+                      "nama":  "Lenggara / wawonii",
+                      "kode":  "LGG",
+                      "lat":  -4.0201410000000006,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "paciran",
+                      "lon":  112.365916,
+                      "nama":  "Paciran",
+                      "kode":  "PCN",
+                      "lat":  -6.867908,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "oeboneampana",
+                      "lon":  121.659286,
+                      "nama":  "Oebone /Ampana",
+                      "kode":  "AMP",
+                      "lat":  -0.913238,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "amahai",
+                      "lon":  128.91946,
+                      "nama":  "Amahai",
+                      "kode":  "AAH",
+                      "lat":  -3.3385879999999997,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulaulauttimur",
+                      "lon":  116.40695,
+                      "nama":  "Pulau Laut Timur",
+                      "kode":  "PLT",
+                      "lat":  -3.375375,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tanjunguban",
+                      "lon":  104.219667,
+                      "nama":  "Tanjung Uban",
+                      "kode":  "TUB",
+                      "lat":  1.061806,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "wunlah",
+                      "lon":  131.43865,
+                      "nama":  "Wunlah",
+                      "kode":  "WNL",
+                      "lat":  -7.323067,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "binongko",
+                      "lon":  123.978379,
+                      "nama":  "Binongko",
+                      "kode":  "BNK",
+                      "lat":  -5.91089,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "gunungsitoli",
+                      "lon":  97.685674999999989,
+                      "nama":  "Gunung Sitoli",
+                      "kode":  "GNS",
+                      "lat":  1.183862,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "miangas",
+                      "lon":  126.577891,
+                      "nama":  "Miangas",
+                      "kode":  "MIS",
+                      "lat":  5.550258,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "jangkar",
+                      "lon":  114.211782,
+                      "nama":  "Jangkar",
+                      "kode":  "JNR",
+                      "lat":  -7.716316,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "lasusuatobaku",
+                      "lon":  120.887392,
+                      "nama":  "Lasusua / tobaku",
+                      "kode":  "LSS",
+                      "lat":  -3.41462,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "larantukawaibalun",
+                      "lon":  122.951251,
+                      "nama":  "Larantuka / Waibalun",
+                      "kode":  "LRT",
+                      "lat":  -8.344953,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "simanggaris",
+                      "lon":  117.317368,
+                      "nama":  "Simanggaris",
+                      "kode":  "SGG",
+                      "lat":  4.1952419999999995,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kahyapu",
+                      "lon":  102.37875,
+                      "nama":  "Kahyapu",
+                      "kode":  "KYU",
+                      "lat":  -5.428056,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "nangakeoende",
+                      "lon":  121.643012,
+                      "nama":  "Nangakeo (Ende)",
+                      "kode":  "NNA",
+                      "lat":  -8.845328,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "fakfak",
+                      "lon":  132.21689,
+                      "nama":  "Fak-Fak",
+                      "kode":  "FFK",
+                      "lat":  -2.923883,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "labuhanbajo",
+                      "lon":  119.876708,
+                      "nama":  "Labuhan Bajo",
+                      "kode":  "LBJ",
+                      "lat":  -8.492196,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "letwurung",
+                      "lon":  129.861806,
+                      "nama":  "Letwurung",
+                      "kode":  "LTW",
+                      "lat":  -7.897889,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pamana",
+                      "lon":  122.320012,
+                      "nama":  "Pamana",
+                      "kode":  "PMM",
+                      "lat":  -8.3531029999999991,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "foley",
+                      "lon":  130.40013000000002,
+                      "nama":  "Foley",
+                      "kode":  "FLY",
+                      "lat":  -1.763597,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "obi",
+                      "lon":  127.666125,
+                      "nama":  "Obi",
+                      "kode":  "OBI",
+                      "lat":  -1.347106,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "ujung",
+                      "lon":  112.734773,
+                      "nama":  "Ujung",
+                      "kode":  "UUG",
+                      "lat":  -7.1980720000000007,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kariangau",
+                      "lon":  116.818,
+                      "nama":  "Kariangau",
+                      "kode":  "KRU",
+                      "lat":  -1.2015,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kalianget",
+                      "lon":  113.942222,
+                      "nama":  "Kalianget",
+                      "kode":  "KLT",
+                      "lat":  -7.056667,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "lakor",
+                      "lon":  128.150833,
+                      "nama":  "Lakor",
+                      "kode":  "LKO",
+                      "lat":  -8.215618000000001,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bajoe",
+                      "lon":  120.405177,
+                      "nama":  "Bajoe",
+                      "kode":  "BJO",
+                      "lat":  -4.5467260000000005,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "batanta",
+                      "lon":  130.67840600000002,
+                      "nama":  "Batanta",
+                      "kode":  "BTA",
+                      "lat":  -0.804462,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "amalengo",
+                      "lon":  122.851629,
+                      "nama":  "Amalengo",
+                      "kode":  "ALE",
+                      "lat":  -4.419576,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "telukgurita",
+                      "lon":  124.811174,
+                      "nama":  "Teluk Gurita",
+                      "kode":  "TLG",
+                      "lat":  -9.0119990000000012,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bengkalisairputih",
+                      "lon":  102.138306,
+                      "nama":  "Bengkalis / Air Putih",
+                      "kode":  "APH",
+                      "lat":  1.4522309999999998,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "naikliu",
+                      "lon":  123.81415,
+                      "nama":  "Naikliu",
+                      "kode":  "NIK",
+                      "lat":  -9.49862,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kamal",
+                      "lon":  112.72212,
+                      "nama":  "Kamal",
+                      "kode":  "KML",
+                      "lat":  -7.175062,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "singkil",
+                      "lon":  97.81275,
+                      "nama":  "Singkil",
+                      "kode":  "SKL",
+                      "lat":  2.268972,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "babang",
+                      "lon":  127.604081,
+                      "nama":  "Babang",
+                      "kode":  "BBA",
+                      "lat":  -0.626815,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tanjungphisingsikeli",
+                      "lon":  121.794774,
+                      "nama":  "Tanjung Phising/Sikeli",
+                      "kode":  "SIK",
+                      "lat":  -5.2623349999999993,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bolok",
+                      "lon":  123.519126,
+                      "nama":  "Bolok",
+                      "kode":  "BOO",
+                      "lat":  -10.219318,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "waingapukanatang",
+                      "lon":  120.245727,
+                      "nama":  "Waingapu / Kanatang",
+                      "kode":  "WAP",
+                      "lat":  -9.636138,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "lewolebalembata",
+                      "lon":  123.351166,
+                      "nama":  "Lewoleba / Lembata",
+                      "kode":  "LWL",
+                      "lat":  -8.394195,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "batangdua",
+                      "lon":  126.36409,
+                      "nama":  "Batang Dua",
+                      "kode":  "DTA",
+                      "lat":  1.319724,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sampalan",
+                      "lon":  115.55853794,
+                      "nama":  "Sampalan",
+                      "kode":  "SMP",
+                      "lat":  -8.67231329,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "wasior",
+                      "lon":  134.50576999999998,
+                      "nama":  "Wasior",
+                      "kode":  "WSR",
+                      "lat":  -2.72769,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "ararsorong",
+                      "lon":  131.24256300000002,
+                      "nama":  "Arar (sorong)",
+                      "kode":  "ARO",
+                      "lat":  -1.024186,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kendal",
+                      "lon":  110.287203,
+                      "nama":  "Kendal",
+                      "kode":  "KDL",
+                      "lat":  -6.9187600000000007,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kumai",
+                      "lon":  111.76039681,
+                      "nama":  "Kumai",
+                      "kode":  "KMI",
+                      "lat":  -2.71552142,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulauparang",
+                      "lon":  110.241374,
+                      "nama":  "Pulau Parang",
+                      "kode":  "-",
+                      "lat":  -5.752397,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "nunukanseijepun",
+                      "lon":  117.730434,
+                      "nama":  "Nunukan / Sei Jepun",
+                      "kode":  "SJU",
+                      "lat":  4.0761330000000005,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "adonarawaiwerang",
+                      "lon":  123.303306,
+                      "nama":  "Adonara / Waiwerang",
+                      "kode":  "AON",
+                      "lat":  -8.329388999999999,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kewapante",
+                      "lon":  122.294238,
+                      "nama":  "Kewapante",
+                      "kode":  "KWA",
+                      "lat":  -8.64195,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "gorom",
+                      "lon":  131.440833,
+                      "nama":  "Gorom",
+                      "kode":  "GRO",
+                      "lat":  -4.053472,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "dobo",
+                      "lon":  134.220278,
+                      "nama":  "Dobo",
+                      "kode":  "DOB",
+                      "lat":  -5.759167,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "poka",
+                      "lon":  128.199524,
+                      "nama":  "Poka",
+                      "kode":  "POK",
+                      "lat":  -3.656461,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "batulicin",
+                      "lon":  116.008,
+                      "nama":  "Batu Licin",
+                      "kode":  "BLN",
+                      "lat":  -3.4503,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "sibolga",
+                      "lon":  98.791056,
+                      "nama":  "Sibolga",
+                      "kode":  "SBO",
+                      "lat":  1.729083,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "dabojagoh",
+                      "lon":  104.465417,
+                      "nama":  "Dabo / Jagoh",
+                      "kode":  "DBO",
+                      "lat":  -0.341333,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bakalang",
+                      "lon":  124.298724,
+                      "nama":  "Bakalang",
+                      "kode":  "BKL",
+                      "lat":  -8.268036,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sadai",
+                      "lon":  106.739186,
+                      "nama":  "Sadai",
+                      "kode":  "SDI",
+                      "lat":  -3.005436,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "nusalautnalahia",
+                      "lon":  128.790227,
+                      "nama":  "Nusa Laut / Nalahia",
+                      "kode":  "LSM",
+                      "lat":  -3.64504,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "waipirit",
+                      "lon":  128.341345,
+                      "nama":  "Waipirit",
+                      "kode":  "WRT",
+                      "lat":  -3.336012,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "luwuk",
+                      "lon":  122.7975,
+                      "nama":  "Luwuk",
+                      "kode":  "LWK",
+                      "lat":  -0.953333,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bastiong",
+                      "lon":  127.375853,
+                      "nama":  "Bastiong",
+                      "kode":  "BSG",
+                      "lat":  0.76375,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "matak",
+                      "lon":  106.240794,
+                      "nama":  "Matak",
+                      "kode":  "MMK",
+                      "lat":  3.325819,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kisarwonreli",
+                      "lon":  127.148056,
+                      "nama":  "Kisar/Wonreli",
+                      "kode":  "KSA",
+                      "lat":  -8.079668,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tampo",
+                      "lon":  122.708705,
+                      "nama":  "Tampo",
+                      "kode":  "TMP",
+                      "lat":  -4.6252179999999994,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "wailey",
+                      "lon":  128.620934,
+                      "nama":  "Wailey",
+                      "kode":  "WIY",
+                      "lat":  -3.432994,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "siwa",
+                      "lon":  120.430422,
+                      "nama":  "Siwa",
+                      "kode":  "SWA",
+                      "lat":  -3.681725,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "gilimanuk",
+                      "lon":  114.437403,
+                      "nama":  "Gilimanuk",
+                      "kode":  "GMK",
+                      "lat":  -8.1616699999999991,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tayandoheniar",
+                      "lon":  132.324262,
+                      "nama":  "Tayando / heniar",
+                      "kode":  "TLA",
+                      "lat":  -5.6015429999999995,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kolaka",
+                      "lon":  121.587268,
+                      "nama":  "Kolaka",
+                      "kode":  "KLK",
+                      "lat":  -4.0581689999999995,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "waisala",
+                      "lon":  129.23510399999998,
+                      "nama":  "Waisala",
+                      "kode":  "WIS",
+                      "lat":  -2.91931,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kabuena",
+                      "lon":  136.276957,
+                      "nama":  "Kabuena",
+                      "kode":  "KBU",
+                      "lat":  -1.882559,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "mokmer",
+                      "lon":  136.148609,
+                      "nama":  "Mokmer",
+                      "kode":  "MKR",
+                      "lat":  -1.1983549999999998,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "manggar",
+                      "lon":  108.289889,
+                      "nama":  "Manggar",
+                      "kode":  "MGR",
+                      "lat":  -2.84825,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bade",
+                      "lon":  139.57741800000002,
+                      "nama":  "Bade",
+                      "kode":  "BDE",
+                      "lat":  -7.1833540000000005,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "waraa",
+                      "lon":  120.202241,
+                      "nama":  "Waraa",
+                      "kode":  "WAR",
+                      "lat":  -2.9871619999999997,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "banggai",
+                      "lon":  123.499167,
+                      "nama":  "Banggai",
+                      "kode":  "BGI",
+                      "lat":  -1.59,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sidangole",
+                      "lon":  127.501065,
+                      "nama":  "Sidangole",
+                      "kode":  "SDC",
+                      "lat":  0.892174,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "balohan",
+                      "lon":  95.347,
+                      "nama":  "Balohan",
+                      "kode":  "BLH",
+                      "lat":  5.827139,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "penarikpulaulingga",
+                      "lon":  104.520472,
+                      "nama":  "Penarik / Pulau Lingga",
+                      "kode":  "PNK",
+                      "lat":  -0.274694,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulautelo",
+                      "lon":  98.284558999999987,
+                      "nama":  "Pulau Telo",
+                      "kode":  "PTL",
+                      "lat":  -0.049674,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "seba",
+                      "lon":  121.831389,
+                      "nama":  "Seba",
+                      "kode":  "SEZ",
+                      "lat":  -10.5,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "saparuaumeputih",
+                      "lon":  128.579786,
+                      "nama":  "Saparua / Umeputih",
+                      "kode":  "SPZ",
+                      "lat":  -3.4940480000000003,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kalabahi",
+                      "lon":  124.511932,
+                      "nama":  "Kalabahi",
+                      "kode":  "KLB",
+                      "lat":  -8.221416,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tepa",
+                      "lon":  129.606389,
+                      "nama":  "Tepa",
+                      "kode":  "TEP",
+                      "lat":  -7.8847220000000018,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "dorokao",
+                      "lon":  127.991626,
+                      "nama":  "Doro Kao",
+                      "kode":  "DKO",
+                      "lat":  1.345884,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pototano",
+                      "lon":  116.831389,
+                      "nama":  "Pototano",
+                      "kode":  "PTA",
+                      "lat":  -8.521389,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "penajam",
+                      "lon":  116.777,
+                      "nama":  "Penajam",
+                      "kode":  "PNJ",
+                      "lat":  -1.2425,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "hansisi",
+                      "lon":  123.497746,
+                      "nama":  "Hansisi",
+                      "kode":  "HNS",
+                      "lat":  -10.182344,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tanjungserdang",
+                      "lon":  116.042931,
+                      "nama":  "Tanjung Serdang",
+                      "kode":  "TSG",
+                      "lat":  -3.474237,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "waeriangharuku",
+                      "lon":  128.418333,
+                      "nama":  "Waeriang / Haruku",
+                      "kode":  "WEM",
+                      "lat":  -3.547,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "alaiinsit",
+                      "lon":  102.666664,
+                      "nama":  "Alai Insit",
+                      "kode":  "AIA",
+                      "lat":  0.99817900000000015,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "weda",
+                      "lon":  127.87278,
+                      "nama":  "Weda",
+                      "kode":  "WDA",
+                      "lat":  0.317567,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "galala",
+                      "lon":  128.204814,
+                      "nama":  "Galala",
+                      "kode":  "GLL",
+                      "lat":  -3.661981,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "subaim",
+                      "lon":  128.132608,
+                      "nama":  "Subaim",
+                      "kode":  "SBA",
+                      "lat":  1.125777,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tondasi",
+                      "lon":  122.373988,
+                      "nama":  "Tondasi",
+                      "kode":  "TDS",
+                      "lat":  -4.74047,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "labuan",
+                      "lon":  122.965315,
+                      "nama":  "Labuan",
+                      "kode":  "LUB",
+                      "lat":  -4.416839,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "raijua",
+                      "lon":  121.634278,
+                      "nama":  "Raijua",
+                      "kode":  "RII",
+                      "lat":  -10.604028,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sinabang",
+                      "lon":  96.403437000000011,
+                      "nama":  "Sinabang",
+                      "kode":  "SNB",
+                      "lat":  2.455581,
+                      "jenis_kapal":  "KMP. TELUK SINABANG"
+                  },
+                  {
+                      "id":  "patani",
+                      "lon":  128.750931,
+                      "nama":  "Patani",
+                      "kode":  "PTC",
+                      "lat":  0.280992,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kolonedale",
+                      "lon":  121.34833,
+                      "nama":  "Kolonedale",
+                      "kode":  "KLO",
+                      "lat":  -1.963503,
+                      "jenis_kapal":  "KMP. TELUK TOLO"
+                  },
+                  {
+                      "id":  "baranusa",
+                      "lon":  124.096141,
+                      "nama":  "Baranusa",
+                      "kode":  "BRC",
+                      "lat":  -8.362297,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sebukutelukgosong",
+                      "lon":  116.262233,
+                      "nama":  "Sebuku / Teluk Gosong",
+                      "kode":  "SBU",
+                      "lat":  -3.333566,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "salawati",
+                      "lon":  131.074634,
+                      "nama":  "Salawati",
+                      "kode":  "SLW",
+                      "lat":  -1.0514420000000002,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kayangan",
+                      "lon":  116.674823,
+                      "nama":  "Kayangan",
+                      "kode":  "KYG",
+                      "lat":  -8.4858579999999986,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kendari",
+                      "lon":  122.578974,
+                      "nama":  "Kendari",
+                      "kode":  "KDR",
+                      "lat":  -3.972619,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "stagen",
+                      "lon":  116.153028,
+                      "nama":  "Stagen",
+                      "kode":  "STG",
+                      "lat":  -3.289354,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tarjun",
+                      "lon":  116.1218,
+                      "nama":  "Tarjun",
+                      "kode":  "TRJ",
+                      "lat":  -3.272974,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "telukdalam",
+                      "lon":  97.819266,
+                      "nama":  "Teluk Dalam",
+                      "kode":  "TLD",
+                      "lat":  0.556415,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kelapalimamerauke",
+                      "lon":  140.419083,
+                      "nama":  "Kelapalima Merauke",
+                      "kode":  "KMR",
+                      "lat":  -8.476528,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pulausolor",
+                      "lon":  123.060227,
+                      "nama":  "Pulau Solor",
+                      "kode":  "SLO",
+                      "lat":  -8.434804999999999,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sape",
+                      "lon":  119.020833,
+                      "nama":  "Sape",
+                      "kode":  "SPE",
+                      "lat":  -8.5736110000000014,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "benjina",
+                      "lon":  134.278611,
+                      "nama":  "Benjina",
+                      "kode":  "BNJ",
+                      "lat":  -6.0625,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "penagiselatlampah",
+                      "lon":  108.389289,
+                      "nama":  "Penagi / Selat Lampah",
+                      "kode":  "PGG",
+                      "lat":  3.893816,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sofifi",
+                      "lon":  127.577455,
+                      "nama":  "Sofifi",
+                      "kode":  "SFF",
+                      "lat":  0.753677,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bawean",
+                      "lon":  112.643611,
+                      "nama":  "Bawean",
+                      "kode":  "BWN",
+                      "lat":  -5.845556,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "marisa",
+                      "lon":  122.108889,
+                      "nama":  "Marisa",
+                      "kode":  "MRS",
+                      "lat":  0.486509,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tagulandang",
+                      "lon":  125.417117,
+                      "nama":  "Tagulandang",
+                      "kode":  "TGA",
+                      "lat":  2.3684719999999997,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "waikelo",
+                      "lon":  119.219988,
+                      "nama":  "Waikelo",
+                      "kode":  "WKL",
+                      "lat":  -9.391182,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tuapejat",
+                      "lon":  99.592698,
+                      "nama":  "Tuapejat",
+                      "kode":  "TPJ",
+                      "lat":  -2.030245,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "dowora",
+                      "lon":  127.455992,
+                      "nama":  "Dowora",
+                      "kode":  "-",
+                      "lat":  0.69288800000000006,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tanjungru",
+                      "lon":  107.530638,
+                      "nama":  "Tanjung Ru",
+                      "kode":  "TJR",
+                      "lat":  -2.9362209999999997,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "manokwarimarampa",
+                      "lon":  134.039836,
+                      "nama":  "Manokwari / Marampa",
+                      "kode":  "MKW",
+                      "lat":  -0.904595,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "lamerang",
+                      "lon":  134.238952,
+                      "nama":  "Lamerang",
+                      "kode":  "LMK",
+                      "lat":  -5.746539,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "mangole",
+                      "lon":  125.914786,
+                      "nama":  "Mangole",
+                      "kode":  "MNG",
+                      "lat":  -1.938318,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tobelo",
+                      "lon":  128.01511,
+                      "nama":  "Tobelo",
+                      "kode":  "TBO",
+                      "lat":  1.723332,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pamako",
+                      "lon":  136.769032,
+                      "nama":  "Pamako",
+                      "kode":  "PMK",
+                      "lat":  -4.802625,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "waigeorajaampat",
+                      "lon":  130.87791800000002,
+                      "nama":  "Waigeo (Raja Ampat)",
+                      "kode":  "WGO",
+                      "lat":  -0.409583,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "makian",
+                      "lon":  127.439012,
+                      "nama":  "Makian",
+                      "kode":  "MKX",
+                      "lat":  0.331039,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "selatbelia",
+                      "lon":  103.376541,
+                      "nama":  "Selat Belia",
+                      "kode":  "SEA",
+                      "lat":  0.897318,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "melonguane",
+                      "lon":  126.680294,
+                      "nama":  "Melonguane",
+                      "kode":  "MOU",
+                      "lat":  3.993911,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "pure",
+                      "lon":  122.831438,
+                      "nama":  "Pure",
+                      "kode":  "PRE",
+                      "lat":  -4.897074,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "wanci",
+                      "lon":  123.538134,
+                      "nama":  "Wanci",
+                      "kode":  "WNC",
+                      "lat":  -5.337658,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kawaluso",
+                      "lon":  125.323648,
+                      "nama":  "Kawaluso",
+                      "kode":  "KAW",
+                      "lat":  4.228264,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "kaimana",
+                      "lon":  133.70403000000002,
+                      "nama":  "Kaimana",
+                      "kode":  "KMN",
+                      "lat":  -3.619337,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "sebatikliangbunyu",
+                      "lon":  117.754322,
+                      "nama":  "Sebatik / Liang Bunyu",
+                      "kode":  "SBX",
+                      "lat":  4.104796,
+                      "jenis_kapal":  "KMP. MANTA II"
+                  },
+                  {
+                      "id":  "aimere",
+                      "lon":  120.855436,
+                      "nama":  "Aimere",
+                      "kode":  "AMR",
+                      "lat":  -8.842471999999999,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "lamteng",
+                      "lon":  95.158058,
+                      "nama":  "Lamteng",
+                      "kode":  "LLE",
+                      "lat":  5.6419559999999995,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "tanjungnyatomendanau",
+                      "lon":  107.47596,
+                      "nama":  "Tanjung Nyato / Mendanau",
+                      "kode":  "MNM",
+                      "lat":  -2.890748,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "baturube",
+                      "lon":  121.80596,
+                      "nama":  "Baturube",
+                      "kode":  "BRE",
+                      "lat":  -1.731481,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "telukbara",
+                      "lon":  126.734341,
+                      "nama":  "Teluk Bara",
+                      "kode":  "TBR",
+                      "lat":  -3.849487,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tual",
+                      "lon":  132.742222,
+                      "nama":  "Tual",
+                      "kode":  "TAL",
+                      "lat":  -5.633611,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "pecahbuyung",
+                      "lon":  102.665928,
+                      "nama":  "Pecah Buyung",
+                      "kode":  "PBP",
+                      "lat":  1.017772,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "salakan",
+                      "lon":  123.289681,
+                      "nama":  "Salakan",
+                      "kode":  "SLN",
+                      "lat":  -1.30904,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "lembar",
+                      "lon":  116.072444,
+                      "nama":  "Lembar",
+                      "kode":  "LBR",
+                      "lat":  -8.730693,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "klademak",
+                      "lon":  131.269389,
+                      "nama":  "Klademak",
+                      "kode":  "KDO",
+                      "lat":  -0.88758300000000012,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "mamuju",
+                      "lon":  118.867372,
+                      "nama":  "Mamuju",
+                      "kode":  "MMU",
+                      "lat":  -2.6750469999999997,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bakauheni",
+                      "lon":  105.754384,
+                      "nama":  "Bakauheni",
+                      "kode":  "BKH",
+                      "lat":  -5.868682,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "rum",
+                      "lon":  127.385889,
+                      "nama":  "Rum",
+                      "kode":  "RUM",
+                      "lat":  0.73722800000000011,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tolandona",
+                      "lon":  122.639167,
+                      "nama":  "Tolandona",
+                      "kode":  "TLO",
+                      "lat":  -5.356667,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "marampit",
+                      "lon":  127.129938,
+                      "nama":  "Marampit",
+                      "kode":  "MAR",
+                      "lat":  4.731617,
+                      "jenis_kapal":  "KMP"
+                  },
+                  {
+                      "id":  "sapeken",
+                      "lon":  115.704182,
+                      "nama":  "Sapeken",
+                      "kode":  "SPN",
+                      "lat":  -7.008023,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "geser",
+                      "lon":  130.902275,
+                      "nama":  "Geser",
+                      "kode":  "GSR",
+                      "lat":  -3.879002,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "mawasangka",
+                      "lon":  122.287338,
+                      "nama":  "Mawasangka",
+                      "kode":  "MAW",
+                      "lat":  -5.282604,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "siberut",
+                      "lon":  99.196446,
+                      "nama":  "Siberut",
+                      "kode":  "SBR",
+                      "lat":  -1.561278,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "bira",
+                      "lon":  120.465278,
+                      "nama":  "Bira",
+                      "kode":  "BRR",
+                      "lat":  -5.605278,
+                      "jenis_kapal":  "-"
+                  },
+                  {
+                      "id":  "tanjungpinangdompak",
+                      "lon":  104.440807,
+                      "nama":  "Tanjung Pinang / Dompak",
+                      "kode":  "DOM",
+                      "lat":  0.929176,
+                      "jenis_kapal":  "-"
+                  }
+              ],
+    "version":  1,
+    "sumber":  "BIG - Peta Sebaran Pelabuhan Penyeberangan"
+}

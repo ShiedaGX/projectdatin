@@ -2048,6 +2048,77 @@
 
 /* END IAS FIX HEADER BADGE ALIGNMENT */
 
+
+
+/* DW_SRT_TIMELINE_LAYOUT_V1 */
+
+.dw-srt-compact {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.dw-srt-compact .box-head {
+    margin-bottom: 14px;
+}
+
+.dw-srt-compact .table-box {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Container dua kolom */
+
+div:has(> aside > .dw-review-panel) {
+    align-items: stretch !important;
+}
+
+/* Sidebar mengikuti tinggi kolom kiri */
+
+aside:has(> .dw-review-panel) {
+    display: flex !important;
+    flex-direction: column;
+    align-self: stretch !important;
+    height: auto !important;
+    max-height: none !important;
+    min-width: 0;
+}
+
+/* Panel riwayat mengisi sidebar */
+
+.dw-review-panel {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1 1 auto;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Hilangkan batas tinggi lama pada timeline */
+
+.dw-review-panel .dw-review-timeline {
+    max-height: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
+
+/* Responsif */
+
+@media (max-width: 900px) {
+
+    aside:has(> .dw-review-panel) {
+        height: auto !important;
+    }
+
+    .dw-review-panel .dw-review-timeline {
+        max-height: 480px !important;
+    }
+}
+
 </style>
 
 
@@ -3322,6 +3393,123 @@
 
 @endif
 
+<section class="box dw-srt-compact">
+
+    <div class="box-head">
+
+        <h2>Surat Rekomendasi Teknis</h2>
+
+        <p class="muted">
+            Dokumen rekomendasi teknis yang berlaku untuk keseluruhan pengajuan.
+        </p>
+
+    </div>
+
+    @if ($rute)
+
+        @php
+            $bolehAksesSrt = $rekomendasiAktif
+                && auth()->user()
+                && $rekomendasiAktif->bisaDiaksesOleh(auth()->user());
+        @endphp
+
+        <div class="dw-srt">
+
+            <div class="dw-srt-info">
+
+                <strong>
+                    SRT {{ $rute->nomor_laporan }}
+                </strong>
+
+                @if ($rekomendasiAktif)
+
+                    <p>
+                        <span class="tag">
+                            Dokumen Aktif
+                        </span>
+                    </p>
+
+                    @if ($bolehAksesSrt)
+
+                        <p class="muted">
+                            Nomor surat:
+                            {{ $rekomendasiAktif->nomor_surat ?: '-' }}
+                        </p>
+
+                        <p class="muted dw-filename">
+                            {{ $rekomendasiAktif->nama_file }}
+                        </p>
+
+                    @endif
+
+                @else
+
+                    <p class="muted">
+                        Belum diunggah atau belum tersedia
+                        SRT aktif.
+                    </p>
+
+                @endif
+
+            </div>
+
+            @if ($bolehAksesSrt)
+
+                <div class="dw-doc-actions">
+
+                    <a
+                        class="btn btn-soft"
+                        target="_blank"
+                        rel="noopener"
+                        href="{{ route(
+                            'rekomendasi.dokumen',
+                            $rekomendasiAktif->id_rekomendasi_teknis
+                        ) }}"
+                    >
+                        Lihat SRT
+                    </a>
+
+                    <a
+                        class="btn btn-primary"
+                        href="{{ route(
+                            'rekomendasi.dokumen',
+                            [
+                                $rekomendasiAktif->id_rekomendasi_teknis,
+                                'unduh' => 1,
+                            ]
+                        ) }}"
+                    >
+                        Unduh SRT
+                    </a>
+
+                </div>
+
+            @endif
+
+        </div>
+
+        @if ($rekomendasiAktif && !$bolehAksesSrt)
+
+            <p class="dw-note">
+                SRT merupakan dokumen keseluruhan laporan.
+                Anda tidak memiliki hak akses untuk membuka
+                dokumen ini.
+            </p>
+
+        @endif
+
+    @else
+
+        <p class="empty-note">
+            Belum ada pengajuan.
+        </p>
+
+    @endif
+
+</section>
+
+
+
 
     </div>
 
@@ -3457,120 +3645,7 @@
 
 </div>
 
-<section class="box">
 
-    <div class="box-head">
-
-        <h2>Surat Rekomendasi Teknis</h2>
-
-        <p class="muted">
-            Dokumen rekomendasi teknis yang berlaku untuk keseluruhan pengajuan.
-        </p>
-
-    </div>
-
-    @if ($rute)
-
-        @php
-            $bolehAksesSrt = $rekomendasiAktif
-                && auth()->user()
-                && $rekomendasiAktif->bisaDiaksesOleh(auth()->user());
-        @endphp
-
-        <div class="dw-srt">
-
-            <div class="dw-srt-info">
-
-                <strong>
-                    SRT {{ $rute->nomor_laporan }}
-                </strong>
-
-                @if ($rekomendasiAktif)
-
-                    <p>
-                        <span class="tag">
-                            Dokumen Aktif
-                        </span>
-                    </p>
-
-                    @if ($bolehAksesSrt)
-
-                        <p class="muted">
-                            Nomor surat:
-                            {{ $rekomendasiAktif->nomor_surat ?: '-' }}
-                        </p>
-
-                        <p class="muted dw-filename">
-                            {{ $rekomendasiAktif->nama_file }}
-                        </p>
-
-                    @endif
-
-                @else
-
-                    <p class="muted">
-                        Belum diunggah atau belum tersedia
-                        SRT aktif.
-                    </p>
-
-                @endif
-
-            </div>
-
-            @if ($bolehAksesSrt)
-
-                <div class="dw-doc-actions">
-
-                    <a
-                        class="btn btn-soft"
-                        target="_blank"
-                        rel="noopener"
-                        href="{{ route(
-                            'rekomendasi.dokumen',
-                            $rekomendasiAktif->id_rekomendasi_teknis
-                        ) }}"
-                    >
-                        Lihat SRT
-                    </a>
-
-                    <a
-                        class="btn btn-primary"
-                        href="{{ route(
-                            'rekomendasi.dokumen',
-                            [
-                                $rekomendasiAktif->id_rekomendasi_teknis,
-                                'unduh' => 1,
-                            ]
-                        ) }}"
-                    >
-                        Unduh SRT
-                    </a>
-
-                </div>
-
-            @endif
-
-        </div>
-
-        @if ($rekomendasiAktif && !$bolehAksesSrt)
-
-            <p class="dw-note">
-                SRT merupakan dokumen keseluruhan laporan.
-                Anda tidak memiliki hak akses untuk membuka
-                dokumen ini.
-            </p>
-
-        @endif
-
-    @else
-
-        <p class="empty-note">
-            Belum ada pengajuan.
-        </p>
-
-    @endif
-
-</section>
 
 
 

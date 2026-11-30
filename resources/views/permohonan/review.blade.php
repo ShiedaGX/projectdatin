@@ -333,9 +333,7 @@
 
                             @if ($terakhir->catatan_verifikasi)
 
-                                <p class="rv-note">
-                                    {{ $terakhir->catatan_verifikasi }}
-                                </p>
+                                <p class="rv-note">{{ trim($terakhir->catatan_verifikasi) }}</p>
 
                             @endif
 
@@ -604,3 +602,22 @@
 </style>
 
 @endsection
+
+<style>
+/* FIX_CATATAN_MODA_COMPACT */
+
+.rv-result .rv-note,
+.rv-note {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 8px 12px !important;
+    margin: 6px 0 0 !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    text-indent: 0 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+</style>

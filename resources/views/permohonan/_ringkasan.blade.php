@@ -348,11 +348,7 @@
 
                 @if ($v->catatan_verifikasi)
 
-                    <p class="rv-note">
-
-                        {{ $v->catatan_verifikasi }}
-
-                    </p>
+                    <p class="rv-note">{{ $v->catatan_verifikasi }}</p>
 
                 @endif
 
