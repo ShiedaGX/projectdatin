@@ -4203,11 +4203,116 @@
     display: none !important;
 }
 
+/* IAS DETAIL SIMPUL: kartu lebih besar (isi tetap sama) */
+
+.pk-interactive-card {
+    width: min(500px, calc(100% - 24px));
+    border-radius: 16px;
+}
+
+.pk-interactive-header {
+    padding: 18px 18px 16px;
+    gap: 14px;
+}
+
+.pk-interactive-pin {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+}
+
+.pk-interactive-pin svg {
+    width: 22px;
+    height: 22px;
+}
+
+.pk-interactive-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: .8px;
+}
+
+.pk-interactive-title {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.pk-interactive-subtitle {
+    font-size: 13px;
+}
+
+.pk-interactive-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+}
+
+.pk-interactive-scroll {
+    padding: 18px;
+}
+
+.pk-interactive-stats {
+    gap: 10px;
+}
+
+.pk-interactive-stat {
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.pk-interactive-stat span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pk-interactive-stat strong {
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+.pk-interactive-section {
+    margin-top: 18px;
+    padding-top: 16px;
+}
+
+.pk-interactive-section-title {
+    margin-bottom: 11px;
+    font-size: 12.5px;
+    color: #3d566e;
+}
+
+.pk-interactive-tags {
+    gap: 7px;
+}
+
+.pk-interactive-tag {
+    font-size: 12.5px;
+    padding: 7px 10px;
+    border-radius: 8px;
+}
+
+.pk-interactive-moda-line {
+    width: 16px;
+    height: 4px;
+}
+
+.pk-interactive-body {
+    font-size: 12.5px;
+}
+
+.pk-interactive-body table {
+    font-size: 12px;
+}
+
+.pk-interactive-footer {
+    padding: 10px 18px;
+    font-size: 11px;
+}
+
 @media (max-width: 850px) {
 
     .pk-interactive-card {
         right: 10px;
-        width: 310px;
+        width: min(440px, calc(100% - 20px));
         max-width: calc(100% - 20px);
     }
 
@@ -5224,7 +5329,7 @@
 <script src="{{ asset('js/peta-wilayah-detail.js') }}?v=20261127-boundary-v2"></script>
 <script src="{{ asset('js/peta-export.js') }}?v=20261127-export-v1"></script>
 
-<script src="{{ asset('js/peta-detail-card.js') }}?v=20261127-card-v1"></script>
+<script src="{{ asset('js/peta-detail-card.js') }}?v=20261201-card-v2"></script>
 
 {{-- Pilihan provinsi, sektor, dan komoditas dapat dicari dengan mengetik. <select> asli tetap dipakai oleh skrip peta. --}}
 <script src="{{ asset('js/searchable-select.js') }}?v=20261201-ss2"></script>
