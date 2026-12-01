@@ -7,7 +7,7 @@
     'use strict';
 
     var CSS = '' +
-        '.ss-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}' +
+        '.ss-wrap>select.ss-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}' +
         '.ss-wrap{position:relative}' +
         '.ss-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:41px;padding:9px 12px;background:#f8fafc;color:#1d344f;border:1px solid #dfe7f0;border-radius:10px;font:inherit;font-size:12px;font-weight:550;text-align:left;cursor:pointer;box-sizing:border-box;transition:border-color .18s,box-shadow .18s}' +
         '.ss-btn:hover{border-color:#afc4dc;background:#fff}' +
@@ -172,6 +172,9 @@
         function open() {
             if (sel.disabled || !panel.hidden) { return; }
             search.value = '';
+            // Dalam mode layar penuh hanya isi elemen layar penuh yang tampil, jadi panel dipindahkan ke sana.
+            var host = document.fullscreenElement || document.body;
+            if (panel.parentNode !== host) { host.appendChild(panel); }
             panel.hidden = false;
             btn.setAttribute('aria-expanded', 'true');
             render();

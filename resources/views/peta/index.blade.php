@@ -5227,7 +5227,7 @@
 <script src="{{ asset('js/peta-detail-card.js') }}?v=20261127-card-v1"></script>
 
 {{-- Pilihan provinsi, sektor, dan komoditas dapat dicari dengan mengetik. <select> asli tetap dipakai oleh skrip peta. --}}
-<script src="{{ asset('js/searchable-select.js') }}?v=20261201-ss1"></script>
+<script src="{{ asset('js/searchable-select.js') }}?v=20261201-ss2"></script>
 <script>
     [['pk-prov', 'Cari provinsi…'], ['pk-sektor', 'Cari sektor…'], ['pk-komoditas', 'Cari komoditas…']].forEach(function (c) {
         window.IASSearchSelect && IASSearchSelect.enhance(document.getElementById(c[0]), { placeholder: c[1] });

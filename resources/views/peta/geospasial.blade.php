@@ -6242,6 +6242,16 @@ Memuat peta...</div>
 <script src="{{ asset('js/peta-routing-panel.js') }}?v=20261128-gsd06e8d1"></script>
 
 <script src="{{ asset('js/peta-geospasial-export.js') }}?v=20261128-v24"></script>
+
+{{-- Pilihan "Hubungan pengajuan Pemda" dapat dicari dengan mengetik. <select> asli tetap dipakai oleh skrip peta. --}}
+<style>
+    .gs-sidebar .ss-btn{min-height:37px;height:auto;padding:6px 10px;border-radius:7px;background:#fff;font-size:12px}
+    .gs-sidebar .ss-label{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+</style>
+<script src="{{ asset('js/searchable-select.js') }}?v=20261201-ss2"></script>
+<script>
+    window.IASSearchSelect && IASSearchSelect.enhance(document.getElementById('gs-pengajuan'), { placeholder: 'Cari daerah, tujuan, atau laporan…' });
+</script>
 <script>
     (() => {
 
