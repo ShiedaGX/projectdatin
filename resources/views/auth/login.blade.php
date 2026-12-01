@@ -496,5 +496,26 @@
         }
     }
 
+    /* Laptop pendek (mis. 1366x768 / zoom 125%): logo diperkecil
+       agar tidak menimpa badge dan form tetap terlihat. */
+    @media (min-width: 821px) and (max-height: 820px) {
+        .ias-login-logo {
+            width: 300px !important;
+            max-width: 100% !important;
+            margin: -8px auto -8px !important;
+        }
+
+        .ias-login-brand {
+            margin-bottom: 12px !important;
+            padding-top: 28px !important;
+        }
+    }
+
+    @media (max-width: 820px) and (max-height: 640px) {
+        .ias-login-logo {
+            width: 260px !important;
+        }
+    }
+
 </style>
 @endsection
