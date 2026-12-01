@@ -113,8 +113,14 @@
         @if ($rt->catatan)<p class="rv-note">{{ $rt->catatan }}</p>@endif
     @endif
 
-    @if (! $chr)
-        <div class="rv-kosong">Surat Rekomendasi Teknis dapat diunggah setelah Surat CHR laporan ini disetujui.</div>
+    @if (!$rute->layak_srt)
+        <div class="rv-kosong">
+    @if ($rute->ada_penolakan_moda)
+        SRT terkunci karena terdapat penolakan Moda atau CHR.
+    @else
+        SRT dapat diunggah setelah seluruh Moda dan CHR pada siklus aktif disetujui.
+    @endif
+</div>
     @elseif ($bisaUnggah)
         <form method="POST" action="{{ route('hasil.simpan', $rute->id_rute_subsidi) }}" enctype="multipart/form-data" class="ap-rt-form">
             @csrf

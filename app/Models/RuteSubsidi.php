@@ -489,36 +489,72 @@ public function detailKomoditasTujuan(): HasMany
             ->first();
     }
 
+    public function getAdaPenolakanModaAttribute(): bool
+    {
+        return $this->status_pengajuan === StatusPengajuan::DITOLAK
+            || $this->ruteModa->contains(function ($rm) {
+                return $rm->status_pengajuan === StatusPengajuan::DITOLAK
+                    || $rm->chr_terbaru?->status === SuratOptions::DITOLAK;
+            });
+    }
+
+    public function getLayakSrtAttribute(): bool
+    {
+        if ($this->ada_penolakan_moda) {
+            return false;
+        }
+
+        $statusWajib = $this->rekomendasi_terbaru
+            ? StatusPengajuan::FINAL
+            : StatusPengajuan::V2;
+
+        if ($this->status_pengajuan !== $statusWajib) {
+            return false;
+        }
+
+        if ($this->ruteModa->isNotEmpty()) {
+            return $this->semua_chr_disetujui;
+        }
+
+        // Kompatibilitas laporan lama satu moda.
+        if ($this->is_multimoda || !$this->id_moda) {
+            return false;
+        }
+
+        $chr = $this->pengajuanSurat
+            ->where('id_moda', $this->id_moda)
+            ->sortByDesc('siklus_review')
+            ->sortByDesc('id_pengajuan_surat')
+            ->first();
+
+        return $chr !== null
+            && $chr->status === SuratOptions::DISETUJUI;
+    }
+
     public function getStatusRekomendasiAttribute(): array
     {
+        if ($this->ada_penolakan_moda) {
+            return ['Terkunci - Ada Penolakan', 'sr-ditolak'];
+        }
+
+        if (!$this->layak_srt) {
+            return [
+                'Menunggu Seluruh CHR',
+                'sr-belum',
+            ];
+        }
+
         if ($this->rekomendasi_terbaru) {
             return ['Terunggah', 'sr-disetujui'];
         }
 
-        if ($this->pengajuanSurat->contains(
-            'status',
-            SuratOptions::DISETUJUI
-        )) {
-            return [
-                'Menunggu Rekomendasi Teknis',
-                'sr-dalam-review',
-            ];
-        }
-
-        $chr = $this->chr_terbaru;
-
-        return $chr
-            ? ['CHR ' . $chr->status, 'sr-draf']
-            : ['Belum ada CHR', 'sr-belum'];
+        return [
+            'Menunggu Rekomendasi Teknis',
+            'sr-dalam-review',
+        ];
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Rekomendasi teknis laporan induk
-    |--------------------------------------------------------------------------
-    */
-
-    public function getSrtAktifAttribute(): ?RekomendasiTeknis
+public function getSrtAktifAttribute(): ?RekomendasiTeknis
     {
         $aktif = $this->rekomendasiAktif;
 

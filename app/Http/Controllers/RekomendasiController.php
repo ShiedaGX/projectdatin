@@ -20,7 +20,8 @@ class RekomendasiController extends Controller
     private const PER_HALAMAN = 10;
 
     private const STATUS_OPSI = [
-        'menunggu-chr' => 'Menunggu CHR disetujui',
+        'menunggu-chr' => 'Menunggu Seluruh CHR',
+        'ditolak' => 'Terkunci - Ada Penolakan',
         'menunggu-rt' => 'Menunggu Rekomendasi Teknis',
         'terunggah' => 'Rekomendasi Teknis terunggah',
     ];
@@ -39,6 +40,7 @@ class RekomendasiController extends Controller
                 'kabKotaAsal.wilayah',
                 'moda',
                 'ruteModa.moda',
+                'ruteModa.pengajuanSurat',
                 'pengajuanSurat',
                 'rekomendasi',
             ])
@@ -90,36 +92,32 @@ class RekomendasiController extends Controller
                         );
                 });
             })
-            ->when(
-                $f['status'] === 'menunggu-chr',
-                fn ($q) => $q->whereDoesntHave(
-                    'pengajuanSurat',
-                    fn ($p) => $p->where(
-                        'status',
-                        SuratOptions::DISETUJUI
-                    )
-                )
-            )
-            ->when(
-                $f['status'] === 'menunggu-rt',
-                fn ($q) => $q
-                    ->whereHas(
-                        'pengajuanSurat',
-                        fn ($p) => $p->where(
-                            'status',
-                            SuratOptions::DISETUJUI
-                        )
-                    )
-                    ->whereDoesntHave('rekomendasi')
-            )
-            ->when(
-                $f['status'] === 'terunggah',
-                fn ($q) => $q->whereHas('rekomendasi')
-            )
             ->orderByDesc('updated_at')
             ->orderByDesc('id_rute_subsidi')
-            ->paginate(self::PER_HALAMAN)
-            ->withQueryString();
+            ->get();
+
+        $data = $data->filter(function ($item) use ($f) {
+            return match ($f['status']) {
+                'menunggu-chr' => !$item->layak_srt
+                    && !$item->ada_penolakan_moda,
+                'menunggu-rt' => $item->layak_srt
+                    && !$item->rekomendasi_terbaru,
+                'ditolak' => $item->ada_penolakan_moda,
+                'terunggah' => $item->layak_srt
+                    && $item->rekomendasi_terbaru !== null,
+                default => true,
+            };
+        })->values();
+
+        $page = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage();
+
+        $data = new \Illuminate\Pagination\LengthAwarePaginator(
+            $data->forPage($page, self::PER_HALAMAN)->values(),
+            $data->count(),
+            self::PER_HALAMAN,
+            $page,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
 
         return view('hasil.index', [
             'data' => $data,
@@ -150,6 +148,7 @@ class RekomendasiController extends Controller
             'tujuan',
             'detailKomoditasTujuan',
             'ruteModa.moda',
+                'ruteModa.pengajuanSurat',
         ]);
 
         $chr = $rute->pengajuanSurat
@@ -255,6 +254,17 @@ class RekomendasiController extends Controller
                     ->lockForUpdate()
                     ->get();
 
+                $laporan->setRelation('ruteModa', $daftarModa);
+                $laporan->load('pengajuanSurat', 'rekomendasi');
+
+                if (!$laporan->layak_srt) {
+                    throw ValidationException::withMessages([
+                        'berkas' => $laporan->ada_penolakan_moda
+                            ? 'SRT tidak dapat diterbitkan karena terdapat penolakan Moda atau CHR.'
+                            : 'Seluruh Moda dan CHR pada siklus aktif harus disetujui sebelum SRT diunggah.',
+                    ]);
+                }
+
                 $chrTerpilih = null;
 
                 if ($daftarModa->isNotEmpty()) {
@@ -276,15 +286,11 @@ class RekomendasiController extends Controller
 
                         $chrModa = $relasi
                             ->pengajuanSuratSiklusAktif()
-                            ->where(
-                                'status',
-                                SuratOptions::DISETUJUI
-                            )
                             ->orderByDesc('id_pengajuan_surat')
                             ->lockForUpdate()
                             ->first();
 
-                        if (!$chrModa) {
+                        if (!$chrModa || $chrModa->status !== SuratOptions::DISETUJUI) {
                             throw ValidationException::withMessages([
                                 'berkas' => 'Seluruh CHR dari setiap Moda pada siklus aktif harus disetujui terlebih dahulu.',
                             ]);

@@ -65,17 +65,47 @@
                     <tr>
                         <td data-label="Nomor laporan"><strong>{{ $l->nomor_laporan }}</strong><small>Diajukan {{ \App\Support\Tanggal::pendek($l->waktu_pengajuan) }}</small></td>
                         <td data-label="Pemda / Wilayah"><strong>{{ $l->kabKotaAsal->nama_lengkap }}</strong><small>{{ $l->kabKotaAsal->wilayah->nama_wilayah }}</small></td>
-                        <td data-label="Moda">{{ $l->moda->nama_moda ?? '-' }}</td>
+                        <td data-label="Moda">
+    @forelse ($l->ruteModa as $rm)
+        <div style="margin-bottom:5px;font-weight:600">
+            {{ $rm->nama_moda }}
+        </div>
+    @empty
+        {{ $l->moda->nama_moda ?? '-' }}
+    @endforelse
+</td>
                         <td data-label="Surat CHR">
-                            @if ($chr)
-                                <span class="sr-st {{ $chr->kelas_status }}">{{ $chr->status }}</span><small class="sr-st-note">{{ $chr->nomor }}</small>
-                            @else
-                                <span class="sr-st sr-belum">Belum ada CHR</span>
-                            @endif
-                        </td>
+    @forelse ($l->ruteModa as $rm)
+        @php($chrModa = $rm->chr_terbaru)
+
+        <div style="margin-bottom:7px">
+            <small style="font-weight:600">
+                {{ $rm->nama_moda }}
+            </small>
+
+            @if ($rm->status_pengajuan === \App\Support\StatusPengajuan::DITOLAK)
+                <span class="sr-st sr-ditolak">Moda menolak</span>
+            @elseif ($chrModa)
+                <span class="sr-st {{ $chrModa->kelas_status }}">
+                    {{ $chrModa->status }}
+                </span>
+            @else
+                <span class="sr-st sr-belum">Belum ada CHR</span>
+            @endif
+        </div>
+    @empty
+        @if ($chr)
+            <span class="sr-st {{ $chr->kelas_status }}">
+                {{ $chr->status }}
+            </span>
+        @else
+            <span class="sr-st sr-belum">Belum ada CHR</span>
+        @endif
+    @endforelse
+</td>
                         <td data-label="Surat Rekomendasi Teknis"><span class="sr-st {{ $rtKelas }}">{{ $rtLabel }}</span></td>
                         <td class="td-aksi t-center">
-                            @if ($bisaUnggah && $rtLabel === 'Menunggu Rekomendasi Teknis')
+                            @if ($bisaUnggah && $l->layak_srt && $rtLabel === 'Menunggu Rekomendasi Teknis')
                                 <a class="btn-review" href="{{ route('hasil.show', $l->id_rute_subsidi) }}">Upload
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                             @else
