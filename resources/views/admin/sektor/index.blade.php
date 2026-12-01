@@ -8,8 +8,14 @@
 @php
     $idTerpilih = $terpilih?->id_sektor;
 
+    $hanyaAnalisis = auth()->user()->isIntram();
+
+    $routeSektor = $hanyaAnalisis
+        ? 'intram.sektor.analisis'
+        : 'admin.sektor.index';
+
     $tautan = fn ($id = null, array $extra = []) => route(
-        'admin.sektor.index',
+        $routeSektor,
         array_filter(
             ['sektor' => $id] + $extra,
             fn ($v) => $v !== null && $v !== ''
@@ -4705,10 +4711,12 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
      role="navigation"
      aria-label="Fitur sektor dan komoditas">
 
+    @if (!$hanyaAnalisis)
+
     {{-- DATA REFERENSI --}}
 
     <a class="ias-feature-card {{ $tab === 'master' ? 'is-active' : '' }}"
-       href="{{ route('admin.sektor.index', ['sektor' => $idTerpilih]) }}"
+       href="{{ route($routeSektor, ['sektor' => $idTerpilih]) }}"
        @if ($tab === 'master') aria-current="page" @endif>
 
         <span class="ias-feature-icon">
@@ -4759,10 +4767,12 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
     </a>
 
 
+    @endif
+
     {{-- ANALISIS POTENSI --}}
 
     <a class="ias-feature-card {{ $tab === 'analisis' ? 'is-active' : '' }}"
-       href="{{ route('admin.sektor.index', ['tab' => 'analisis']) }}"
+       href="{{ route($routeSektor, ['tab' => 'analisis']) }}"
        @if ($tab === 'analisis') aria-current="page" @endif>
 
         <span class="ias-feature-icon">
@@ -5005,7 +5015,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
             <form
                 class="ms-cari"
                 method="GET"
-                action="{{ route('admin.sektor.index') }}"
+                action="{{ route($routeSektor) }}"
                 role="search"
             >
 
@@ -5505,7 +5515,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
     </div>
 
     <form method="GET"
-          action="{{ route('admin.sektor.index') }}"
+          action="{{ route($routeSektor) }}"
           id="ias-unified-form"
           class="ias-unified-form">
 
@@ -5618,7 +5628,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
             </button>
 
 
-            <a href="{{ route('admin.sektor.index', ['tab' => 'analisis']) }}"
+            <a href="{{ route($routeSektor, ['tab' => 'analisis']) }}"
                class="ias-potensi-reset">
 
                 <svg viewBox="0 0 24 24"
@@ -5901,7 +5911,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
                             && !empty($item['id_komoditas']);
 
                         $urlAnalisisIAS = $bisaAnalisisIAS
-                            ? route('admin.sektor.index', [
+                            ? route($routeSektor, [
                                 'tab' => 'analisis',
                                 'analisis_sektor' => $item['id_sektor'],
                                 'analisis_komoditas' => $item['id_komoditas'],
@@ -6061,7 +6071,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
 
                     <div class="ias-top-row">
 
-                        <a href="{{ route('admin.sektor.index', [
+                        <a href="{{ route($routeSektor, [
                                 'tab' => 'analisis',
                                 'analisis_sektor' => $item['id_sektor'],
                             ]) }}"
@@ -6386,7 +6396,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
                             @endphp
 
                             <a class="ias-sector-legend-row"
-                               href="{{ route('admin.sektor.index', [
+                               href="{{ route($routeSektor, [
                                    'tab' => 'analisis',
                                    'analisis_sektor' => $itemDiagram['id_sektor'],
                                    'analisis_komoditas' => $itemDiagram['id_komoditas'],

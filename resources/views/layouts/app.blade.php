@@ -81,7 +81,7 @@
                     <path d="M9 4v14M15 6v14"/>
                 </svg>
 
-                <span>Data Wilayah</span>
+                <span>Data Pengajuan</span>
             </a>
 
             <a href="{{ route('peta.index') }}"
@@ -107,7 +107,7 @@
                     <path d="M9 3v15M15 6v15"/>
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
-                <span>Peta Geospasial</span>
+                <span>Peta Jaringan Transportasi</span>
             </a>
 
             <a href="{{ route('fasilitas.index') }}"
@@ -184,7 +184,7 @@
                         <path d="M9 16v-5M13 16V8M17 16v-3"/>
                     </svg>
 
-                    <span>Tinjau Permohonan</span>
+                    <span>Peninjauan Pengajuan</span>
                 </a>
 
             @endif
@@ -215,7 +215,7 @@
                     <path d="M9 4v14M15 6v14"/>
                 </svg>
 
-                <span>Data Wilayah</span>
+                <span>Data Pengajuan</span>
             </a>
 
             <a href="{{ route('peta.index') }}"
@@ -241,7 +241,7 @@
                     <path d="M9 3v15M15 6v15"/>
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
-                <span>Peta Geospasial</span>
+                <span>Peta Jaringan Transportasi</span>
             </a>
 
             @elseif ($pengguna->isIntram())
@@ -300,7 +300,7 @@
                     <path d="M9 4v14M15 6v14"/>
                 </svg>
 
-                <span>Pengajuan Subsidi</span>
+                <span>Data Pengajuan</span>
             </a>
 
             <a href="{{ route('peta.index') }}"
@@ -326,7 +326,20 @@
                     <path d="M9 3v15M15 6v15"/>
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
-                <span>Peta Geospasial</span>
+                <span>Peta Jaringan Transportasi</span>
+            </a>
+
+            
+            <a href="{{ route('intram.sektor.analisis') }}"
+               class="nav-link {{ request()->routeIs('intram.sektor.*') ? 'active' : '' }}">
+
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16M4 12h16M4 17h10"/>
+                </svg>
+
+                <span>Sektor dan Komoditas</span>
             </a>
 
             @elseif ($pengguna->bisa('pemda.unggah'))
@@ -355,7 +368,7 @@
                         <path d="M13.5 6.5l4 4"/>
                     </svg>
 
-                    <span>Pengajuan Wilayah</span>
+                    <span>Pengajuan Subsidi</span>
                 </a>
 
             @endif
@@ -370,7 +383,7 @@
                     <path d="M9 4v14M15 6v14"/>
                 </svg>
 
-                <span>Data Wilayah</span>
+                <span>Data Pengajuan</span>
             </a>
 
             <a href="{{ route('peta.index') }}"
@@ -396,7 +409,7 @@
                     <path d="M9 3v15M15 6v15"/>
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
-                <span>Peta Geospasial</span>
+                <span>Peta Jaringan Transportasi</span>
             </a>
 
             @else
@@ -424,7 +437,7 @@
                     <path d="M9 4v14M15 6v14"/>
                 </svg>
 
-                <span>Data Wilayah</span>
+                <span>Data Pengajuan</span>
             </a>
 
             <a href="{{ route('peta.index') }}"
@@ -450,7 +463,7 @@
                     <path d="M9 3v15M15 6v15"/>
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
-                <span>Peta Geospasial</span>
+                <span>Peta Jaringan Transportasi</span>
             </a>
 
             @endif

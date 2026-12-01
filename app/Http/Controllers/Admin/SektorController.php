@@ -18,6 +18,23 @@ class SektorController extends Controller
 {
     private const PER_HALAMAN = 12;
 
+    public function analisisIntram(Request $request)
+    {
+        abort_unless(
+            $request->user()?->isIntram(),
+            403
+        );
+
+        // INTRAM selalu berada dalam mode analisis.
+        $request->query->set('tab', 'analisis');
+
+        // Parameter pengelolaan master tidak diperlukan.
+        $request->query->remove('sektor');
+        $request->query->remove('q');
+
+        return $this->index($request);
+    }
+
     public function index(Request $request)
     {
         $semuaSektor = MasterSektor::withCount('komoditas')->orderBy('urutan')->orderBy('id_sektor')->get();
@@ -38,7 +55,10 @@ class SektorController extends Controller
         [$pakaiSektor, $pakaiKomoditas] = $this->hitungPemakaianKomoditas();
 
         // Pencarian komoditas lintas sektor (termasuk yang belum pernah diajukan).
-        $tab = $request->query('tab') === 'analisis' ? 'analisis' : 'master';
+        $tab = ($request->user()?->isIntram()
+            || $request->query('tab') === 'analisis')
+            ? 'analisis'
+            : 'master';
         $semuaKomoditasCari = MasterKomoditas::with('sektor:id_sektor,nama_sektor')
             ->orderBy('nama_komoditas')->orderBy('id_komoditas')->get();
         $hasilCariKomoditas = true;

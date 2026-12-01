@@ -528,3 +528,14 @@ Route::middleware(['auth', AkunAktif::class])->group(function () {
         ->name('logout');
 
 });
+
+
+// Analisis potensi khusus INTRAM (read-only).
+Route::middleware([
+    'auth',
+    \App\Http\Middleware\AkunAktif::class,
+])->get(
+    '/analisis-potensi',
+    [SektorController::class, 'analisisIntram']
+)->name('intram.sektor.analisis');
+
