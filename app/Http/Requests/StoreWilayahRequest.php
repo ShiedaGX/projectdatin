@@ -141,7 +141,7 @@ class StoreWilayahRequest extends FormRequest
             'potensi' => [
                 'required',
                 'array',
-                'max:5',
+                'max:250',
             ],
 
             'potensi.*' => [
@@ -150,12 +150,54 @@ class StoreWilayahRequest extends FormRequest
                 'max:200',
             ],
 
-            /*
-             * Setiap laporan minimal memiliki
-             * satu Kabupaten/Kota tujuan.
-             */
+            'potensi_sektor_asal' => [
+                'required',
+                'array',
+                'min:1',
+                'max:100',
+            ],
 
-            'tujuan' => [
+            'potensi_sektor_asal.*' => [
+                'required',
+                'integer',
+                'distinct',
+                'exists:master_sektor,id_sektor',
+            ],
+
+            'potensi_komoditas_asal' => [
+                'nullable',
+                'array',
+                'max:200',
+            ],
+
+'potensi_komoditas_asal.*' => [
+                'required',
+                'array:id_komoditas,id_satuan_data,jumlah',
+            ],
+
+            'potensi_komoditas_asal.*.id_komoditas' => [
+                'required',
+                'integer',
+                'distinct',
+                'exists:master_komoditas,id_komoditas',
+            ],
+
+            'potensi_komoditas_asal.*.id_satuan_data' => [
+                'nullable',
+                'integer',
+                Rule::exists('master_satuan_data', 'id_satuan_data')
+                    ->where('status_aktif', 1),
+            ],
+
+            'potensi_komoditas_asal.*.jumlah' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                'max:9999999999',
+                'decimal:0,2',
+            ],
+
+'tujuan' => [
                 'required',
                 'array',
                 'min:1',

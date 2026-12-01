@@ -5732,7 +5732,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
         [
             'label' => 'Rincian Komoditas',
             'nilai' => $ringkasanTop['jumlah_entri'] ?? 0,
-            'desc' => 'Frekuensi pencatatan',
+            'desc' => 'Potensi aktif per daerah',
             'icon' => 'rincian',
         ],
     ];
@@ -5858,7 +5858,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
                     <h3>Top 5 Komoditas</h3>
 
                     <p>
-                        Berdasarkan frekuensi rincian komoditas.
+                        Berdasarkan total potensi daerah asal per satuan.
                     </p>
 
                 </div>
@@ -5882,7 +5882,17 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
 
             <div class="ias-top-list">
 
-                @forelse ($topKomoditasIAS as $item)
+                @forelse ($topKomoditasIAS as $satuanIAS => $itemsIAS)
+
+    <h4 style="margin:14px 0 10px">
+        Satuan: {{ $satuanIAS }}
+    </h4>
+
+    @php
+        $maksKomoditasIAS = max(0.01, (float) $itemsIAS->max('total'));
+    @endphp
+
+    @foreach ($itemsIAS as $item)
 
                     @php
 
@@ -5928,7 +5938,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
 
                                 <strong>
 
-                                    {{ number_format($item['entri'], 0, ',', '.') }}
+                                    {{ number_format($item['total'], 2, ',', '.') }} {{ $item['satuan'] }}
 
                                 </strong>
 
@@ -5953,7 +5963,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
                             <div class="ias-top-track">
 
                                 <div class="ias-top-fill"
-                                     style="width:{{ $item['entri'] / $maksKomoditasIAS * 100 }}%">
+                                     style="width:{{ $item['total'] / $maksKomoditasIAS * 100 }}%">
                                 </div>
 
                             </div>
@@ -5975,6 +5985,8 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
                         @endif
 
                     </div>
+
+                @endforeach
 
                 @empty
 
@@ -6019,7 +6031,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
                     <h3>Top 5 Sektor Potensi</h3>
 
                     <p>
-                        Berdasarkan frekuensi rincian per sektor.
+                        Berdasarkan jumlah komoditas tercatat per daerah asal.
                     </p>
 
                 </div>
@@ -6458,8 +6470,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
             <span>
                 Pilih nama komoditas untuk membuka analisis
                 terperinci per Pemda. Persentase dihitung
-                berdasarkan frekuensi rincian, bukan jumlah
-                berat atau volume komoditas.
+                berdasarkan jumlah pasangan unik daerah asal dan komoditas.
             </span>
 
         </div>
@@ -6544,9 +6555,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
             Ringkasan mencakup
             {{ number_format($ringkasanTop['jumlah_laporan'] ?? 0, 0, ',', '.') }}
             pengajuan Verifikasi Final yang memiliki rincian komoditas.
-            Peringkat didasarkan pada frekuensi pencatatan,
-            bukan total produksi, berat, atau volume komoditas.
-            Rincian tidak digandakan berdasarkan jumlah moda transportasi.
+            Peringkat komoditas didasarkan pada total potensi daerah asal per satuan. Peringkat sektor berdasarkan jumlah pasangan unik daerah dan komoditas. Pengajuan berulang tidak menggandakan potensi.
         </p>
 
         @if (($ringkasanTop['belum_terpetakan'] ?? 0) > 0)
@@ -7175,7 +7184,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
                                 <td>
                                     @foreach ($pemda['rincian'] as $rincian)
                                         <div class="ms-pemda-unit">
-                                            <strong>{{ number_format($rincian['total'], 2, ',', '.') }}</strong>
+                                            <strong>{{ $rincian['total'] === null ? 'Belum diketahui' : number_format($rincian['total'], 2, ',', '.') }}</strong>
                                             <span>{{ $rincian['satuan'] }}</span>
                                         </div>
                                     @endforeach
@@ -7210,7 +7219,7 @@ a.ias-top-entry.is-sector-selected .ias-top-entry-head > svg {
             @endforelse
         </div>
     @endif
-    <p class="ms-analysis-footnote"><strong>Catatan data:</strong> Angka berasal dari rincian komoditas tujuan pada pengajuan Verifikasi Final, bukan otomatis total produksi daerah. Data format baru dan format lama yang belum memiliki pengganti dibaca. Satuan berbeda tidak digabungkan. Pemda dikelompokkan berdasarkan kabupaten/kota asal pengajuan.</p>
+    <p class="ms-analysis-footnote"><strong>Catatan data:</strong> Data berasal dari potensi komoditas terbaru daerah asal pada pengajuan Verifikasi Final. Pengajuan berulang tidak menggandakan potensi. Jumlah atau satuan yang belum diketahui tidak masuk perhitungan kuantitatif. Satuan berbeda tidak digabungkan.</p>
 @endif
 
 </section>
@@ -8128,7 +8137,7 @@ document.addEventListener('DOMContentLoaded', function () {
         el(
             'p',
             'ias-chart-note',
-            'Grafik menunjukkan frekuensi rincian komoditas, bukan volume atau berat komoditas.'
+            'Grafik menunjukkan jumlah pasangan daerah asal dan komoditas, bukan volume angkutan.'
         )
     );
 
@@ -8571,7 +8580,7 @@ document.addEventListener('DOMContentLoaded', function () {
             el(
                 'p',
                 'ias-focus-card-desc',
-                'Proporsi berdasarkan frekuensi rincian.'
+                'Proporsi berdasarkan potensi komoditas tercatat per daerah.'
             )
         );
 

@@ -136,7 +136,29 @@ class InputDataController extends Controller
             ->orderByDesc('id_permintaan_revisi')
             ->get();
 
-        return view('input-data.create', [
+        $potensiSektorTerakhir = collect();
+
+        if ($kabSaya && !$permintaanRevisi) {
+            $potensiSektorTerakhir = \Illuminate\Support\Facades\DB::table('rute_subsidi_potensi_sektor as ps')
+                ->join('rute_subsidi as r', 'r.id_rute_subsidi', '=', 'ps.id_rute_subsidi')
+                ->where('r.id_kab_kota_asal', $kabSaya->id_kab_kota)
+                ->where('r.status_pengajuan', 'Verifikasi Final')
+                ->distinct()
+                ->pluck('ps.id_sektor');
+        }
+
+        $potensiAsalTerakhir = collect();
+
+        if ($kabSaya && !$permintaanRevisi) {
+            $potensiAsalTerakhir = \App\Services\PotensiKomoditasService::terbaru()
+                ->where('asal.id_kab_kota', $kabSaya->id_kab_kota)
+                ->orderByDesc('p.id_rute_subsidi')
+                ->get();
+        }
+
+return view('input-data.create', [
+            'potensiSektorTerakhir' => $potensiSektorTerakhir,
+            'potensiAsalTerakhir' => $potensiAsalTerakhir,
             'isian' => $isian,
 
             'sumber' => $sumber,
@@ -875,6 +897,38 @@ return $semua->map(function ($k) use ($referensi, $stasiun) {
                         now()->toDateString(),
 
                 ] + $isian);
+
+                // Simpan potensi komoditas daerah asal.
+                $sektorAsal = collect($data['potensi_sektor_asal'])
+                ->map(fn ($id) => (int) $id);
+
+            $komoditasAsal = collect(
+                $data['potensi_komoditas_asal'] ?? []
+            );
+
+            foreach ($komoditasAsal as $item) {
+                $idSektor = \Illuminate\Support\Facades\DB::table('master_komoditas')
+                    ->where('id_komoditas', $item['id_komoditas'])
+                    ->value('id_sektor');
+
+                if (!$sektorAsal->containsStrict((int) $idSektor)) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'potensi_komoditas_asal' => 'Komoditas harus sesuai dengan sektor yang dipilih.',
+                    ]);
+                }
+            }
+
+            \Illuminate\Support\Facades\DB::table('rute_subsidi_potensi_sektor')
+                ->insert($sektorAsal->map(fn ($id) => [
+                    'id_rute_subsidi' => $rute->id_rute_subsidi,
+                    'id_sektor' => $id,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ])->all());
+
+            $rute->potensiKomoditasAsal()->createMany(
+                $komoditasAsal->all()
+            );
 
                 /*
                  * 6. Buat satu relasi untuk

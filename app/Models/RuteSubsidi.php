@@ -144,7 +144,16 @@ class RuteSubsidi extends Model
         );
     }
 
-    public function detailKomoditasTujuan(): HasMany
+    public function potensiKomoditasAsal(): HasMany
+    {
+        return $this->hasMany(
+            RuteSubsidiPotensiKomoditas::class,
+            'id_rute_subsidi',
+            'id_rute_subsidi'
+        );
+    }
+
+public function detailKomoditasTujuan(): HasMany
     {
         return $this->hasMany(
             RuteSubsidiTujuanKomoditas::class,

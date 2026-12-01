@@ -110,43 +110,18 @@ $analisis = $this->analisisPotensi($request, $semuaSektor);
             ->pluck('id_sektor')->unique()->count() > 1);
 
         $baris = collect();
-        if ($komoditas && ! $ambigu) {
-            $namaDicari = mb_strtolower(trim($komoditas->nama_komoditas));
 
-            // Format terbaru: rincian per tujuan dan komoditas.
-            $baru = DB::table('rute_subsidi_tujuan_komoditas as d')
-                ->join('rute_subsidi as r', 'r.id_rute_subsidi', '=', 'd.id_rute_subsidi')
-                ->join('kab_kota as asal', 'asal.id_kab_kota', '=', 'r.id_kab_kota_asal')
-                ->where('r.status_pengajuan', 'Verifikasi Final')
-                ->whereRaw('LOWER(TRIM(d.nama_komoditas)) = ?', [$namaDicari])
-                ->select('asal.id_kab_kota', 'asal.nama_kab_kota', 'd.jumlah', 'd.satuan_data')
+        if ($komoditas) {
+            $baris = \App\Services\PotensiKomoditasService::terbaru()
+                ->where('p.id_komoditas', $komoditas->id_komoditas)
                 ->get();
-
-            // Format lama: kolom komoditas + berat pada rute_subsidi_tujuan.
-            // Hanya fallback jika tujuan tersebut belum punya rincian versi baru.
-            // Ini mencegah penghitungan ganda ketika data lama sudah dimigrasi.
-            $lama = DB::table('rute_subsidi_tujuan as t')
-                ->join('rute_subsidi as r', 'r.id_rute_subsidi', '=', 't.id_rute_subsidi')
-                ->join('kab_kota as asal', 'asal.id_kab_kota', '=', 'r.id_kab_kota_asal')
-                ->where('r.status_pengajuan', 'Verifikasi Final')
-                ->whereRaw('LOWER(TRIM(t.komoditas)) = ?', [$namaDicari])
-                ->whereNotExists(function ($sub) {
-                    $sub->selectRaw('1')
-                        ->from('rute_subsidi_tujuan_komoditas as d2')
-                        ->whereColumn('d2.id_rute_subsidi', 't.id_rute_subsidi')
-                        ->whereColumn('d2.id_kab_kota_tujuan', 't.id_kab_kota_tujuan');
-                })
-                ->select('asal.id_kab_kota', 'asal.nama_kab_kota',
-                    't.berat as jumlah', DB::raw('NULL as satuan_data'))
-                ->get();
-
-            $baris = $baru->concat($lama);
-
         }
+
+        $ambigu = false;
 
         // Semua satuan dibaca sekaligus, tanpa filter satuan.
         // Satuan kosong tetap terpisah agar angka yang berbeda unit tidak dijumlahkan.
-        $terukur = $baris->filter(fn ($r) => $r->jumlah !== null && is_numeric($r->jumlah))
+        $terukur = $baris->filter(fn ($r) => $r->jumlah !== null && is_numeric($r->jumlah) && trim((string) $r->satuan_data) !== '')
             ->map(function ($r) {
                 $r->satuan_normal = trim((string) $r->satuan_data) ?: 'Satuan belum diketahui';
                 return $r;
@@ -172,26 +147,27 @@ $analisis = $this->analisisPotensi($request, $semuaSektor);
             ];
         })->sortKeys()->values();
 
-        $pemdaSemua = $terukur->groupBy('id_kab_kota')->map(function ($rows) {
+        $pemdaSemua = $baris->groupBy('id_kab_kota')->map(function ($rows) {
             return [
                 'nama' => $rows->first()->nama_kab_kota,
                 'entri' => $rows->count(),
-                'rincian' => $rows->groupBy('satuan_normal')->map(function ($unitRows, $satuan) {
-                    return [
-                        'satuan' => $satuan,
-                        'total' => $unitRows->sum(fn ($r) => (float) $r->jumlah),
-                    ];
-                })->sortKeys()->values(),
+                'rincian' => $rows->map(fn ($r) => [
+                    'satuan' => trim((string) $r->satuan_data)
+                        ?: 'Satuan belum diketahui',
+                    'total' => $r->jumlah === null
+                        ? null
+                        : (float) $r->jumlah,
+                ])->values(),
             ];
         })->sortBy('nama', SORT_NATURAL | SORT_FLAG_CASE)->values();
 
-        return [
+return [
             'sektor' => $sektor,
             'komoditas' => $komoditas,
             'daftar_komoditas' => $daftarKomoditas,
             'ambigu' => $ambigu,
             'jumlah_pemda' => $pemdaSemua->count(),
-            'jumlah_entri' => $terukur->count(),
+            'jumlah_entri' => $baris->count(),
             'jumlah_satuan' => $kelompokSatuan->count(),
             'kelompok_satuan' => $kelompokSatuan,
             'pemda_semua' => $pemdaSemua,
@@ -221,79 +197,17 @@ $analisis = $this->analisisPotensi($request, $semuaSektor);
 
         $sektorMaster = $semuaSektor->keyBy('id_sektor');
 
-        // Format terbaru.
-
-        $baru = DB::table('rute_subsidi_tujuan_komoditas as d')
-            ->join(
-                'rute_subsidi as r',
-                'r.id_rute_subsidi',
-                '=',
-                'd.id_rute_subsidi'
-            )
-            ->join(
-                'kab_kota as asal',
-                'asal.id_kab_kota',
-                '=',
-                'r.id_kab_kota_asal'
-            )
-            ->where(
-                'r.status_pengajuan',
-                'Verifikasi Final'
-            )
+        // Potensi aktif berdasarkan daerah asal.
+        $sumber = \App\Services\PotensiKomoditasService::terbaru()
             ->select([
-                'd.nama_komoditas',
-                'r.id_kab_kota_asal',
-                'r.id_rute_subsidi',
+                'p.id_rute_subsidi',
+                'asal.id_kab_kota as id_kab_kota_asal',
+                'p.id_komoditas',
+                'k.nama_komoditas',
+                'k.id_sektor',
+                'p.jumlah',
+                's.nama_satuan as satuan_data',
             ]);
-
-        // Format lama.
-
-        $lama = DB::table('rute_subsidi_tujuan as t')
-            ->join(
-                'rute_subsidi as r',
-                'r.id_rute_subsidi',
-                '=',
-                't.id_rute_subsidi'
-            )
-            ->join(
-                'kab_kota as asal',
-                'asal.id_kab_kota',
-                '=',
-                'r.id_kab_kota_asal'
-            )
-            ->where(
-                'r.status_pengajuan',
-                'Verifikasi Final'
-            )
-            ->whereNotExists(function ($sub) {
-
-                $sub->selectRaw('1')
-                    ->from(
-                        'rute_subsidi_tujuan_komoditas as d2'
-                    )
-                    ->whereColumn(
-                        'd2.id_rute_subsidi',
-                        't.id_rute_subsidi'
-                    )
-                    ->whereColumn(
-                        'd2.id_kab_kota_tujuan',
-                        't.id_kab_kota_tujuan'
-                    );
-
-            })
-            ->select([
-                't.komoditas as nama_komoditas',
-                'r.id_kab_kota_asal',
-                'r.id_rute_subsidi',
-            ]);
-
-        /*
-         * Tidak melakukan join ke tabel moda.
-         * Karena komoditas merupakan data tingkat tujuan,
-         * setiap rincian dibaca satu kali.
-         */
-
-        $sumber = $baru->unionAll($lama);
 
         $komoditas = [];
         $sektor = [];
@@ -322,45 +236,13 @@ $analisis = $this->analisisPotensi($request, $semuaSektor);
             $pemda[(int) $row->id_kab_kota_asal] = true;
             $laporan[(int) $row->id_rute_subsidi] = true;
 
-            $cocok = $masterNama->get($nama, collect());
+            $idKomoditas = (int) $row->id_komoditas;
+            $idSektor = (int) $row->id_sektor;
+            $namaSektor = $sektorMaster->get($idSektor)?->nama_sektor ?? '-';
 
-            $idSektor = null;
-            $idKomoditas = null;
+if (!isset($komoditas[$idKomoditas])) {
 
-            $namaSektor = 'Belum terpetakan';
-
-            /*
-             * Sektor hanya ditetapkan jika nama komoditas
-             * merujuk pada satu sektor yang unik.
-             */
-
-            if (
-                $cocok->isNotEmpty()
-                && $cocok->pluck('id_sektor')->unique()->count() === 1
-            ) {
-
-                $master = $cocok->first();
-
-                $idSektor = (int) $master->id_sektor;
-                $idKomoditas = (int) $master->id_komoditas;
-
-                $dataSektor = $sektorMaster->get($idSektor);
-
-                if ($dataSektor) {
-
-                    $namaSektor = $dataSektor->nama_sektor;
-
-                } else {
-
-                    $idSektor = null;
-                    $idKomoditas = null;
-
-                }
-            }
-
-            if (!isset($komoditas[$nama])) {
-
-                $komoditas[$nama] = [
+                $komoditas[$idKomoditas] = [
                     'nama' => $nama,
                     'id_komoditas' => $idKomoditas,
                     'id_sektor' => $idSektor,
@@ -371,9 +253,9 @@ $analisis = $this->analisisPotensi($request, $semuaSektor);
 
             }
 
-            $komoditas[$nama]['entri']++;
+            $komoditas[$idKomoditas]['entri']++;
 
-            $komoditas[$nama]['pemda'][
+            $komoditas[$idKomoditas]['pemda'][
                 (int) $row->id_kab_kota_asal
             ] = true;
 
@@ -398,7 +280,7 @@ $analisis = $this->analisisPotensi($request, $semuaSektor);
 
             $sektor[$idSektor]['entri']++;
 
-            $sektor[$idSektor]['komoditas'][$nama] = true;
+            $sektor[$idSektor]['komoditas'][$idKomoditas] = true;
 
             $sektor[$idSektor]['pemda'][
                 (int) $row->id_kab_kota_asal
@@ -414,17 +296,44 @@ $analisis = $this->analisisPotensi($request, $semuaSektor);
 
         };
 
-        $topKomoditas = collect(
-            array_values($komoditas)
-        )->map(function ($item) {
+        $topKomoditas = DB::query()
+            ->fromSub(clone $sumber, 'potensi')
+            ->whereNotNull('jumlah')
+            ->whereNotNull('satuan_data')
+            ->select([
+                'id_komoditas',
+                'id_sektor',
+                'nama_komoditas as nama',
+                'satuan_data',
+            ])
+            ->selectRaw('SUM(jumlah) as total')
+            ->selectRaw('COUNT(DISTINCT id_kab_kota_asal) as jumlah_pemda')
+            ->groupBy(
+                'id_komoditas',
+                'id_sektor',
+                'nama_komoditas',
+                'satuan_data'
+            )
+            ->get()
+            ->map(function ($item) use ($sektorMaster) {
+                return [
+                    'id_komoditas' => $item->id_komoditas,
+                    'id_sektor' => $item->id_sektor,
+                    'nama' => $item->nama,
+                    'sektor' => $sektorMaster->get($item->id_sektor)?->nama_sektor ?? '-',
+                    'satuan' => $item->satuan_data,
+                    'total' => (float) $item->total,
+                    'entri' => (float) $item->total,
+                    'jumlah_pemda' => (int) $item->jumlah_pemda,
+                ];
+            })
+            ->groupBy('satuan')
+            ->map(fn ($items) => $items
+                ->sortByDesc('total')
+                ->take(5)
+                ->values())
+            ->sortKeys();
 
-            $item['jumlah_pemda'] = count($item['pemda']);
-
-            unset($item['pemda']);
-
-            return $item;
-
-        })->sort($urutkan)->take(5)->values();
 
         $topSektor = collect(
             array_values($sektor)
