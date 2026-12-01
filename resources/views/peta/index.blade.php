@@ -4206,7 +4206,7 @@
 /* IAS DETAIL SIMPUL: kartu lebih besar (isi tetap sama) */
 
 .pk-interactive-card {
-    width: min(500px, calc(100% - 24px));
+    width: min(600px, calc(100% - 24px));
     border-radius: 16px;
 }
 
@@ -4260,7 +4260,7 @@
 }
 
 .pk-interactive-stat span {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
 }
 
@@ -4275,8 +4275,8 @@
 }
 
 .pk-interactive-section-title {
-    margin-bottom: 11px;
-    font-size: 12.5px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
     color: #3d566e;
 }
 
@@ -4285,8 +4285,8 @@
 }
 
 .pk-interactive-tag {
-    font-size: 12.5px;
-    padding: 7px 10px;
+    font-size: 13.5px;
+    padding: 8px 12px;
     border-radius: 8px;
 }
 
@@ -4296,23 +4296,150 @@
 }
 
 .pk-interactive-body {
-    font-size: 12.5px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #2b3f55;
 }
 
 .pk-interactive-body table {
+    font-size: 13.5px;
+    margin-top: 12px;
+}
+
+.pk-interactive-body th,
+.pk-interactive-body td {
+    padding: 10px 9px;
+    line-height: 1.55;
+}
+
+.pk-interactive-body th {
+    font-size: 12.5px;
+    color: #526b80;
+}
+
+.pk-interactive-body .pk-direction-control {
+    margin: 16px 0 20px;
+}
+
+.pk-interactive-body .pk-direction-control-label {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.pk-interactive-body .pk-direction-switch {
+    gap: 5px;
+    padding: 5px;
+}
+
+.pk-interactive-body .pk-direction-switch button {
+    min-height: 40px;
+    padding: 9px 6px;
+    font-size: 12.5px;
+    gap: 6px;
+}
+
+.pk-interactive-body .pk-direction-stats {
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.pk-interactive-body .pk-direction-stat {
+    padding: 14px;
+}
+
+.pk-interactive-body .pk-direction-stat-head,
+.pk-interactive-body .pk-direction-stat small,
+.pk-interactive-body .pk-direction-hint {
+    font-size: 12.5px;
+}
+
+.pk-interactive-body .pk-direction-stat strong {
+    font-size: 26px;
+    margin: 8px 0 5px;
+}
+
+.pk-interactive-body .pk-direction-hint {
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.pk-interactive-body .pk-direction {
+    margin-top: 20px;
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.75;
+    border-radius: 12px;
+}
+
+.pk-interactive-body .pk-direction strong {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.pk-interactive-body .pk-direction-empty {
+    padding: 24px 16px;
+    font-size: 14px;
+}
+
+.pk-interactive-body .pk-related-region {
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+.pk-interactive-body .pk-related-region h4 {
+    font-size: 16px;
+    margin: 0 0 8px;
+    line-height: 1.4;
+}
+
+.pk-interactive-body .pk-related-region > p {
+    font-size: 13.5px;
+    margin: 0 0 6px;
+    color: #64778c;
+}
+
+.pk-interactive-body .pk-report-card {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+}
+
+.pk-interactive-body .pk-report-card p {
+    margin: 6px 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.pk-interactive-body .pk-report-number {
     font-size: 12px;
+    letter-spacing: .7px;
+    margin-bottom: 4px;
+}
+
+.pk-interactive-body .pk-report-mode {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #d5e0ec;
+}
+
+.pk-interactive-body .pk-report-focus {
+    margin-top: 14px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    border-radius: 9px;
+    line-height: 1.5;
 }
 
 .pk-interactive-footer {
-    padding: 10px 18px;
-    font-size: 11px;
+    padding: 12px 20px;
+    font-size: 12px;
 }
 
 @media (max-width: 850px) {
 
     .pk-interactive-card {
         right: 10px;
-        width: min(440px, calc(100% - 20px));
+        width: min(540px, calc(100% - 20px));
         max-width: calc(100% - 20px);
     }
 
