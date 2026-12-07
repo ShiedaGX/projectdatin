@@ -4886,7 +4886,7 @@
 
 .pk-arrow {
     stroke: #fff;
-    stroke-width: 1.4;
+    stroke-width: 1;
     stroke-linejoin: round;
     paint-order: stroke;
     opacity: 1;
@@ -6972,6 +6972,9 @@
 
     const links = root.append('g');
     // Panah arah (asal → tujuan) di tengah garis konektivitas.
+    // Bentuk & ukuran panah seragam (px layar) untuk semua jenis rute.
+    const PK_ARROW_SHAPE = 'M-6,-4.5 L6,0 L-6,4.5 L-2.8,0 Z';
+
     const arrowLayer = root.append('g')
         .attr('class', 'pk-arrows')
         .style('pointer-events', 'none');
@@ -13103,7 +13106,7 @@ function pkHybridFacilities(region,radius){
         panah.enter()
             .append('path')
             .attr('class', 'pk-arrow')
-            .attr('d', 'M-8,-6 L8,0 L-8,6 L-4,0 Z');
+            .attr('d', PK_ARROW_SHAPE);
 
         arrowLayer.selectAll('path.pk-arrow')
             .data(data, d => d.kunci)
@@ -13705,10 +13708,11 @@ function pkHybridFacilities(region,radius){
             .data(arrows,s => s.key)
             .join('path')
             .attr('class','pk-journey-arrow')
-            .attr('d','M-4,-2.5 L4,0 L-4,2.5 Z')
+            .attr('d',PK_ARROW_SHAPE)
             .attr('fill',segmentColor)
             .attr('stroke','#fff')
-            .attr('stroke-width',0.7)
+            .attr('stroke-width',1)
+            .attr('stroke-linejoin','round')
             .attr('opacity',s =>
                 isDimmed(s) ? 0.1 : 1
             )
