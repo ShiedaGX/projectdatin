@@ -4563,6 +4563,290 @@
     }
 }
 
+
+/* ======================================================
+   IAS PETA RINGKAS: bar filter atas, sidebar & legenda
+   tertutup di awal, garis simpul lebih terlihat
+   ====================================================== */
+
+.pk-detail[hidden] {
+    display: none !important;
+}
+
+.pk-legend.pk-legend-off {
+    display: none !important;
+}
+
+.pk-panel-note {
+    margin: 4px 0 0;
+    padding: 12px 14px;
+    background: #f3f8fb;
+    border: 1px solid #dceaf1;
+    border-radius: 10px;
+    color: #5b6f85;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Judul peta dibuat satu baris, ringkas */
+.pk-map-header {
+    top: 14px;
+    left: 18px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    max-width: calc(100% - 480px);
+}
+
+.pk-map-header > strong {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.pk-map-header > span {
+    display: none;
+}
+
+.pk-map-header #pk-active-status {
+    margin-top: 5px !important;
+    padding: 4px 8px !important;
+}
+
+.pk-map-tools {
+    top: 14px;
+}
+
+/* Bar filter */
+.pk-filterbar {
+    position: absolute;
+    top: 82px;
+    left: 18px;
+    right: 18px;
+    z-index: 30;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid rgba(221, 231, 242, .95);
+    border-radius: 14px;
+    box-shadow: 0 8px 26px rgba(35, 68, 100, .12);
+    backdrop-filter: blur(10px);
+}
+
+.pk-fb-main,
+.pk-fb-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 10px;
+}
+
+.pk-fb-more {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #dbe5ef;
+}
+
+.pk-fb-more[hidden] {
+    display: none;
+}
+
+.pk-filterbar .pk-field {
+    margin: 0;
+    flex: 1 1 140px;
+    min-width: 130px;
+    max-width: 200px;
+    position: relative;
+}
+
+.pk-filterbar .pk-field label {
+    margin-bottom: 4px;
+    font-size: 10.5px;
+    font-weight: 750;
+    color: #6b7f95;
+    letter-spacing: .1px;
+}
+
+.pk-filterbar .pk-field input,
+.pk-filterbar .pk-field select {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+.pk-filterbar .pk-field select {
+    padding-right: 28px;
+}
+
+.pk-filterbar .pk-fb-search {
+    flex: 1.4 1 200px;
+    max-width: 260px;
+}
+
+.pk-filterbar .pk-fb-search .pk-search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: min(380px, 80vw);
+    margin-top: 4px;
+    z-index: 40;
+    box-shadow: 0 14px 34px rgba(25, 55, 85, .22);
+}
+
+.pk-filterbar .pk-fb-klas {
+    flex: 0 1 auto;
+    max-width: none;
+    min-width: 0;
+}
+
+.pk-filterbar #pk-klas {
+    gap: 5px;
+    flex-wrap: nowrap;
+}
+
+.pk-filterbar #pk-klas .pk-toggle {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 9px;
+}
+
+.pk-fb-btn,
+.pk-filterbar .pk-reset-filter {
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid #dce6f0;
+    border-radius: 9px;
+    background: #f5f8fc;
+    color: #334760;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pk-fb-btn:hover,
+.pk-filterbar .pk-reset-filter:hover {
+    background: #eaf2fd;
+    border-color: #a9c5e7;
+}
+
+.pk-fb-btn.is-open {
+    background: #183a5c;
+    border-color: #183a5c;
+    color: #fff;
+}
+
+.pk-filterbar .pk-period-field {
+    flex: 2 1 300px;
+    max-width: 420px;
+}
+
+.pk-filterbar .pk-period-dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Kartu detail simpul di bawah bar filter */
+.pk-interactive-card {
+    top: 150px;
+    max-height: calc(100% - 175px);
+}
+
+/* Garis konektivitas lebih terlihat */
+.pk-line {
+    stroke-opacity: .6;
+    stroke-width: 1.8;
+}
+
+.pk-line.pk-dimmed {
+    stroke-opacity: .08;
+    stroke-width: 1.2;
+}
+
+.pk-line.pk-selected,
+.pk-line:hover {
+    stroke-opacity: 1;
+    stroke-width: 3.2;
+}
+
+.pk-line.pk-distribution-line {
+    stroke-opacity: .9;
+    stroke-width: 2.2;
+}
+
+#pk-canvas[data-visual-mode="klasifikasi"] .pk-line {
+    stroke-opacity: .65;
+}
+
+#pk-canvas[data-visual-mode="klasifikasi"] .pk-line.pk-distribution-line {
+    stroke-opacity: .9;
+}
+
+#pk-canvas[data-visual-mode="intensitas"] .pk-line,
+#pk-canvas[data-visual-mode="intensitas"] .pk-line.pk-distribution-line {
+    stroke-width: max(var(--pk-intensity-width, 1.8px), 1.8px);
+    stroke-opacity: .7;
+}
+
+#pk-canvas[data-visual-mode="klasifikasi"] .pk-line.pk-selected,
+#pk-canvas[data-visual-mode="klasifikasi"] .pk-line:hover,
+#pk-canvas[data-visual-mode="intensitas"] .pk-line.pk-selected,
+#pk-canvas[data-visual-mode="intensitas"] .pk-line:hover {
+    stroke-opacity: 1;
+    stroke-width: 3.4px;
+}
+
+.pk-line.pk-dimmed,
+#pk-canvas[data-visual-mode] .pk-line.pk-dimmed {
+    stroke-opacity: .08;
+}
+
+@media (max-width: 900px) {
+    .pk-map-header {
+        top: 62px;
+        left: 12px;
+        max-width: calc(100% - 24px);
+    }
+
+    .pk-map-tools {
+        top: 12px;
+        right: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        left: 12px;
+    }
+
+    .pk-filterbar {
+        top: 128px;
+    }
+
+    .pk-interactive-card {
+        top: 200px;
+        max-height: calc(100% - 225px);
+    }
+}
+
+@media (max-width: 850px) {
+    .pk-filterbar {
+        left: 10px;
+        right: 10px;
+    }
+
+    .pk-filterbar .pk-field,
+    .pk-filterbar .pk-fb-search {
+        flex: 1 1 130px;
+        max-width: none;
+    }
+
+    .pk-filterbar #pk-klas {
+        flex-wrap: wrap;
+    }
+}
+
 /* END IAS NATIVE COLLAPSIBLE LEGEND */
 
 </style>
@@ -4572,7 +4856,7 @@
 
 
 
-<div class="pk-shell" id="pk-shell">
+<div class="pk-shell pk-sidebar-hidden" id="pk-shell">
 
     {{-- SIDEBAR --}}
 
@@ -4606,61 +4890,10 @@
         <div class="pk-panel-body">
 
             <div class="pk-section-title">
-                Cari konektivitas
-            </div>
-
-            <div class="pk-field">
-
-                <label for="pk-search">
-                    Cari komoditas, sektor, wilayah, atau laporan
-                </label>
-
-                <input
-                    id="pk-search"
-                    type="search"
-                    placeholder="Contoh: sapi, peternakan, Ambon..."
-                    autocomplete="off"
-                    aria-controls="pk-search-results"
-                    aria-expanded="false"
-                >
-
-                <div
-                    id="pk-search-results"
-                    class="pk-search-results"
-                    hidden
-                ></div>
-
-            </div>
-
-            <div class="pk-section-title">
-                Filter konektivitas
-            </div>
-
-            <div class="pk-field">
-                <label>Klasifikasi daerah</label>
-                <div id="pk-klas" class="pk-toggles"></div>
+                Tampilan peta
             </div>
 
             @if($monitoringIntram ?? false)
-
-                <div class="pk-field">
-
-                    <label for="pk-status-monitoring">
-                        Status pengajuan
-                    </label>
-
-                    <select id="pk-status-monitoring">
-                        <option value="">Semua status</option>
-                        <option value="baru">Pengajuan Baru Pemda</option>
-                        <option value="chr">Belum Terbit CHR</option>
-                        <option value="review">CHR Dalam Review</option>
-                        <option value="menunggu_chr">Menunggu Kelengkapan CHR</option>
-                        <option value="srt">Belum Terbit SRT</option>
-                        <option value="final">Verifikasi Final</option>
-                    </select>
-
-                </div>
-
                 <div class="pk-field">
 
                     <label for="pk-monitoring-mode">
@@ -4673,167 +4906,7 @@
                     </select>
 
                 </div>
-
             @endif
-
-            <div class="pk-field">
-
-                <label for="pk-moda">
-                    Moda transportasi
-                </label>
-
-                <select
-                    id="pk-moda"
-                    @if($modaTerkunci) disabled @endif
-                >
-                    <option value="">
-                        {{ $modaTerkunci ? 'Moda akun saya' : 'Semua moda' }}
-                    </option>
-                </select>
-
-            </div>
-
-            <div class="pk-field">
-
-                <label for="pk-prov">
-                    Provinsi asal
-                </label>
-
-                <select id="pk-prov">
-                    <option value="">Semua provinsi</option>
-                </select>
-
-            </div>
-
-            <div class="pk-field">
-
-                <label for="pk-sektor">
-                    Sektor komoditas tujuan
-                </label>
-
-                <select id="pk-sektor">
-                    <option value="">Semua sektor</option>
-                </select>
-
-            </div>
-
-            <div class="pk-field">
-
-                <label for="pk-komoditas">
-                    Nama komoditas
-                </label>
-
-                <select id="pk-komoditas">
-                    <option value="">Semua komoditas</option>
-                </select>
-
-            </div>
-
-            <div class="pk-field">
-
-                <label for="pk-jarak">
-                    Kelas jarak lurus
-                </label>
-
-                <select id="pk-jarak">
-                    <option value="">Semua jarak</option>
-                </select>
-
-            </div>
-
-
-            {{-- IAS REPORT PERIOD FILTER --}}
-
-            <div class="pk-field pk-period-field">
-
-                <label for="pk-periode">
-                    Periode pengajuan
-                </label>
-
-                <select id="pk-periode">
-
-                    <option value="">
-                        Semua periode
-                    </option>
-
-                    <option value="bulan">
-                        Bulan ini
-                    </option>
-
-                    <option value="tahun">
-                        Tahun ini
-                    </option>
-
-                    <option value="sebelumnya">
-                        Tahun sebelumnya
-                    </option>
-
-                    <option value="khusus">
-                        Rentang tanggal khusus
-                    </option>
-
-                </select>
-
-                <div id="pk-period-custom" hidden>
-
-                    <div class="pk-period-dates">
-
-                        <div>
-
-                            <label for="pk-periode-awal">
-                                Tanggal awal
-                            </label>
-
-                            <input
-                                type="date"
-                                id="pk-periode-awal"
-                            >
-
-                        </div>
-
-                        <div>
-
-                            <label for="pk-periode-akhir">
-                                Tanggal akhir
-                            </label>
-
-                            <input
-                                type="date"
-                                id="pk-periode-akhir"
-                            >
-
-                        </div>
-
-                    </div>
-
-                    <button
-                        type="button"
-                        id="pk-periode-terapkan"
-                        class="pk-period-apply"
-                    >
-                        Terapkan periode
-                    </button>
-
-                </div>
-
-                <small
-                    id="pk-period-caption"
-                    class="pk-period-caption"
-                    aria-live="polite"
-                    hidden
-                ></small>
-
-                <small
-                    id="pk-period-error"
-                    class="pk-period-error"
-                    role="alert"
-                    hidden
-                ></small>
-
-            </div>
-
-
-            {{-- IAS CONNECTIVITY VISUAL MODES --}}
 
             <div class="pk-field pk-visual-field">
 
@@ -4914,18 +4987,17 @@
 
             </div>
 
-            <button
-                type="button"
-                id="pk-reset-filter"
-                class="pk-reset-filter"
-            >
-                ⟲ Reset seluruh filter
-            </button>
+            <p class="pk-panel-note">
+                Pencarian dan filter konektivitas ada di bar atas peta.
+                Klik titik atau garis pada peta untuk melihat detail simpul.
+            </p>
 
+        </div>
+    </aside>
 
-
-            <div
-                class="pk-detail"
+    {{-- Sumber data kartu detail simpul (tidak ditampilkan di sidebar). --}}
+    <div
+                class="pk-detail" hidden
                 id="pk-detail"
                 aria-live="polite"
             >
@@ -4937,9 +5009,6 @@
                 </p>
             </div>
 
-        </div>
-
-    </aside>
 
     {{-- AREA PETA --}}
 
@@ -5093,10 +5162,10 @@
                 type="button"
                 id="pk-toggle-sidebar"
                 class="pk-tool-button"
-                title="Sidebar dan detail"
-                aria-label="Sidebar dan detail"
+                title="Tampilkan sidebar"
+                aria-label="Tampilkan sidebar"
                 aria-controls="pk-panel"
-                aria-expanded="true"
+                aria-expanded="false"
             >
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -5113,6 +5182,21 @@
 
             </button>
 
+            <button
+                type="button"
+                id="pk-toggle-legend"
+                class="pk-tool-button"
+                title="Tampilkan legenda"
+                aria-label="Tampilkan legenda"
+                aria-controls="pk-legend-collapse"
+                aria-expanded="false"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3l9 5-9 5-9-5 9-5z"/>
+                    <path d="M3 13l9 5 9-5"/>
+                </svg>
+                <span class="pk-tool-text" id="pk-legend-text">Legenda</span>
+            </button>
             <button
                 type="button"
                 id="pk-fullscreen"
@@ -5141,6 +5225,218 @@
 
         </div>
 
+
+        {{-- BAR PENCARIAN & FILTER RINGKAS --}}
+        <div class="pk-filterbar" id="pk-filterbar">
+            <div class="pk-fb-main">
+                <div class="pk-field pk-fb-search">
+
+                <label for="pk-search">
+                    Cari komoditas / wilayah / laporan
+                </label>
+
+                <input
+                    id="pk-search"
+                    type="search"
+                    placeholder="Contoh: sapi, peternakan, Ambon..."
+                    autocomplete="off"
+                    aria-controls="pk-search-results"
+                    aria-expanded="false"
+                >
+
+                <div
+                    id="pk-search-results"
+                    class="pk-search-results"
+                    hidden
+                ></div>
+
+            </div>
+                <div class="pk-field pk-fb-klas">
+                <label>Klasifikasi daerah</label>
+                <div id="pk-klas" class="pk-toggles"></div>
+            </div>
+                <div class="pk-field">
+
+                <label for="pk-moda">
+                    Moda transportasi
+                </label>
+
+                <select
+                    id="pk-moda"
+                    @if($modaTerkunci) disabled @endif
+                >
+                    <option value="">
+                        {{ $modaTerkunci ? 'Moda akun saya' : 'Semua moda' }}
+                    </option>
+                </select>
+
+            </div>
+                <div class="pk-field">
+
+                <label for="pk-prov">
+                    Provinsi asal
+                </label>
+
+                <select id="pk-prov">
+                    <option value="">Semua provinsi</option>
+                </select>
+
+            </div>
+                <div class="pk-field">
+
+                <label for="pk-sektor">
+                    Sektor komoditas tujuan
+                </label>
+
+                <select id="pk-sektor">
+                    <option value="">Semua sektor</option>
+                </select>
+
+            </div>
+                <div class="pk-field">
+
+                <label for="pk-komoditas">
+                    Nama komoditas
+                </label>
+
+                <select id="pk-komoditas">
+                    <option value="">Semua komoditas</option>
+                </select>
+
+            </div>
+                <button type="button" id="pk-filter-more" class="pk-fb-btn"
+                        aria-expanded="false" aria-controls="pk-fb-more">
+                    Filter lainnya <span aria-hidden="true">▾</span>
+                </button>
+                <button
+                type="button"
+                id="pk-reset-filter"
+                class="pk-reset-filter"
+            >
+                ⟲ Reset seluruh filter
+            </button>
+            </div>
+            <div class="pk-fb-more" id="pk-fb-more" hidden>
+                @if($monitoringIntram ?? false)
+                <div class="pk-field">
+
+                    <label for="pk-status-monitoring">
+                        Status pengajuan
+                    </label>
+
+                    <select id="pk-status-monitoring">
+                        <option value="">Semua status</option>
+                        <option value="baru">Pengajuan Baru Pemda</option>
+                        <option value="chr">Belum Terbit CHR</option>
+                        <option value="review">CHR Dalam Review</option>
+                        <option value="menunggu_chr">Menunggu Kelengkapan CHR</option>
+                        <option value="srt">Belum Terbit SRT</option>
+                        <option value="final">Verifikasi Final</option>
+                    </select>
+
+                </div>
+                @endif
+                <div class="pk-field">
+
+                <label for="pk-jarak">
+                    Kelas jarak lurus
+                </label>
+
+                <select id="pk-jarak">
+                    <option value="">Semua jarak</option>
+                </select>
+
+            </div>
+                <div class="pk-field pk-period-field">
+
+                <label for="pk-periode">
+                    Periode pengajuan
+                </label>
+
+                <select id="pk-periode">
+
+                    <option value="">
+                        Semua periode
+                    </option>
+
+                    <option value="bulan">
+                        Bulan ini
+                    </option>
+
+                    <option value="tahun">
+                        Tahun ini
+                    </option>
+
+                    <option value="sebelumnya">
+                        Tahun sebelumnya
+                    </option>
+
+                    <option value="khusus">
+                        Rentang tanggal khusus
+                    </option>
+
+                </select>
+
+                <div id="pk-period-custom" hidden>
+
+                    <div class="pk-period-dates">
+
+                        <div>
+
+                            <label for="pk-periode-awal">
+                                Tanggal awal
+                            </label>
+
+                            <input
+                                type="date"
+                                id="pk-periode-awal"
+                            >
+
+                        </div>
+
+                        <div>
+
+                            <label for="pk-periode-akhir">
+                                Tanggal akhir
+                            </label>
+
+                            <input
+                                type="date"
+                                id="pk-periode-akhir"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="pk-periode-terapkan"
+                        class="pk-period-apply"
+                    >
+                        Terapkan periode
+                    </button>
+
+                </div>
+
+                <small
+                    id="pk-period-caption"
+                    class="pk-period-caption"
+                    aria-live="polite"
+                    hidden
+                ></small>
+
+                <small
+                    id="pk-period-error"
+                    class="pk-period-error"
+                    role="alert"
+                    hidden
+                ></small>
+
+            </div>
+            </div>
+        </div>
+
         <svg
             id="pk-map"
             role="img"
@@ -5151,7 +5447,7 @@
 
         {{-- LEGENDA --}}
 
-        <details class="pk-legend" id="pk-legend-collapse" open>
+        <details class="pk-legend pk-legend-off" id="pk-legend-collapse" open>
 
     <summary class="pk-legend-summary">
 
@@ -6053,8 +6349,8 @@
         );
 
         const teks = sembunyi
-            ? 'Filter & Detail'
-            : 'Sidebar';
+            ? 'Sidebar'
+            : 'Tutup sidebar';
 
         select('pk-sidebar-text').textContent = teks;
 
@@ -6220,6 +6516,46 @@
 
     });
 
+    // Legenda: tersembunyi saat peta dibuka, ditampilkan lewat tombol.
+    const legendButton = select('pk-toggle-legend');
+    const legendBox = select('pk-legend-collapse');
+
+    function aturLegenda(tampil) {
+
+        legendBox.classList.toggle('pk-legend-off', !tampil);
+
+        if (tampil) {
+            legendBox.open = true;
+        }
+
+        legendButton.setAttribute('aria-expanded', String(tampil));
+
+        const teks = tampil ? 'Tutup legenda' : 'Legenda';
+
+        select('pk-legend-text').textContent = teks;
+        legendButton.title = teks;
+        legendButton.setAttribute('aria-label', teks);
+
+    }
+
+    legendButton.addEventListener('click', () => {
+        aturLegenda(legendBox.classList.contains('pk-legend-off'));
+    });
+
+    // Filter lainnya (status, jarak, periode) pada bar atas.
+    const moreButton = select('pk-filter-more');
+    const morePanel = select('pk-fb-more');
+
+    moreButton.addEventListener('click', () => {
+
+        const buka = morePanel.hidden;
+
+        morePanel.hidden = !buka;
+        moreButton.setAttribute('aria-expanded', String(buka));
+        moreButton.classList.toggle('is-open', buka);
+
+    });
+
     document.addEventListener(
         'fullscreenchange',
         sinkronFullscreen
@@ -6245,43 +6581,9 @@
 
     function tampilkanDetail() {
 
-        if (
-            shell.classList.contains(
-                'pk-sidebar-hidden'
-            )
-        ) {
-
-            aturSidebar(false);
-
-        }
-
-        // Pastikan ukuran peta sudah sesuai
-        // sebelum menjalankan animasi fokus.
-
+        // Detail simpul/rute hanya tampil sebagai kartu di atas peta
+        // (peta-detail-card.js). Sidebar tidak dibuka otomatis.
         render();
-
-        requestAnimationFrame(() => {
-
-            const detailElement = select('pk-detail');
-
-            const panelRect =
-                panel.getBoundingClientRect();
-
-            const detailRect =
-                detailElement.getBoundingClientRect();
-
-            panel.scrollTo({
-
-                top: panel.scrollTop
-                    + detailRect.top
-                    - panelRect.top
-                    - 16,
-
-                behavior:'smooth'
-
-            });
-
-        });
 
     }
 
