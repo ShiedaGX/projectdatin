@@ -152,7 +152,13 @@ class PetaController extends Controller
             ];
         }
 
+        $dataGeospasial = app(PetaGeospasialController::class)->dataPeta();
+
         return view('peta.index', [
+            'pengajuanSpasial' => $dataGeospasial['pengajuanPeta'],
+            'fasilitasDatabase' => $dataGeospasial['fasilitasDatabase'],
+            'statistikFasilitas' => $dataGeospasial['statistikFasilitas'],
+
             'titikPeta' =>
                 array_values($titik),
 

@@ -178,6 +178,11 @@ class PetaGeospasialController extends Controller
 
     public function index(): View
     {
+        return view('peta.geospasial', $this->dataPeta());
+    }
+
+    public function dataPeta(): array
+    {
         $pengguna = auth()->user();
 
         abort_unless($pengguna, 403);
@@ -420,7 +425,7 @@ class PetaGeospasialController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        return view('peta.geospasial', [
+        return [
 
             'pengajuanPeta' => $pengajuan,
 
@@ -446,7 +451,7 @@ class PetaGeospasialController extends Controller
 
                 'ditampilkan' => $hasilFasilitas->count(),
             ],
-        ]);
+        ];
     }
 
     /*

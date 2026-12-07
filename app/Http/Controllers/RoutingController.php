@@ -58,6 +58,11 @@ class RoutingController extends Controller
         $validator = Validator::make(
             $request->all(),
             [
+                'access_segment' => ['sometimes','required','in:first,last'],
+                'facility_departure_id' => ['required_with:access_segment','integer','min:1'],
+                'facility_arrival_id' => ['required_with:access_segment','integer','min:1'],
+                'main_relation_id' => ['required_with:access_segment','integer','min:1'],
+                'access_radius' => ['required_with:access_segment','numeric','min:0.1','max:1000'],
                 'lintasan_asal' => [
                     'sometimes', 'required', 'string', 'max:20',
                     'regex:/^[A-Z0-9]+$/',
@@ -95,6 +100,11 @@ class RoutingController extends Controller
         // Only accept relation ID and the normal CSRF token.
         $allowed = [
             'id_hubungan',
+            'access_segment',
+            'facility_departure_id',
+            'facility_arrival_id',
+            'main_relation_id',
+            'access_radius',
             'pelabuhan_asal',
             'pelabuhan_tujuan',
             'lintasan_asal',
@@ -136,12 +146,21 @@ class RoutingController extends Controller
             $portOrigin = $request->input('pelabuhan_asal');
             $portDestination = $request->input('pelabuhan_tujuan');
 
-            $prepared = $this->prepareRelation(
-                $relation,
-                $user,
-                $portOrigin,
-                $portDestination
-            );
+            // IAS ACCESS SEGMENT V10A
+            $accessFields = ['access_segment','facility_departure_id',
+                'facility_arrival_id','main_relation_id','access_radius'];
+            $hasAccess = count(array_intersect($accessFields, array_keys($request->all()))) > 0;
+            if ($hasAccess) {
+                if (!$request->filled('access_segment') || $request->hasAny([
+                    'pelabuhan_asal','pelabuhan_tujuan','lintasan_asal','lintasan_tujuan'
+                ])) {
+                    throw new RoutingException('ACCESS_FIELDS_INVALID', 'Parameter segmen tidak valid.', 422);
+                }
+                $access = $this->prepareAccessCoordinates($relation, $user, $validator->validated());
+                $prepared = $this->prepareRelation($relation, $user, null, null, $access);
+            } else {
+                $prepared = $this->prepareRelation($relation, $user, $portOrigin, $portDestination);
+            }
 
             // IAS FERRY VALIDATION V22E
 
@@ -248,7 +267,8 @@ class RoutingController extends Controller
         array $relation,
         User $user,
         ?string $portOrigin = null,
-        ?string $portDestination = null
+        ?string $portDestination = null,
+        ?array $accessCoordinates = null
     ): array {
 
         $id = (int) ($relation['id_hubungan'] ?? 0);
@@ -335,6 +355,10 @@ class RoutingController extends Controller
             );
         }
 
+        if ($accessCoordinates !== null) {
+            [$origin, $destination] = $accessCoordinates;
+        }
+
         // IAS ROUTING SEGMENT V22B
 
         if ($portOrigin !== null || $portDestination !== null) {
@@ -415,6 +439,56 @@ class RoutingController extends Controller
             'destination' => $destination,
             'land_classification' => $classification,
         ];
+    }
+
+    private function prepareAccessCoordinates(array $road, User $user, array $v): array
+    {
+        $invalid = static fn () => new RoutingException(
+            'ACCESS_SEGMENT_INVALID', 'Segmen atau fasilitas tidak memenuhi syarat analisis.', 422
+        );
+        $main = $this->resolveRelation($user, (int) $v['main_relation_id']);
+        if (!$main || (int) ($road['id_moda'] ?? 0) !== 1 ||
+            !in_array((int) ($main['id_moda'] ?? 0), [2,3,4], true) ||
+            (int) ($road['id_rute_subsidi'] ?? 0) <= 0 ||
+            (int) $road['id_rute_subsidi'] !== (int) ($main['id_rute_subsidi'] ?? 0)) {
+            throw $invalid();
+        }
+        foreach (['asal','tujuan'] as $side) {
+            if (!KonektivitasRegional::punyaKoordinat($road[$side] ?? null) ||
+                (int) ($road[$side]->id_kab_kota ?? 0) <= 0 ||
+                (int) $road[$side]->id_kab_kota !== (int) ($main[$side]->id_kab_kota ?? 0)) {
+                throw $invalid();
+            }
+        }
+        $category = $main['kategori_geospasial'] ?? null;
+        if (!in_array($category, [KelayakanGeospasial::FINAL,
+            KelayakanGeospasial::SIAP_REVIEW, KelayakanGeospasial::MENUNGGU_SRT], true) ||
+            ($category !== KelayakanGeospasial::FINAL && !KelayakanGeospasial::bolehPraFinal($user))) {
+            throw $invalid();
+        }
+        $ids = [(int) $v['facility_departure_id'], (int) $v['facility_arrival_id']];
+        if ($ids[0] === $ids[1]) throw $invalid();
+        $coords = [];
+        foreach ($ids as $id) {
+            $f = \App\Models\FasilitasTransportasi::query()->where('aktif', true)
+                ->where('id_moda', (int) $main['id_moda'])->where('id_fasilitas', $id)->first();
+            if (!$f || str_starts_with((string) $f->referensi_sumber, 'osm:') ||
+                (in_array($id, [1,160], true) && $f->sumber_data === 'GeoJSON Tim Statistika (Sementara)') ||
+                !is_numeric($f->latitude) || !is_numeric($f->longitude)) throw $invalid();
+            $p = [(float) $f->longitude, (float) $f->latitude];
+            if (!is_finite($p[0]) || !is_finite($p[1]) || abs($p[0]) > 180 || abs($p[1]) > 90) throw $invalid();
+            $coords[] = $p;
+        }
+        $a = [(float) $road['asal']->longitude, (float) $road['asal']->latitude];
+        $b = [(float) $road['tujuan']->longitude, (float) $road['tujuan']->latitude];
+        $km = static function ($x,$y) {
+            $h = sin(deg2rad($y[1]-$x[1])/2)**2 + cos(deg2rad($x[1]))*cos(deg2rad($y[1]))*sin(deg2rad($y[0]-$x[0])/2)**2;
+            return 6371.0088 * 2 * asin(sqrt(max(0,min(1,$h))));
+        };
+        if ($km($a,$coords[0]) > (float) $v['access_radius'] ||
+            $km($coords[1],$b) > (float) $v['access_radius']) throw $invalid();
+        // Only the requested road leg is dispatched. No maritime service is inferred.
+        return $v['access_segment'] === 'first' ? [$a,$coords[0]] : [$coords[1],$b];
     }
 
     private function resolveFerryPort(string $code): array

@@ -223,7 +223,11 @@ class RoutingService
     ): string {
 
         $identity = json_encode([
-            'schema' => 1,
+            // IAS ROUTING QUALITY V2
+
+            'schema' => 2,
+            'avoid_features' => ['ferries'],
+            'extra_info' => ['waytype'],
             'provider' => 'openrouteservice',
             'profile' => 'driving-car',
             'preference' => 'recommended',
@@ -248,6 +252,10 @@ class RoutingService
             && ($result['status'] ?? null) === 'success'
             && ($result['provider'] ?? null) === 'openrouteservice'
             && ($result['profile'] ?? null) === 'driving-car'
+            && ($result['routing_policy'] ?? null) === 'avoid_ferries_v2'
+            && is_array($result['quality'] ?? null)
+            && array_key_exists('ferry_detected', $result['quality'])
+            && $result['quality']['ferry_detected'] !== true
             && ($result['geometry']['type'] ?? null) === 'LineString'
             && is_array($result['geometry']['coordinates'] ?? null)
             && count($result['geometry']['coordinates']) >= 2
@@ -458,6 +466,14 @@ class RoutingService
 
                     'preference' => 'recommended',
 
+                    'options' => [
+                        'avoid_features' => ['ferries'],
+                    ],
+
+                    'extra_info' => [
+                        'waytype',
+                    ],
+
                 ]);
 
         } catch (ConnectionException $exception) {
@@ -545,6 +561,178 @@ class RoutingService
     /**
      * Normalisasi respons provider.
      */
+    private function geographicDistanceMeters(
+        array $origin,
+        array $destination
+    ): float {
+
+        $lat1 = deg2rad((float) $origin[1]);
+        $lat2 = deg2rad((float) $destination[1]);
+
+        $deltaLat = $lat2 - $lat1;
+
+        $deltaLon = deg2rad(
+            (float) $destination[0] -
+            (float) $origin[0]
+        );
+
+        $a = sin($deltaLat / 2) ** 2
+            + cos($lat1)
+            * cos($lat2)
+            * sin($deltaLon / 2) ** 2;
+
+        $a = max(0.0, min(1.0, $a));
+
+        return 6371008.8
+            * 2
+            * asin(sqrt($a));
+    }
+
+    private function evaluateRouteQuality(
+        array $feature,
+        array $origin,
+        array $destination,
+        float $distance
+    ): array {
+
+        $straight = $this->geographicDistanceMeters(
+            $origin,
+            $destination
+        );
+
+        $ratio = $straight > 0
+            ? $distance / $straight
+            : null;
+
+        // Batas screening internal IAS.
+        // Bukan standar resmi kelayakan transportasi.
+
+        $category = match (true) {
+
+            $ratio === null => 'UNKNOWN',
+
+            $ratio < 1 => 'DISTANCE_REVIEW',
+
+            $ratio <= 1.5 => 'LOW',
+
+            $ratio <= 2.5 => 'MODERATE',
+
+            $ratio <= 4 => 'HIGH',
+
+            default => 'VERY_HIGH',
+        };
+
+        $waytype =
+            $feature['properties']['extras']['waytype']
+            ?? [];
+
+        $values = $waytype['values'] ?? [];
+
+        $summary = $waytype['summary'] ?? [];
+
+        $ferryDetected = null;
+
+        $validSegments = 0;
+
+        if (is_array($values)) {
+
+            foreach ($values as $segment) {
+
+                if (
+                    !is_array($segment) ||
+                    !is_numeric($segment[2] ?? null)
+                ) {
+                    continue;
+                }
+
+                $validSegments++;
+
+                if ((float) $segment[2] === 9.0) {
+
+                    $ferryDetected = true;
+
+                    break;
+
+                }
+
+            }
+
+        }
+
+        if (is_array($summary)) {
+
+            foreach ($summary as $item) {
+
+                if (
+                    is_array($item) &&
+                    is_numeric($item['value'] ?? null) &&
+                    (float) $item['value'] === 9.0 &&
+                    (float) ($item['distance'] ?? 0) > 0
+                ) {
+
+                    $ferryDetected = true;
+
+                    break;
+
+                }
+
+            }
+
+        }
+
+        if ($ferryDetected !== true && $validSegments > 0) {
+
+            $ferryDetected = false;
+
+        }
+
+        $reviewRequired =
+            $ferryDetected !== false
+            || in_array(
+                $category,
+                [
+                    'UNKNOWN',
+                    'DISTANCE_REVIEW',
+                    'HIGH',
+                    'VERY_HIGH',
+                ],
+                true
+            );
+
+        return [
+
+            'straight_distance_m' =>
+                round($straight, 2),
+
+            'straight_distance_km' =>
+                round($straight / 1000, 3),
+
+            'detour_ratio' =>
+                $ratio !== null
+                    ? round($ratio, 4)
+                    : null,
+
+            'detour_category' => $category,
+
+            'additional_distance_km' =>
+                round(($distance - $straight) / 1000, 3),
+
+            'ferry_avoidance_requested' => true,
+
+            'waytype_available' => $validSegments > 0,
+
+            'ferry_detected' => $ferryDetected,
+
+            'requires_review' => $reviewRequired,
+
+            'operational_feasibility_verified' => false,
+
+            'screening_version' => 'ias_v1',
+
+        ];
+
+    }
+
     private function normalizeResponse(
         array $payload,
         array $origin,
@@ -628,9 +816,28 @@ class RoutingService
             );
         }
 
+        $quality = $this->evaluateRouteQuality(
+            $feature,
+            $origin,
+            $destination,
+            $distance
+        );
+
+        if ($quality['ferry_detected'] === true) {
+
+            throw new RuntimeException(
+                'Hasil routing masih mengandung segmen feri atau shuttle train. Rute memerlukan evaluasi antarmoda.'
+            );
+
+        }
+
         return [
 
             'status' => 'success',
+
+            'routing_policy' => 'avoid_ferries_v2',
+
+            'quality' => $quality,
 
             'provider' => 'openrouteservice',
 
