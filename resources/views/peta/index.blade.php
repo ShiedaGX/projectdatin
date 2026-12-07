@@ -4883,6 +4883,19 @@
     }
 }
 
+
+.pk-arrow {
+    stroke: #fff;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    opacity: 1;
+}
+
+.pk-arrow.pk-dimmed {
+    opacity: .12;
+}
+
 /* END IAS NATIVE COLLAPSIBLE LEGEND */
 
 </style>
@@ -6141,6 +6154,10 @@
     const land = root.append('g');
     const waterLayer = root.append('g');
     const links = root.append('g');
+    // Panah arah (asal → tujuan) di tengah garis konektivitas.
+    const arrowLayer = root.append('g')
+        .attr('class', 'pk-arrows')
+        .style('pointer-events', 'none');
     const cityLayer = root.append('g');
     const dots = root.append('g');
 
@@ -10104,6 +10121,119 @@
 
     }
 
+    // -----------------------------------------------------
+    // PANAH ARAH GARIS (asal -> tujuan)
+    // -----------------------------------------------------
+
+    function titikPanah(r) {
+
+        const a = byId.get(r.asal);
+        const b = byId.get(r.tujuan);
+
+        if (!a || !b) {
+            return null;
+        }
+
+        const [x1, y1] = projection([a.lon, a.lat]);
+        const [x2, y2] = projection([b.lon, b.lat]);
+
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+
+        const bendModa = { 1: 0.08, 2: 0.24, 3: -0.18, 4: -0.06 };
+        const bend = bendModa[Number(r.id_moda)] ?? 0.18;
+
+        // Titik kontrol sama dengan curvePath().
+        const cx = (x1 + x2) / 2 - dy * bend;
+        const cy = (y1 + y2) / 2 + dx * bend;
+
+        const t = 0.55;
+        const u = 1 - t;
+
+        const x = u * u * x1 + 2 * u * t * cx + t * t * x2;
+        const y = u * u * y1 + 2 * u * t * cy + t * t * y2;
+
+        const tx = 2 * u * (cx - x1) + 2 * t * (x2 - cx);
+        const ty = 2 * u * (cy - y1) + 2 * t * (y2 - cy);
+
+        if (!Number.isFinite(x) || !Number.isFinite(y)) {
+            return null;
+        }
+
+        return {
+            x,
+            y,
+            sudut: Math.atan2(ty, tx) * 180 / Math.PI
+        };
+
+    }
+
+    function sesuaikanPanah() {
+
+        arrowLayer.selectAll('path.pk-arrow')
+            .attr('transform', d =>
+                `translate(${d.x},${d.y}) ` +
+                `rotate(${d.sudut}) ` +
+                `scale(${1 / Math.max(1, currentZoom)})`
+            );
+
+    }
+
+    function gambarPanah(rs, terkait, visualisasi) {
+
+        const dilihat = new Set();
+        const data = [];
+
+        rs.forEach(r => {
+
+            const kunci =
+                `${r.asal}|${r.tujuan}|${r.id_moda}`;
+
+            if (dilihat.has(kunci)) {
+                return;
+            }
+
+            dilihat.add(kunci);
+
+            const p = titikPanah(r);
+
+            if (!p) {
+                return;
+            }
+
+            data.push({
+                kunci,
+                r,
+                ...p
+            });
+
+        });
+
+        const panah = arrowLayer
+            .selectAll('path.pk-arrow')
+            .data(data, d => d.kunci);
+
+        panah.exit().remove();
+
+        panah.enter()
+            .append('path')
+            .attr('class', 'pk-arrow')
+            .attr('d', 'M-8,-6 L8,0 L-8,6 L-4,0 Z');
+
+        arrowLayer.selectAll('path.pk-arrow')
+            .data(data, d => d.kunci)
+            .attr('fill', d =>
+                warnaGarisVisual(d.r, visualisasi.mode)
+            )
+            .classed('pk-dimmed', d =>
+                (selected !== null || selectedWilayah !== null)
+                && !terkait(d.r)
+            );
+
+        sesuaikanPanah();
+
+    }
+
     function curvePath(r) {
 
         const a = byId.get(r.asal);
@@ -11524,6 +11654,8 @@
 
         // -------------------------------------------------
 
+
+        gambarPanah(rs, terkait, visualisasi);
 
         // IAS INTENSITY OVERLAP CONTROL
 
