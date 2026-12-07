@@ -7285,6 +7285,10 @@
 
             currentZoom = e.transform.k;
 
+            // Panah arah (independen & multimoda) ikut menyesuaikan
+            // ukuran setiap kali zoom berubah.
+            try { sesuaikanPanah(); } catch (err) { /* belum siap saat inisialisasi */ }
+
             pkSpatialResizeLabels();
 
             pkResizeFacilityMarkers();
@@ -7298,6 +7302,10 @@
         });
 
     svg.call(zoom);
+
+    zoom.on('end.panah', () => {
+        try { sesuaikanPanah(); } catch (err) { /* belum siap */ }
+    });
 
     // IAS PK ROAD NETWORK AND ROUTING BRIDGE
 
