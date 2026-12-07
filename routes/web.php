@@ -57,7 +57,7 @@ Route::middleware(['auth', AkunAktif::class])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/', fn () => redirect()->route('dashboard'));
+    Route::get('/', fn () => redirect()->route('peta.index'));
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');

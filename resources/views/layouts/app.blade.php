@@ -58,6 +58,32 @@
 
             @if ($pengguna->isSuperAdmin())
 
+            <a href="{{ route('peta.index') }}"
+               class="nav-link {{ request()->routeIs('peta.index') ? 'active' : '' }}">
+
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="7" r="2"/>
+                    <circle cx="17" cy="17" r="2"/>
+                    <path d="M9 8.5c6 0 0 7 6 7M3 19l4-3 5 2 5-6 4-1"/>
+                </svg>
+
+                <span>Peta Konektivitas</span>
+            </a>
+
+            <a href="{{ route('peta.geospasial') }}"
+               class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z"/>
+                    <path d="M9 3v15M15 6v15"/>
+                    <circle cx="15" cy="10" r="2"/>
+                </svg>
+                <span>Peta Jaringan Transportasi</span>
+            </a>
+
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
 
@@ -84,31 +110,9 @@
                 <span>Data Pengajuan</span>
             </a>
 
-            <a href="{{ route('peta.index') }}"
-               class="nav-link {{ request()->routeIs('peta.index') ? 'active' : '' }}">
+            
 
-                <svg viewBox="0 0 24 24" width="20" height="20"
-                     fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="7" cy="7" r="2"/>
-                    <circle cx="17" cy="17" r="2"/>
-                    <path d="M9 8.5c6 0 0 7 6 7M3 19l4-3 5 2 5-6 4-1"/>
-                </svg>
-
-                <span>Peta Konektivitas</span>
-            </a>
-
-            <a href="{{ route('peta.geospasial') }}"
-               class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24" width="20" height="20"
-                     fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z"/>
-                    <path d="M9 3v15M15 6v15"/>
-                    <circle cx="15" cy="10" r="2"/>
-                </svg>
-                <span>Peta Jaringan Transportasi</span>
-            </a>
+            
 
             <a href="{{ route('fasilitas.index') }}"
                    class="nav-link {{ request()->routeIs('fasilitas.*') ? 'active' : '' }}">
@@ -159,6 +163,32 @@
                 </a>
 
             @elseif ($pengguna->isModa())
+
+            <a href="{{ route('peta.index') }}"
+               class="nav-link {{ request()->routeIs('peta.index') ? 'active' : '' }}">
+
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="7" r="2"/>
+                    <circle cx="17" cy="17" r="2"/>
+                    <path d="M9 8.5c6 0 0 7 6 7M3 19l4-3 5 2 5-6 4-1"/>
+                </svg>
+
+                <span>Peta Konektivitas</span>
+            </a>
+
+            <a href="{{ route('peta.geospasial') }}"
+               class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z"/>
+                    <path d="M9 3v15M15 6v15"/>
+                    <circle cx="15" cy="10" r="2"/>
+                </svg>
+                <span>Peta Jaringan Transportasi</span>
+            </a>
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -218,6 +248,12 @@
                 <span>Data Pengajuan</span>
             </a>
 
+            
+
+            
+
+            @elseif ($pengguna->isIntram())
+
             <a href="{{ route('peta.index') }}"
                class="nav-link {{ request()->routeIs('peta.index') ? 'active' : '' }}">
 
@@ -243,8 +279,6 @@
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
             </a>
-
-            @elseif ($pengguna->isIntram())
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -303,6 +337,25 @@
                 <span>Data Pengajuan</span>
             </a>
 
+            
+
+            
+
+            
+            <a href="{{ route('intram.sektor.analisis') }}"
+               class="nav-link {{ request()->routeIs('intram.sektor.*') ? 'active' : '' }}">
+
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16M4 12h16M4 17h10"/>
+                </svg>
+
+                <span>Sektor dan Komoditas</span>
+            </a>
+
+            @elseif ($pengguna->bisa('pemda.unggah'))
+
             <a href="{{ route('peta.index') }}"
                class="nav-link {{ request()->routeIs('peta.index') ? 'active' : '' }}">
 
@@ -328,21 +381,6 @@
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
             </a>
-
-            
-            <a href="{{ route('intram.sektor.analisis') }}"
-               class="nav-link {{ request()->routeIs('intram.sektor.*') ? 'active' : '' }}">
-
-                <svg viewBox="0 0 24 24" width="20" height="20"
-                     fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 7h16M4 12h16M4 17h10"/>
-                </svg>
-
-                <span>Sektor dan Komoditas</span>
-            </a>
-
-            @elseif ($pengguna->bisa('pemda.unggah'))
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -386,6 +424,12 @@
                 <span>Data Pengajuan</span>
             </a>
 
+            
+
+            
+
+            @else
+
             <a href="{{ route('peta.index') }}"
                class="nav-link {{ request()->routeIs('peta.index') ? 'active' : '' }}">
 
@@ -411,8 +455,6 @@
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
             </a>
-
-            @else
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -440,31 +482,9 @@
                 <span>Data Pengajuan</span>
             </a>
 
-            <a href="{{ route('peta.index') }}"
-               class="nav-link {{ request()->routeIs('peta.index') ? 'active' : '' }}">
+            
 
-                <svg viewBox="0 0 24 24" width="20" height="20"
-                     fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="7" cy="7" r="2"/>
-                    <circle cx="17" cy="17" r="2"/>
-                    <path d="M9 8.5c6 0 0 7 6 7M3 19l4-3 5 2 5-6 4-1"/>
-                </svg>
-
-                <span>Peta Konektivitas</span>
-            </a>
-
-            <a href="{{ route('peta.geospasial') }}"
-               class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24" width="20" height="20"
-                     fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z"/>
-                    <path d="M9 3v15M15 6v15"/>
-                    <circle cx="15" cy="10" r="2"/>
-                </svg>
-                <span>Peta Jaringan Transportasi</span>
-            </a>
+            
 
             @endif
 
