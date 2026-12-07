@@ -4573,8 +4573,49 @@
     display: none !important;
 }
 
-.pk-legend.pk-legend-off {
+.pk-legend.pk-legend-off,
+#pk-legend-collapse.pk-legend-off {
     display: none !important;
+}
+
+.pk-filterbar.pk-filterbar-off {
+    display: none !important;
+}
+
+.pk-panel {
+    display: none !important;
+}
+
+.pk-fb-sep {
+    flex: 1 0 100%;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #8b9bb0;
+}
+
+.pk-filterbar .pk-visual-field {
+    flex: 2 1 280px;
+    max-width: 360px;
+}
+
+.pk-filterbar .pk-visual-description {
+    display: block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: #7c8da1;
+}
+
+/* Tanpa bar filter: kartu detail dekat bagian atas */
+.pk-interactive-card {
+    top: 100px;
+    max-height: calc(100% - 125px);
+}
+
+.pk-shell.pk-filter-open .pk-interactive-card {
+    top: 150px;
+    max-height: calc(100% - 175px);
 }
 
 .pk-panel-note {
@@ -4750,11 +4791,6 @@
     margin-top: 8px;
 }
 
-/* Kartu detail simpul di bawah bar filter */
-.pk-interactive-card {
-    top: 150px;
-    max-height: calc(100% - 175px);
-}
 
 /* Garis konektivitas lebih terlihat */
 .pk-line {
@@ -4860,140 +4896,7 @@
 
     {{-- SIDEBAR --}}
 
-    <aside class="pk-panel" id="pk-panel">
-
-        <div class="pk-panel-head">
-
-            <div class="pk-eyebrow">
-                IAS · GEOSPATIAL INTELLIGENCE
-            </div>
-
-            <h2>Peta Kebutuhan Angkutan Bersubsidi</h2>
-
-            <p>
-                @if($monitoringIntram ?? false)
-                    Data <strong>Monitoring Pengajuan Subsidi</strong>
-                @else
-                    @if($monitoringIntram ?? false)
-                    Data <strong>Monitoring Pengajuan Subsidi</strong>
-                @else
-                    Data berstatus <strong>Verifikasi Final</strong>
-                @endif
-                @endif
-                sesuai hak akses akun yang sedang login.
-                Titik menggunakan koordinat kabupaten/kota
-                dalam database IAS.
-            </p>
-
-        </div>
-
-        <div class="pk-panel-body">
-
-            <div class="pk-section-title">
-                Tampilan peta
-            </div>
-
-            @if($monitoringIntram ?? false)
-                <div class="pk-field">
-
-                    <label for="pk-monitoring-mode">
-                        Warna garis
-                    </label>
-
-                    <select id="pk-monitoring-mode">
-                        <option value="moda" selected>Moda transportasi</option>
-                        <option value="status">Status pengajuan</option>
-                    </select>
-
-                </div>
-            @endif
-
-            <div class="pk-field pk-visual-field">
-
-                <label for="pk-visual-mode">
-                    Visualisasi konektivitas
-                </label>
-
-                <select id="pk-visual-mode">
-
-                    <option value="moda">
-                        Berdasarkan moda transportasi
-                    </option>
-
-                    <option value="klasifikasi">
-                        Berdasarkan klasifikasi daerah
-                    </option>
-
-                    <option value="intensitas">
-                        Berdasarkan intensitas hubungan
-                    </option>
-
-                </select>
-
-                <small
-                    class="pk-visual-description"
-                    id="pk-visual-description"
-                    aria-live="polite"
-                >
-                    Warna garis mengikuti moda transportasi.
-                </small>
-
-            </div>
-
-
-            <div class="pk-field">
-
-                <label for="pk-kota">
-                    Label kota pada peta
-                </label>
-
-                <select id="pk-kota">
-                    <option value="otomatis">
-                        Otomatis mengikuti zoom
-                    </option>
-                    <option value="utama">
-                        Hanya kota utama
-                    </option>
-                    <option value="semua">
-                        Semua kota referensi
-                    </option>
-                    <option value="sembunyi">
-                        Sembunyikan label kota
-                    </option>
-                </select>
-
-            </div>
-
-            <div class="pk-field">
-
-                <label for="pk-perairan">
-                    Label perairan pada peta
-                </label>
-
-                <select id="pk-perairan">
-                    <option value="otomatis">
-                        Otomatis mengikuti zoom
-                    </option>
-                    <option value="utama">
-                        Samudra dan laut utama
-                    </option>
-                    <option value="semua">
-                        Semua nama perairan
-                    </option>
-                    <option value="sembunyi">
-                        Sembunyikan label perairan
-                    </option>
-                </select>
-
-            </div>
-
-            <p class="pk-panel-note">
-                Pencarian dan filter konektivitas ada di bar atas peta.
-                Klik titik atau garis pada peta untuk melihat detail simpul.
-            </p>
-
-        </div>
-    </aside>
+    <aside class="pk-panel" id="pk-panel" hidden aria-hidden="true"></aside>
 
     {{-- Sumber data kartu detail simpul (tidak ditampilkan di sidebar). --}}
     <div
@@ -5160,28 +5063,18 @@
 
             <button
                 type="button"
-                id="pk-toggle-sidebar"
+                id="pk-toggle-filter"
                 class="pk-tool-button"
-                title="Tampilkan sidebar"
-                aria-label="Tampilkan sidebar"
-                aria-controls="pk-panel"
+                title="Tampilkan filter"
+                aria-label="Tampilkan filter"
+                aria-controls="pk-filterbar"
                 aria-expanded="false"
             >
-
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="16" rx="2"/>
-                    <path d="M9 4v16"/>
+                    <path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/>
                 </svg>
-
-                <span
-                    class="pk-tool-text"
-                    id="pk-sidebar-text"
-                >
-                    Sidebar
-                </span>
-
+                <span class="pk-tool-text" id="pk-filter-text">Filter</span>
             </button>
-
             <button
                 type="button"
                 id="pk-toggle-legend"
@@ -5227,7 +5120,7 @@
 
 
         {{-- BAR PENCARIAN & FILTER RINGKAS --}}
-        <div class="pk-filterbar" id="pk-filterbar">
+        <div class="pk-filterbar pk-filterbar-off" id="pk-filterbar">
             <div class="pk-fb-main">
                 <div class="pk-field pk-fb-search">
 
@@ -5432,6 +5325,101 @@
                     role="alert"
                     hidden
                 ></small>
+
+            </div>
+            
+                <div class="pk-fb-sep">Tampilan peta</div>
+                @if($monitoringIntram ?? false)
+                <div class="pk-field">
+
+                    <label for="pk-monitoring-mode">
+                        Warna garis
+                    </label>
+
+                    <select id="pk-monitoring-mode">
+                        <option value="moda" selected>Moda transportasi</option>
+                        <option value="status">Status pengajuan</option>
+                    </select>
+
+                </div>
+            @endif
+
+            <div class="pk-field pk-visual-field">
+
+                <label for="pk-visual-mode">
+                    Visualisasi konektivitas
+                </label>
+
+                <select id="pk-visual-mode">
+
+                    <option value="moda">
+                        Berdasarkan moda transportasi
+                    </option>
+
+                    <option value="klasifikasi">
+                        Berdasarkan klasifikasi daerah
+                    </option>
+
+                    <option value="intensitas">
+                        Berdasarkan intensitas hubungan
+                    </option>
+
+                </select>
+
+                <small
+                    class="pk-visual-description"
+                    id="pk-visual-description"
+                    aria-live="polite"
+                >
+                    Warna garis mengikuti moda transportasi.
+                </small>
+
+            </div>
+
+
+            <div class="pk-field">
+
+                <label for="pk-kota">
+                    Label kota pada peta
+                </label>
+
+                <select id="pk-kota">
+                    <option value="otomatis">
+                        Otomatis mengikuti zoom
+                    </option>
+                    <option value="utama">
+                        Hanya kota utama
+                    </option>
+                    <option value="semua">
+                        Semua kota referensi
+                    </option>
+                    <option value="sembunyi">
+                        Sembunyikan label kota
+                    </option>
+                </select>
+
+            </div>
+
+            <div class="pk-field">
+
+                <label for="pk-perairan">
+                    Label perairan pada peta
+                </label>
+
+                <select id="pk-perairan">
+                    <option value="otomatis">
+                        Otomatis mengikuti zoom
+                    </option>
+                    <option value="utama">
+                        Samudra dan laut utama
+                    </option>
+                    <option value="semua">
+                        Semua nama perairan
+                    </option>
+                    <option value="sembunyi">
+                        Sembunyikan label perairan
+                    </option>
+                </select>
 
             </div>
             </div>
@@ -6291,7 +6279,6 @@
     const shell = select('pk-shell');
     const panel = select('pk-panel');
     const fullscreenButton = select('pk-fullscreen');
-    const sidebarButton = select('pk-toggle-sidebar');
 
     let fullscreenAktif = false;
     let sidebarSebelumFullscreen = false;
@@ -6336,30 +6323,10 @@
 
     }
 
-    function aturSidebar(sembunyi) {
+    function aturSidebar() {
 
-        shell.classList.toggle(
-            'pk-sidebar-hidden',
-            sembunyi
-        );
-
-        sidebarButton.setAttribute(
-            'aria-expanded',
-            String(!sembunyi)
-        );
-
-        const teks = sembunyi
-            ? 'Sidebar'
-            : 'Tutup sidebar';
-
-        select('pk-sidebar-text').textContent = teks;
-
-        sidebarButton.title = teks;
-
-        sidebarButton.setAttribute(
-            'aria-label',
-            teks
-        );
+        // Sidebar sudah dihapus; pengaturan ada di bar filter atas.
+        shell.classList.add('pk-sidebar-hidden');
 
         jadwalkanRender();
 
@@ -6506,16 +6473,6 @@
         toggleFullscreen
     );
 
-    sidebarButton.addEventListener('click', () => {
-
-        const tersembunyi = shell.classList.contains(
-            'pk-sidebar-hidden'
-        );
-
-        aturSidebar(!tersembunyi);
-
-    });
-
     // Legenda: tersembunyi saat peta dibuka, ditampilkan lewat tombol.
     const legendButton = select('pk-toggle-legend');
     const legendBox = select('pk-legend-collapse');
@@ -6540,6 +6497,29 @@
 
     legendButton.addEventListener('click', () => {
         aturLegenda(legendBox.classList.contains('pk-legend-off'));
+    });
+
+    // Bar filter: tersembunyi saat peta dibuka, tampil lewat tombol Filter.
+    const filterButton = select('pk-toggle-filter');
+    const filterBar = select('pk-filterbar');
+
+    function aturFilter(tampil) {
+
+        filterBar.classList.toggle('pk-filterbar-off', !tampil);
+        shell.classList.toggle('pk-filter-open', tampil);
+
+        filterButton.setAttribute('aria-expanded', String(tampil));
+
+        const teks = tampil ? 'Tutup filter' : 'Filter';
+
+        select('pk-filter-text').textContent = teks;
+        filterButton.title = teks;
+        filterButton.setAttribute('aria-label', teks);
+
+    }
+
+    filterButton.addEventListener('click', () => {
+        aturFilter(filterBar.classList.contains('pk-filterbar-off'));
     });
 
     // Filter lainnya (status, jarak, periode) pada bar atas.
