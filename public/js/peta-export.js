@@ -124,7 +124,8 @@
         );
     }
 
-    async function exportXlsx(data, config) {
+    // IAS V71A: shared authorized export request; no routing request.
+    async function requestReport(data, config, formatLaporan) {
         const ids = [...new Set(
             data.routes.map(r => Number(r.id_hubungan))
         )];
@@ -149,17 +150,20 @@
             },
             body: JSON.stringify({
                 ids,
+                format_laporan: formatLaporan,
+                ...(formatLaporan === 'pdf' ? {peta_jpeg: data.petaJpeg} : {}),
                 sektor: data.sektor || null,
                 komoditas: data.komoditas || null,
                 periode_awal: data.periode?.awal || null,
                 periode_akhir: data.periode?.akhir || null,
                 mode: data.mode,
-                keterangan_filter: data.filterText.slice(0, 2000)
+                keterangan_filter: data.filterText.slice(0, 2000),
+                analisis_perjalanan: data.analisisPerjalanan || []
             })
         });
 
         if (!response.ok) {
-            let message = 'Ekspor Excel gagal (' + response.status + ').';
+            let message = 'Ekspor laporan gagal (' + response.status + ').';
 
             try {
                 const error = await response.json();
@@ -169,6 +173,11 @@
             throw new Error(message);
         }
 
+        return response;
+    }
+
+    async function exportXlsx(data, config) {
+        const response = await requestReport(data, config, 'xlsx');
         const type = response.headers.get('content-type') || '';
 
         if (!type.includes('spreadsheetml.sheet')) {
@@ -548,7 +557,7 @@
         ctx.font = '13px Arial';
 
         ctx.fillText(
-            'INTRAM | ' + data.exportedAt,
+            'IAS | ' + data.exportedAt,
             20,
             55
         );
@@ -610,7 +619,7 @@
         ctx.font = '11px Arial';
 
         ctx.fillText(
-            'Sumber: IAS - Data pengajuan berstatus Verifikasi Final',
+            'Sumber: IAS - Data sesuai cakupan akun dan filter aktif',
             20,
             height - 13
         );
@@ -732,242 +741,91 @@
         };
     }
 
-    async function exportPdf(data, popup) {
-        if (!popup || popup.closed) {
-            throw new Error(
-                'Popup diblokir browser. Izinkan popup untuk IAS.'
-            );
+    // Render the same row sections as Excel, without re-aggregating commodity data.
+    function printReportSections(report) {
+        if (!Array.isArray(report.rows) || !Array.isArray(report.bold)) {
+            throw new Error('Respons laporan cetak tidak valid.');
         }
-
-        const canvas = await buatCanvasPeta(data);
-        const image = canvas.toDataURL('image/png');
-
-        if (popup.closed) {
-            throw new Error('Jendela cetak ditutup.');
-        }
-
-        const commodities = buatKomoditasUnik(data);
-
-        const stats = [
-            ['Hubungan konektivitas', data.routes.length],
-            ['Daerah asal', data.stats.asal],
-            ['Daerah tujuan', data.stats.tujuan],
-            ['Provinsi asal', data.stats.provinsi],
-            ['Laporan unik', data.stats.laporan],
-            ['Moda', data.stats.moda]
-        ];
-
-        const html = `<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<title>IAS - Laporan Konektivitas Regional</title>
-<style>
-@page { size: A4 landscape; margin: 12mm; }
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    color: #18324f;
-    background: #fff;
-    font: 12px/1.5 Arial, sans-serif;
-}
-h1 { font-size: 24px; margin: 0 0 5px; }
-h2 {
-    font-size: 15px;
-    margin: 20px 0 10px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid #dce5ee;
-    break-after: avoid;
-}
-p { margin: 5px 0; }
-.meta {
-    color: #64748b;
-    font-size: 11px;
-    overflow-wrap: anywhere;
-}
-.header {
-    padding-bottom: 12px;
-    border-bottom: 3px solid #087f83;
-}
-.stats {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    margin: 16px 0;
-}
-.stat {
-    border: 1px solid #dce5ee;
-    border-radius: 7px;
-    padding: 10px;
-}
-.stat strong {
-    display: block;
-    font-size: 21px;
-    color: #087f83;
-}
-.stat span { color: #64748b; font-size: 10px; }
-.map {
-    display: block;
-    width: 100%;
-    max-height: 138mm;
-    object-fit: contain;
-    border: 1px solid #dce5ee;
-}
-.map-page { break-after: page; }
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 12px;
-    font-size: 10px;
-}
-th, td {
-    padding: 7px 8px;
-    border: 1px solid #dce5ee;
-    text-align: left;
-    overflow-wrap: anywhere;
-}
-th { background: #eaf1f5; color: #18324f; }
-tr { break-inside: avoid; }
-thead { display: table-header-group; }
-.note {
-    font-size: 10px;
-    color: #64748b;
-    margin-top: 12px;
-}
-.actions {
-    padding: 12px;
-    background: #eef4f7;
-    text-align: right;
-}
-.actions button {
-    border: 0;
-    padding: 10px 15px;
-    background: #087f83;
-    color: #fff;
-    border-radius: 5px;
-    cursor: pointer;
-}
-@media print {
-    .actions { display: none; }
-    body {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
+        const bold = new Set(report.bold);
+        const out = [];
+        // IAS V71A1: compact print layout; preserve all authorized data.
+        let header = null, rows = [], metadata = [];
+        const columnWeight = value => {
+            const label = String(value).toLowerCase();
+            if (/^no\.?$|^urutan$|^peringkat$/.test(label)) return 0.65;
+            if (/^no analisis$|^moda$|^sisi$/.test(label)) return 1;
+            if (/catatan|keterangan|hasil pemeriksaan/.test(label)) return 2.6;
+            if (/daerah|fasilitas|komoditas|sektor|wilayah|sumber/.test(label)) return 1.65;
+            if (/jarak|jumlah|durasi|radius|id |satuan/.test(label)) return 1.2;
+            return 1.4;
+        };
+        const columns = labels => {
+            const weights = labels.map(columnWeight);
+            const total = weights.reduce((a,b) => a+b, 0);
+            return '<colgroup>' + weights.map(w => '<col style="width:' + (100*w/total).toFixed(3) + '%">').join('') + '</colgroup>';
+        };
+        const td = (value, label) => {
+            const numeric = typeof value === 'number' || /^(nomor laporan|tanggal pengajuan)$/i.test(String(label));
+            return '<td' + (numeric ? ' class="report-nowrap"' : '') + '>' + esc(cell(value)) + '</td>';
+        };
+        const cell = v => typeof v === 'number'
+            ? new Intl.NumberFormat('id-ID', {maximumFractionDigits: 3}).format(v)
+            : String(v ?? '');
+        const flush = () => {
+            if (metadata.length) {
+                out.push('<table class="report-meta"><tbody>' + metadata.map(r =>
+                    '<tr><th>' + esc(cell(r[0])) + '</th><td>' + esc(cell(r[1])) + '</td></tr>'
+                ).join('') + '</tbody></table>');
+            }
+            if (header) {
+                if (header.includes('Hasil pemeriksaan dan alternatif')) {
+                    // Long narrative references are much more readable as full-width blocks.
+                    rows.forEach(r => {
+                        if (r.length === 1) { out.push('<p class="note">' + esc(cell(r[0])) + '</p>'); return; }
+                        out.push('<div class="reference-entry"><h3>' + esc(cell(r[6])) + '</h3><p class="meta">' +
+                            esc([r[1], r[2] + ' → ' + r[3], r[4] + ' → ' + r[5]].join(' | ')) +
+                            '</p><p>' + esc(cell(r[7])) + '</p></div>');
+                    });
+                } else {
+                    out.push('<table class="report-data">' + columns(header) + '<thead><tr>' + header.map(v => '<th>' + esc(cell(v)) + '</th>').join('') +
+                        '</tr></thead><tbody>' + rows.map(r => r.length === 1
+                            ? '<tr><td colspan="' + header.length + '">' + esc(cell(r[0])) + '</td></tr>'
+                            : '<tr>' + header.map((label,i) => td(r[i], label)).join('') + '</tr>'
+                        ).join('') + '</tbody></table>');
+                }
+            }
+            header = null; rows = []; metadata = [];
+        };
+        report.rows.forEach((r,i) => {
+            if (!Array.isArray(r)) throw new Error('Baris laporan tidak valid.');
+            if (!r.length) { flush(); return; }
+            if (bold.has(i) && r.length === 1) { flush(); out.push('<h2>' + esc(cell(r[0])) + '</h2>'); return; }
+            if (bold.has(i)) { flush(); header = r; return; }
+            if (header) rows.push(r);
+            else if (r.length === 2) metadata.push(r);
+            else { flush(); out.push('<p class="note">' + esc(r.map(cell).join(' | ')) + '</p>'); }
+        });
+        flush();
+        return out.join('');
     }
-}
-@media screen {
-    body { max-width: 1200px; margin: 20px auto; padding: 20px; }
-}
-</style>
-</head>
-<body>
-<div class="actions">
-    <button id="ias-print">Cetak / Simpan PDF</button>
-</div>
 
-<section class="map-page">
-    <div class="header">
-        <h1>Laporan Analisis Konektivitas Regional</h1>
-        <p>IAS - INTRAM</p>
-        <p class="meta">${esc(data.exportedAt)}</p>
-        <p class="meta">${esc(data.filterText)}</p>
-    </div>
-
-    <div class="stats">
-        ${stats.map(([label, value]) => `
-            <div class="stat">
-                <strong>${format.format(value)}</strong>
-                <span>${esc(label)}</span>
-            </div>
-        `).join('')}
-    </div>
-
-    <img class="map" id="ias-print-map"
-        src="${image}"
-        alt="Peta konektivitas regional">
-
-    <p class="note">
-        Statistik mencakup seluruh hubungan sesuai filter utama.
-        Gambar mengikuti posisi dan zoom peta saat ekspor.
-    </p>
-</section>
-
-<section>
-    <h2>Top 5 Daerah Asal</h2>
-    ${rankingHtml(data.topAsal)}
-
-    <h2>Top 5 Daerah Tujuan</h2>
-    ${rankingHtml(data.topTujuan)}
-
-    <h2>Akumulasi Komoditas per Satuan</h2>
-
-    ${tabelHtml(
-        ['No.', 'Komoditas', 'Satuan', 'Total'],
-        commodities.totals.map((k, i) => [
-            i + 1,
-            k.nama,
-            k.satuan,
-            format.format(k.total)
-        ])
-    )}
-
-    <p class="note">
-        ${format.format(commodities.entries)} rincian komoditas unik.
-        ${format.format(commodities.missing)} rincian tanpa jumlah
-        atau satuan valid tidak dijumlahkan.
-        Komoditas multimoda dihitung satu kali per entri.
-    </p>
-
-    <h2>Rincian Hubungan Konektivitas</h2>
-
-    ${tabelHtml(
-        [
-            'No.',
-            'Laporan',
-            'Tanggal',
-            'Asal',
-            'Tujuan',
-            'Moda',
-            'Klasifikasi',
-            'Jarak (km)'
-        ],
-        data.routes.map((r, i) => [
-            i + 1,
-            r.laporan,
-            r.tanggal_pengajuan || '-',
-            r.asal_nama,
-            r.tujuan_nama,
-            r.moda,
-            r.klasifikasi,
-            r.jarak
-        ])
-    )}
-
-    <p class="note">
-        Sumber: IAS. Data pengajuan berstatus Verifikasi Final.
-        Garis konektivitas merupakan representasi kebutuhan,
-        bukan lintasan transportasi aktual.
-    </p>
-</section>
-</body>
-</html>`;
-
-        popup.document.open();
-        popup.document.write(html);
-        popup.document.close();
-
-        popup.document.getElementById('ias-print')
-            .addEventListener('click', () => popup.print());
-
-        const img = popup.document.getElementById('ias-print-map');
-
-        if (img && img.decode) {
-            try {
-                await img.decode();
-            } catch (_) {}
+    // IAS V71A2: direct PDF download, independent of browser printer.
+    async function exportPdf(data, config) {
+        const source = await buatCanvasPeta(data);
+        const scale = Math.min(1, 1800 / Math.max(source.width, source.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.floor(source.width * scale));
+        canvas.height = Math.max(1, Math.floor(source.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        data.petaJpeg = canvas.toDataURL('image/jpeg', 0.85);
+        const response = await requestReport(data, config, 'pdf');
+        if (!(response.headers.get('content-type') || '').includes('application/pdf')) {
+            throw new Error('Respons PDF tidak valid. Periksa sesi login.');
         }
-
-        popup.focus();
-        popup.print();
+        download(await response.blob(), 'IAS-Konektivitas-' + timestamp() + '.pdf');
     }
 
     // ==========================================
@@ -1037,19 +895,6 @@ thead { display: table-header-group; }
 
             close();
 
-            let popup = null;
-
-            if (type === 'pdf') {
-                popup = window.open('', '_blank');
-
-                if (popup) {
-                    popup.opener = null;
-                    popup.document.title = 'Menyiapkan laporan IAS';
-                    popup.document.body.textContent =
-                        'Menyiapkan laporan konektivitas...';
-                }
-            }
-
             busy = true;
             trigger.disabled = true;
 
@@ -1069,7 +914,7 @@ thead { display: table-header-group; }
                 } else if (type === 'png') {
                     await exportPng(data);
                 } else if (type === 'pdf') {
-                    await exportPdf(data, popup);
+                    await exportPdf(data, config);
                 } else {
                     throw new Error('Format ekspor tidak dikenal.');
                 }
@@ -1077,10 +922,6 @@ thead { display: table-header-group; }
                 message('');
 
             } catch (error) {
-                if (popup && !popup.closed) {
-                    popup.close();
-                }
-
                 console.error('[IAS] Ekspor:', error);
 
                 message(

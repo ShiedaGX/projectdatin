@@ -1,0 +1,1152 @@
+{
+  "year": 2026,
+  "source": "KP-DJPL 615 Tahun 2025",
+  "service": "REDE_TRANSPORT",
+  "matching": "indicative",
+  "routes": [
+    {
+      "code": "TRD-1",
+      "variant": null,
+      "page": 6,
+      "base": "Tg. Balai Karimun",
+      "ship": "KM Gandha Nusantara 07",
+      "stops": [
+        {
+          "nama": "Tg. Balai Karimun",
+          "facility": {
+            "id": 488,
+            "nama": "Tanjung Balai Karimun",
+            "kab": 149,
+            "lat": 0.988431,
+            "lon": 103.4364,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kapal",
+          "facility": null
+        },
+        {
+          "nama": "Tg. Balai Karimun",
+          "facility": {
+            "id": 488,
+            "nama": "Tanjung Balai Karimun",
+            "kab": 149,
+            "lat": 0.988431,
+            "lon": 103.4364,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        2.0,
+        2.0
+      ],
+      "total_nm": 4.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-2",
+      "variant": null,
+      "page": 6,
+      "base": "Tg. Balai Karimun",
+      "ship": "KM Gandha Nusantara 08",
+      "stops": [
+        {
+          "nama": "Tg. Balai Karimun",
+          "facility": {
+            "id": 488,
+            "nama": "Tanjung Balai Karimun",
+            "kab": 149,
+            "lat": 0.988431,
+            "lon": 103.4364,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kapal",
+          "facility": null
+        },
+        {
+          "nama": "Tg. Balai Karimun",
+          "facility": {
+            "id": 488,
+            "nama": "Tanjung Balai Karimun",
+            "kab": 149,
+            "lat": 0.988431,
+            "lon": 103.4364,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        2.0,
+        2.0
+      ],
+      "total_nm": 4.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-3",
+      "variant": "A",
+      "page": 6,
+      "base": "Fakfak",
+      "ship": "KM Gandha Nusantara 04",
+      "stops": [
+        {
+          "nama": "Fakfak",
+          "facility": {
+            "id": 973,
+            "nama": "Fak-fak",
+            "kab": 483,
+            "lat": -2.9326782,
+            "lon": 132.3096314,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Weri",
+          "facility": null
+        },
+        {
+          "nama": "Antalisa",
+          "facility": null
+        },
+        {
+          "nama": "Mas",
+          "facility": null
+        },
+        {
+          "nama": "Malakuli",
+          "facility": null
+        },
+        {
+          "nama": "Mas",
+          "facility": null
+        },
+        {
+          "nama": "Antalisa",
+          "facility": null
+        },
+        {
+          "nama": "Weri",
+          "facility": null
+        },
+        {
+          "nama": "Fakfak",
+          "facility": {
+            "id": 973,
+            "nama": "Fak-fak",
+            "kab": 483,
+            "lat": -2.9326782,
+            "lon": 132.3096314,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        31.0,
+        8.0,
+        3.0,
+        18.0,
+        18.0,
+        3.0,
+        8.0,
+        31.0
+      ],
+      "total_nm": 120.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-3",
+      "variant": "B",
+      "page": 6,
+      "base": "Fakfak",
+      "ship": "KM Gandha Nusantara 04",
+      "stops": [
+        {
+          "nama": "Fakfak",
+          "facility": {
+            "id": 973,
+            "nama": "Fak-fak",
+            "kab": 483,
+            "lat": -2.9326782,
+            "lon": 132.3096314,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tuberseram",
+          "facility": null
+        },
+        {
+          "nama": "Wayob",
+          "facility": null
+        },
+        {
+          "nama": "Tuberseram",
+          "facility": null
+        },
+        {
+          "nama": "Fakfak",
+          "facility": {
+            "id": 973,
+            "nama": "Fak-fak",
+            "kab": 483,
+            "lat": -2.9326782,
+            "lon": 132.3096314,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1.0,
+        3.0,
+        3.0,
+        1.0
+      ],
+      "total_nm": 8.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-4",
+      "variant": null,
+      "page": 6,
+      "base": "Kupang",
+      "ship": "KM Gandha Nusantara 10",
+      "stops": [
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Sulamu",
+          "facility": null
+        },
+        {
+          "nama": "P. Kera",
+          "facility": null
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "P. Kera",
+          "facility": null
+        },
+        {
+          "nama": "Sulamu",
+          "facility": null
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        8.0,
+        4.0,
+        6.0,
+        6.0,
+        4.0,
+        8.0
+      ],
+      "total_nm": 36.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-5",
+      "variant": null,
+      "page": 6,
+      "base": "Banggai",
+      "ship": "KM Gandha Nusantara 16",
+      "stops": [
+        {
+          "nama": "Banggai",
+          "facility": {
+            "id": 769,
+            "nama": "Banggai",
+            "kab": 392,
+            "lat": -1.5895996,
+            "lon": 123.4993897,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Paisulamo",
+          "facility": null
+        },
+        {
+          "nama": "Dungkean",
+          "facility": null
+        },
+        {
+          "nama": "Paisulamo",
+          "facility": null
+        },
+        {
+          "nama": "Banggai",
+          "facility": {
+            "id": 769,
+            "nama": "Banggai",
+            "kab": 392,
+            "lat": -1.5895996,
+            "lon": 123.4993897,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        12.0,
+        18.0,
+        18.0,
+        12.0
+      ],
+      "total_nm": 60.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-6",
+      "variant": null,
+      "page": 7,
+      "base": "Waisai",
+      "ship": "KM Gandha Nusantara 11",
+      "stops": [
+        {
+          "nama": "Waisai",
+          "facility": {
+            "id": 983,
+            "nama": "Waisai",
+            "kab": 511,
+            "lat": -0.4335938,
+            "lon": 130.8040161,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kampung Arborek",
+          "facility": null
+        },
+        {
+          "nama": "Pam",
+          "facility": null
+        },
+        {
+          "nama": "Kampung Arborek",
+          "facility": null
+        },
+        {
+          "nama": "Waisai",
+          "facility": {
+            "id": 983,
+            "nama": "Waisai",
+            "kab": 511,
+            "lat": -0.4335938,
+            "lon": 130.8040161,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        30.0,
+        15.0,
+        15.0,
+        30.0
+      ],
+      "total_nm": 90.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-7",
+      "variant": "A",
+      "page": 7,
+      "base": "Desa Sadai",
+      "ship": "KM Gandha Nusantara 09",
+      "stops": [
+        {
+          "nama": "Desa Sadai",
+          "facility": {
+            "id": 538,
+            "nama": "Sadai",
+            "kab": 143,
+            "lat": -3.00525,
+            "lon": 106.738,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Desa Penutuk",
+          "facility": null
+        },
+        {
+          "nama": "Desa Sadai",
+          "facility": {
+            "id": 538,
+            "nama": "Sadai",
+            "kab": 143,
+            "lat": -3.00525,
+            "lon": 106.738,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        2.0,
+        2.0
+      ],
+      "total_nm": 4.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-7",
+      "variant": "B",
+      "page": 7,
+      "base": "Desa Sadai",
+      "ship": "KM Gandha Nusantara 09",
+      "stops": [
+        {
+          "nama": "Desa Sadai",
+          "facility": {
+            "id": 538,
+            "nama": "Sadai",
+            "kab": 143,
+            "lat": -3.00525,
+            "lon": 106.738,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Pulau Celagen",
+          "facility": null
+        },
+        {
+          "nama": "Desa Pongok",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Celagen",
+          "facility": null
+        },
+        {
+          "nama": "Desa Sadai",
+          "facility": {
+            "id": 538,
+            "nama": "Sadai",
+            "kab": 143,
+            "lat": -3.00525,
+            "lon": 106.738,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        29.0,
+        1.0,
+        1.0,
+        29.0
+      ],
+      "total_nm": 60.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-8",
+      "variant": null,
+      "page": 7,
+      "base": "Tarakan",
+      "ship": "KM Gandha Nusantara 05",
+      "stops": [
+        {
+          "nama": "Tarakan",
+          "facility": {
+            "id": 700,
+            "nama": "Tarakan/ Malundung",
+            "kab": 370,
+            "lat": 3.2833862,
+            "lon": 117.5960083,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Ancam",
+          "facility": null
+        },
+        {
+          "nama": "Tarakan",
+          "facility": {
+            "id": 700,
+            "nama": "Tarakan/ Malundung",
+            "kab": 370,
+            "lat": 3.2833862,
+            "lon": 117.5960083,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        25.0,
+        25.0
+      ],
+      "total_nm": 50.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-9",
+      "variant": "A",
+      "page": 7,
+      "base": "Maccini Baji",
+      "ship": "KM Gandha Nusantara 03",
+      "stops": [
+        {
+          "nama": "Maccini Baji",
+          "facility": {
+            "id": 825,
+            "nama": "Maccini Baji",
+            "kab": 400,
+            "lat": -4.9317017,
+            "lon": 119.515625,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Pulau Karangrang",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Sanane",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Bonto Sua",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Sanane",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Karangrang",
+          "facility": null
+        },
+        {
+          "nama": "Maccini Baji",
+          "facility": {
+            "id": 825,
+            "nama": "Maccini Baji",
+            "kab": 400,
+            "lat": -4.9317017,
+            "lon": 119.515625,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        8.5,
+        7.0,
+        2.3,
+        2.3,
+        7.0,
+        8.5
+      ],
+      "total_nm": 35.6,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-9",
+      "variant": "B",
+      "page": 7,
+      "base": "Maccini Baji",
+      "ship": "KM Gandha Nusantara 03",
+      "stops": [
+        {
+          "nama": "Maccini Baji",
+          "facility": {
+            "id": 825,
+            "nama": "Maccini Baji",
+            "kab": 400,
+            "lat": -4.9317017,
+            "lon": 119.515625,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Pulau Samatellu Lompo",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Gondong Bali",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Papadangan",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Kapoposang",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Papadangan",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Gondong Bali",
+          "facility": null
+        },
+        {
+          "nama": "Pulau Samatellu Lompo",
+          "facility": null
+        },
+        {
+          "nama": "Maccini Baji",
+          "facility": {
+            "id": 825,
+            "nama": "Maccini Baji",
+            "kab": 400,
+            "lat": -4.9317017,
+            "lon": 119.515625,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        11.0,
+        17.0,
+        6.0,
+        2.5,
+        2.5,
+        6.0,
+        17.0,
+        11.0
+      ],
+      "total_nm": 73.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-10",
+      "variant": null,
+      "page": 7,
+      "base": "Lewoleba",
+      "ship": "KM Gandha Nusantara 14",
+      "stops": [
+        {
+          "nama": "Lewoleba",
+          "facility": {
+            "id": 645,
+            "nama": "Lewoleba",
+            "kab": 305,
+            "lat": -8.3703003,
+            "lon": 123.4046021,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Deri",
+          "facility": null
+        },
+        {
+          "nama": "Lewoleba",
+          "facility": {
+            "id": 645,
+            "nama": "Lewoleba",
+            "kab": 305,
+            "lat": -8.3703003,
+            "lon": 123.4046021,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        7.0,
+        7.0
+      ],
+      "total_nm": 14.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-11",
+      "variant": null,
+      "page": 8,
+      "base": "Pelabuhan L. Say Maumere",
+      "ship": "KM Gandha Nusantara 12",
+      "stops": [
+        {
+          "nama": "Pelabuhan L. Say Maumere",
+          "facility": {
+            "id": 662,
+            "nama": "Maumere/ Lorens Say",
+            "kab": 299,
+            "lat": -8.6142651,
+            "lon": 122.2186682,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kojadoi",
+          "facility": null
+        },
+        {
+          "nama": "Parumaan",
+          "facility": null
+        },
+        {
+          "nama": "Kojadoi",
+          "facility": null
+        },
+        {
+          "nama": "Pelabuhan L. Say Maumere",
+          "facility": {
+            "id": 662,
+            "nama": "Maumere/ Lorens Say",
+            "kab": 299,
+            "lat": -8.6142651,
+            "lon": 122.2186682,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        18.5,
+        4.5,
+        4.5,
+        18.5
+      ],
+      "total_nm": 46.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-12",
+      "variant": null,
+      "page": 8,
+      "base": "Labuan Bajo",
+      "ship": "KM Gandha Nusantara 20",
+      "stops": [
+        {
+          "nama": "Labuan Bajo",
+          "facility": {
+            "id": 649,
+            "nama": "Labuan Bajo",
+            "kab": 307,
+            "lat": -8.4942017,
+            "lon": 119.8760376,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Rinca",
+          "facility": null
+        },
+        {
+          "nama": "Labuan Bajo",
+          "facility": {
+            "id": 649,
+            "nama": "Labuan Bajo",
+            "kab": 307,
+            "lat": -8.4942017,
+            "lon": 119.8760376,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Rinca",
+          "facility": null
+        },
+        {
+          "nama": "Labuan Bajo",
+          "facility": {
+            "id": 649,
+            "nama": "Labuan Bajo",
+            "kab": 307,
+            "lat": -8.4942017,
+            "lon": 119.8760376,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        9.0,
+        9.0,
+        9.0,
+        9.0
+      ],
+      "total_nm": 36.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-13",
+      "variant": null,
+      "page": 8,
+      "base": "Raha",
+      "ship": "KM Gandha Nusantara 19",
+      "stops": [
+        {
+          "nama": "Raha",
+          "facility": {
+            "id": 815,
+            "nama": "Raha",
+            "kab": 425,
+            "lat": -4.8414917,
+            "lon": 122.7313843,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Malingano",
+          "facility": null
+        },
+        {
+          "nama": "Raha",
+          "facility": {
+            "id": 815,
+            "nama": "Raha",
+            "kab": 425,
+            "lat": -4.8414917,
+            "lon": 122.7313843,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        11.0,
+        11.0
+      ],
+      "total_nm": 22.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-15",
+      "variant": null,
+      "page": 8,
+      "base": "Sorong",
+      "ship": "KM Gandha Nusantara 15",
+      "stops": [
+        {
+          "nama": "Sorong",
+          "facility": {
+            "id": 984,
+            "nama": "Sorong",
+            "kab": 514,
+            "lat": -0.8775635,
+            "lon": 131.244812,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "P. Raam",
+          "facility": null
+        },
+        {
+          "nama": "P. Soop",
+          "facility": null
+        },
+        {
+          "nama": "P. Yefman",
+          "facility": null
+        },
+        {
+          "nama": "P. Soop",
+          "facility": null
+        },
+        {
+          "nama": "P. Raam",
+          "facility": null
+        },
+        {
+          "nama": "Sorong",
+          "facility": {
+            "id": 984,
+            "nama": "Sorong",
+            "kab": 514,
+            "lat": -0.8775635,
+            "lon": 131.244812,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        4.0,
+        6.0,
+        5.0,
+        5.0,
+        6.0,
+        4.0
+      ],
+      "total_nm": 30.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-17",
+      "variant": null,
+      "page": 8,
+      "base": "Pelabuhan Manado",
+      "ship": "KM Gandha Nusantara 18",
+      "stops": [
+        {
+          "nama": "Pelabuhan Manado",
+          "facility": {
+            "id": 750,
+            "nama": "Manado",
+            "kab": 382,
+            "lat": 1.4957886,
+            "lon": 124.8403931,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bunaken",
+          "facility": null
+        },
+        {
+          "nama": "Pelabuhan Manado",
+          "facility": {
+            "id": 750,
+            "nama": "Manado",
+            "kab": 382,
+            "lat": 1.4957886,
+            "lon": 124.8403931,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        10.0,
+        10.0
+      ],
+      "total_nm": 20.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-18",
+      "variant": null,
+      "page": 8,
+      "base": "Daruba",
+      "ship": "KM Gandha Nusantara 06",
+      "stops": [
+        {
+          "nama": "Daruba",
+          "facility": {
+            "id": 899,
+            "nama": "Daruba",
+            "kab": 469,
+            "lat": 2.0496807,
+            "lon": 128.2891856,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Posiposi",
+          "facility": null
+        },
+        {
+          "nama": "Daruba",
+          "facility": {
+            "id": 899,
+            "nama": "Daruba",
+            "kab": 469,
+            "lat": 2.0496807,
+            "lon": 128.2891856,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        16.0,
+        16.0
+      ],
+      "total_nm": 32.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-19",
+      "variant": null,
+      "page": 8,
+      "base": "Likupang",
+      "ship": "KM Gandha Nusantara 13",
+      "stops": [
+        {
+          "nama": "Likupang",
+          "facility": {
+            "id": 752,
+            "nama": "Likupang",
+            "kab": 376,
+            "lat": 1.6744385,
+            "lon": 125.0612183,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Lihaga",
+          "facility": null
+        },
+        {
+          "nama": "Likupang",
+          "facility": {
+            "id": 752,
+            "nama": "Likupang",
+            "kab": 376,
+            "lat": 1.6744385,
+            "lon": 125.0612183,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        4.6,
+        4.6
+      ],
+      "total_nm": 9.2,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-20",
+      "variant": "A",
+      "page": 8,
+      "base": "Soasio Tidore",
+      "ship": "KM Gandha Nusantara 17",
+      "stops": [
+        {
+          "nama": "Soasio Tidore",
+          "facility": {
+            "id": 909,
+            "nama": "Soasio/Goto",
+            "kab": 472,
+            "lat": -0.690918,
+            "lon": 127.4559937,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Maitara",
+          "facility": null
+        },
+        {
+          "nama": "Ternate",
+          "facility": {
+            "id": 905,
+            "nama": "Ternate/ A. Yani",
+            "kab": 471,
+            "lat": -0.7612915,
+            "lon": 127.4484253,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Maitara",
+          "facility": null
+        },
+        {
+          "nama": "Soasio Tidore",
+          "facility": {
+            "id": 909,
+            "nama": "Soasio/Goto",
+            "kab": 472,
+            "lat": -0.690918,
+            "lon": 127.4559937,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        9.5,
+        2.5,
+        2.5,
+        9.5
+      ],
+      "total_nm": 24.0,
+      "distance_check": "PASS"
+    },
+    {
+      "code": "TRD-20",
+      "variant": "B",
+      "page": 9,
+      "base": "Soasio Tidore",
+      "ship": "KM Gandha Nusantara 17",
+      "stops": [
+        {
+          "nama": "Soasio Tidore",
+          "facility": {
+            "id": 909,
+            "nama": "Soasio/Goto",
+            "kab": 472,
+            "lat": -0.690918,
+            "lon": 127.4559937,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Gita",
+          "facility": {
+            "id": 910,
+            "nama": "Gita/ Payahe",
+            "kab": 472,
+            "lat": 0.391417,
+            "lon": 127.6229,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Maidi",
+          "facility": {
+            "id": 911,
+            "nama": "Maidi/Lifofa",
+            "kab": 472,
+            "lat": 0.1248169,
+            "lon": 127.7000122,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Gita",
+          "facility": {
+            "id": 910,
+            "nama": "Gita/ Payahe",
+            "kab": 472,
+            "lat": 0.391417,
+            "lon": 127.6229,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Soasio Tidore",
+          "facility": {
+            "id": 909,
+            "nama": "Soasio/Goto",
+            "kab": 472,
+            "lat": -0.690918,
+            "lon": 127.4559937,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        25.0,
+        20.0,
+        20.0,
+        25.0
+      ],
+      "total_nm": 90.0,
+      "distance_check": "PASS"
+    }
+  ]
+}

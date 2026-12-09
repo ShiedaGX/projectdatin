@@ -111,6 +111,9 @@ class DataWilayahController extends Controller
             ->orderByDesc('id_rute_subsidi')
             ->get();
 
+        // Data Wilayah hanya menampilkan laporan yang masih tersedia.
+        abort_if($laporan->isEmpty(), 404);
+
         $idPengajuan = $request->query('pengajuan');
 
         if ($idPengajuan !== null) {
@@ -651,71 +654,75 @@ class DataWilayahController extends Controller
         $this->isiBaris($koleksi, $user);
 
         $rows = [];
-
+        $master = \App\Models\MasterKomoditas::with('sektor')->get()
+            ->groupBy(fn ($k) => mb_strtolower(trim($k->nama_komoditas)));
+        $format = static function ($nama, $jumlah, $satuan) {
+            $angka = $jumlah === null ? 'jumlah belum tersedia' :
+                (is_numeric($jumlah) ? rtrim(rtrim(number_format((float) $jumlah, 2, ',', '.'), '0'), ',') : (string) $jumlah);
+            // Preserve integer trailing zeroes; trim only the decimal part.
+            if ($jumlah !== null && is_numeric($jumlah)) {
+                $angka = number_format((float) $jumlah, 2, ',', '.');
+                $angka = rtrim(rtrim($angka, '0'), ',');
+            }
+            return trim($nama . ' ' . $angka . ' ' . ($satuan ?? ''));
+        };
         foreach ($koleksi as $i => $b) {
-            $p = $b->pemda;
-
-            $isi = $b->rute ?? $p;
-
-            $rows[] = [
-                $i + 1,
-
-                $b->rute?->nomor_laporan ?? '-',
-
-                $p->kabKota?->provinsi?->nama_provinsi
-                    ?? '-',
-
-                $p->kabKota?->wilayah?->nama_wilayah
-                    ?? '-',
-
-                $p->kabKota?->nama_kab_kota
-                    ?? '-',
-
-                $b->namaModa,
-
-                $isi->klasifikasi_label,
-
-                $isi->keterangan_pemda,
-
-                $isi->potensi_ringkas,
-
-                $isi->kebutuhan_konektivitas,
-
-                $b->jumlahTujuan,
-
-                $isi->jumlah_sektor,
-
-                implode(
-                    ', ',
-                    $isi->sektor_terdeteksi
-                ),
-
-                $b->status,
-            ];
+            $r = $b->rute;
+            if (!$r) continue;
+            $asal = $r->kabKotaAsal ?? $b->pemda->kabKota;
+            $namaAsal = $asal?->nama_lengkap ?? '-';
+            $asalSektor = [];
+            foreach ($r->potensiKomoditasAsal()->with(['komoditas.sektor','satuan'])->get() as $item) {
+                $k = $item->komoditas;
+                if (!$k) continue;
+                $sektor = $k->sektor?->nama_sektor ?? 'Belum terpetakan';
+                $asalSektor[$sektor][] = $format($k->nama_komoditas, $item->jumlah, $item->satuan?->nama_satuan);
+            }
+            $detail = $r->detailKomoditasTujuan()->get()->groupBy('id_kab_kota_tujuan');
+            $tujuan = $r->detailTujuan->groupBy('id_kab_kota_tujuan');
+            if ($tujuan->isEmpty() && !$r->is_multimoda && $r->kabKotaTujuan) {
+                $tujuan = collect([$r->id_kab_kota_tujuan => collect()]);
+            }
+            $pertama = true;
+            foreach ($tujuan as $id => $group) {
+                $namaTujuan = ($group->first()?->kabKota ?? $r->kabKotaTujuan)?->nama_lengkap ?? '-';
+                $moda = $group->flatMap(fn ($t) => $t->daftar_moda)->unique('id_moda')->sortBy('id_moda')->pluck('nama_moda')->implode(' + ');
+                if ($moda === '' && !$r->is_multimoda) $moda = $b->namaModa;
+                $tujuanSektor = [];
+                $baru = $detail->get($id, collect());
+                $items = $baru->isNotEmpty() ? $baru->map(fn ($x) => [$x->nama_komoditas, $x->jumlah ?? $x->berat, $x->satuan_data]) :
+                    $group->map(fn ($x) => [$x->komoditas, $x->berat, $x->berat !== null ? 'Ton' : null]);
+                foreach ($items as [$nama, $jumlah, $satuan]) {
+                    if (trim((string) $nama) === '') continue;
+                    $matches = $master->get(mb_strtolower(trim($nama)), collect())->unique('id_sektor');
+                    $sektor = $matches->count() === 1 ? ($matches->first()->sektor?->nama_sektor ?? 'Belum terpetakan') : 'Belum terpetakan';
+                    $tujuanSektor[$sektor][] = $format($nama, $jumlah, $satuan);
+                }
+                // Only actual destination sectors; when no commodity data, retain the pair.
+                if (!$tujuanSektor) $tujuanSektor = ['Belum tersedia' => []];
+                foreach ($tujuanSektor as $sektor => $values) {
+                    $rows[] = [
+                        $pertama ? $i + 1 : null,
+                        $asal?->provinsi?->nama_provinsi ?? '-',
+                        $asal?->wilayah?->nama_wilayah ?? '-',
+                        $namaAsal, $r->klasifikasi_label, $r->keterangan_pemda,
+                        $namaTujuan, $namaAsal . ' → ' . $namaTujuan, $sektor,
+                        $sektor === 'Belum terpetakan' ? '-' : (implode('; ', $asalSektor[$sektor] ?? []) ?: '-'),
+                        implode('; ', $values) ?: '-', $moda ?: '-',
+                    ];
+                    $pertama = false;
+                }
+            }
+            if ($pertama) {
+                foreach ($asalSektor ?: ['Belum tersedia' => []] as $sektor => $values) {
+                    $rows[] = [$pertama ? $i + 1 : null, $asal?->provinsi?->nama_provinsi ?? '-', $asal?->wilayah?->nama_wilayah ?? '-', $namaAsal, $r->klasifikasi_label, $r->keterangan_pemda, '-', '-', $sektor, implode('; ', $values) ?: '-', '-', '-'];
+                    $pertama = false;
+                }
+            }
         }
 
-        $header = [
-            'No',
-            'Nomor Laporan',
-            'Provinsi',
-            'Wilayah',
-            'Kabupaten/Kota',
-            'Moda',
-            'Klasifikasi Wilayah',
-            'Keterangan Daerah',
-            'Potensi Unggulan Daerah',
-            'Kebutuhan Konektivitas',
-            'Jumlah Tujuan',
-            'Jumlah Sektor',
-            'Sektor Potensi',
-            'Status',
-        ];
-
-        $path = XlsxExporter::buat(
-            $header,
-            $rows,
-            'Data Wilayah'
-        );
+        $header = ['No', 'Provinsi', 'Wilayah', 'Asal Kab/Kota', 'Klasifikasi Wilayah', 'Keterangan', 'Tujuan', 'Pasangan', 'Potensi Daerah (Data Analisis)', 'Komoditas/Potensi Asal', 'Komoditas/Potensi Tujuan', 'Moda Transportasi'];
+        $path = XlsxExporter::buat($header, $rows, 'Data Wilayah', [6,24,17,30,24,55,30,65,32,65,65,24]);
 
         return response()->download(
             $path,
@@ -741,6 +748,24 @@ class DataWilayahController extends Controller
     | dilakukan.
     |
     */
+
+    public function destroyAdmin(Request $request, DataPemda $pemda, int $rute)
+    {
+        abort_unless($request->user()?->isSuperAdmin(), 403);
+        try {
+            $nomor = app(\App\Services\HapusPengajuanAdmin::class)->hapus(
+                $request->user(), (int) $pemda->id_pemda, $rute
+            );
+        } catch (HttpExceptionInterface | \Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            throw $e;
+        } catch (\Throwable $e) {
+            report($e);
+            return back()->with('error', 'Pengajuan gagal dihapus. Periksa log sistem.');
+        }
+
+        return redirect()->route('data-wilayah.index')
+            ->with('success', 'Pengajuan ' . $nomor . ' berhasil dihapus permanen. Data wilayah tetap tersimpan.');
+    }
 
     public function destroy(
         Request $request,
@@ -890,6 +915,12 @@ class DataWilayahController extends Controller
                 foreach ($laporan as $rute) {
                     $folder[] =
                         "dokumen_pengajuan/{$rute->id_rute_subsidi}";
+
+                    // Potensi komoditas asal menggunakan FK RESTRICT.
+                    // Hapus hanya potensi milik laporan yang dibatalkan.
+                    DB::table('rute_subsidi_potensi_komoditas')
+                        ->where('id_rute_subsidi', $rute->id_rute_subsidi)
+                        ->delete();
 
                     if (!$rute->delete()) {
                         throw new \RuntimeException(
@@ -1080,32 +1111,6 @@ class DataWilayahController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | PEMDA TANPA LAPORAN
-    |--------------------------------------------------------------------------
-    |
-    | Pemda tanpa laporan hanya dapat ditampilkan
-    | apabila termasuk lingkup akses pengguna.
-    |
-    | User Moda tidak melihat Pemda tanpa laporan
-    | karena belum memiliki relasi moda.
-    |
-    */
-
-    private function adaPemdaTanpaLaporan(
-        User $user
-    ): bool {
-        if ($user->isModa()) {
-            return false;
-        }
-
-        return DataPemda::query()
-            ->terlihatOleh($user)
-            ->whereDoesntHave('ruteSubsidi')
-            ->exists();
-    }
-
-    /*
-    |--------------------------------------------------------------------------
     | PILIHAN STATUS
     |--------------------------------------------------------------------------
     */
@@ -1124,23 +1129,6 @@ class DataWilayahController extends Controller
             ->whereNotNull('status_tampilan')
             ->distinct()
             ->pluck('status_tampilan');
-
-        /*
-         * Pemda tanpa laporan tidak memiliki baris
-         * pada tabel rute_subsidi.
-         *
-         * Tambahkan status Belum Diajukan hanya
-         * apabila terdapat Pemda tanpa laporan
-         * yang dapat diakses pengguna.
-         */
-
-        if (
-            $this->adaPemdaTanpaLaporan($user)
-        ) {
-            $nilai->push(
-                StatusPengajuan::BELUM
-            );
-        }
 
         return $nilai
             ->unique()
@@ -1436,7 +1424,7 @@ class DataWilayahController extends Controller
         return DataPemda::query()
             ->terlihatOleh($user)
 
-            ->leftJoinSub(
+            ->joinSub(
                 $this->subqueryLaporan($user),
                 'rs',
                 function ($join) {
@@ -1446,13 +1434,6 @@ class DataWilayahController extends Controller
                         'data_pemda.id_pemda'
                     );
                 }
-            )
-
-            ->when(
-                $user->isModa(),
-                fn ($q) => $q->whereNotNull(
-                    'rs.id_rute_subsidi'
-                )
             )
 
             ->select([
@@ -1574,12 +1555,6 @@ class DataWilayahController extends Controller
             /*
              * Filter status sesuai lingkup pengguna.
              *
-             * Status Belum Diajukan juga mencakup
-             * Pemda tanpa laporan.
-             *
-             * Kondisi OR dikelompokkan agar tidak
-             * melewati filter wilayah, klasifikasi,
-             * pencarian, maupun hak akses.
              */
 
             ->when(
@@ -1594,24 +1569,6 @@ class DataWilayahController extends Controller
                         )
                         ->values()
                         ->all();
-
-                    if (
-                        $status === StatusPengajuan::BELUM
-                        && !$user->isModa()
-                    ) {
-                        $q->where(
-                            function ($sub) use ($nilai) {
-                                $sub->whereIn(
-                                    'rs.status_tampilan',
-                                    $nilai
-                                )->orWhereNull(
-                                    'rs.id_rute_subsidi'
-                                );
-                            }
-                        );
-
-                        return;
-                    }
 
                     $q->whereIn(
                         'rs.status_tampilan',

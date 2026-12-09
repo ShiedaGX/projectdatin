@@ -1,0 +1,767 @@
+{
+  "source": "Keputusan Direktur Jenderal Perhubungan Laut Nomor KP-DJPL 619 Tahun 2025 tentang Penempatan Kapal Perintis Tahun Anggaran 2026",
+  "year": 2026,
+  "valid_from": "2026-01-01",
+  "valid_to": "2026-12-31",
+  "source_pages": {
+    "PENUGASAN_PELNI": "4-5",
+    "PENYEDIA_JASA_LAINNYA": "6-8"
+  },
+  "count": 107,
+  "scheme_counts": {
+    "PENUGASAN_PELNI": 30,
+    "PENYEDIA_JASA_LAINNYA": 77
+  },
+  "note": "Nama kapal, pangkalan, kode trayek, dan ukuran/tipe kapal ditranskripsi dari lampiran SK. GT dan DWT disimpan sebagai ukuran/tipe sesuai dokumen, bukan konversi kapasitas muatan komoditas.",
+  "assignments": [
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Teluk Bayur",
+      "code": "R-4",
+      "ship_name": "KM. Sabuk Nusantara 68",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Tanjung Pinang",
+      "code": "R-7",
+      "ship_name": "KM. Sabuk Nusantara 48",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Kotabaru",
+      "code": "R-11",
+      "ship_name": "KM. Sabuk Nusantara 93",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Surabaya",
+      "code": "R-15",
+      "ship_name": "KM. Sabuk Nusantara 92",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Tanjung Wangi",
+      "code": "R-17",
+      "ship_name": "KM. Sabuk Nusantara 91",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Kupang",
+      "code": "R-23",
+      "ship_name": "KM. Sabuk Nusantara 90",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Kupang",
+      "code": "R-25",
+      "ship_name": "KM. Sabuk Nusantara 108",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Bitung",
+      "code": "R-35",
+      "ship_name": "KM. Sabuk Nusantara 69",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Tahuna",
+      "code": "R-37",
+      "ship_name": "KM. Sabuk Nusantara 95",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Kwandang",
+      "code": "R-43",
+      "ship_name": "KM. Sabuk Nusantara 97",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Kendari",
+      "code": "R-57",
+      "ship_name": "KM. Sabuk Nusantara 78",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Makassar",
+      "code": "R-59",
+      "ship_name": "KM. Sabuk Nusantara 85",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Makassar",
+      "code": "R-60",
+      "ship_name": "KM. Sabuk Nusantara 52",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Ternate",
+      "code": "R-63",
+      "ship_name": "KM. Sabuk Nusantara 86",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Ternate",
+      "code": "R-64",
+      "ship_name": "KM. Sabuk Nusantara 105",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Ambon",
+      "code": "R-69",
+      "ship_name": "KM. Sabuk Nusantara 106",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Ambon",
+      "code": "R-74",
+      "ship_name": "KM. Sabuk Nusantara 80",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Ambon",
+      "code": "R-75",
+      "ship_name": "KM. Sabuk Nusantara 71",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Saumlaki",
+      "code": "R-86",
+      "ship_name": "KM. Sabuk Nusantara 104",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Jayapura",
+      "code": "R-92",
+      "ship_name": "KM. Sabuk Nusantara 81",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Jayapura",
+      "code": "R-94",
+      "ship_name": "KM. Sabuk Nusantara 58",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Jayapura",
+      "code": "R-96",
+      "ship_name": "KM. Sabuk Nusantara 100",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Biak",
+      "code": "R-97",
+      "ship_name": "KM. Sabuk Nusantara 94",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Biak",
+      "code": "R-98",
+      "ship_name": "KM. Sabuk Nusantara 63",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Merauke",
+      "code": "R-102",
+      "ship_name": "KM. Sabuk Nusantara 53",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Manokwari",
+      "code": "R-108",
+      "ship_name": "KM. Sabuk Nusantara 98",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Manokwari",
+      "code": "R-110",
+      "ship_name": "KM. Sabuk Nusantara 112",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Manokwari",
+      "code": "R-111",
+      "ship_name": "KM. Sabuk Nusantara 96",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Sorong",
+      "code": "R-112",
+      "ship_name": "KM. Sabuk Nusantara 75",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENUGASAN_PELNI",
+      "base": "Sorong",
+      "code": "R-116",
+      "ship_name": "KM. Sabuk Nusantara 42",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Calang",
+      "code": "R-2",
+      "ship_name": "KM. L Malahayati",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Teluk Bayur",
+      "code": "R-3",
+      "ship_name": "KM. Sabuk Nusantara 37",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Bengkulu",
+      "code": "R-5",
+      "ship_name": "KM. Mohammad Husni Thamrin",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kijang",
+      "code": "R-8",
+      "ship_name": "KM. Sabuk Nusantara 110",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sintete",
+      "code": "R-9",
+      "ship_name": "KM. Sabuk Nusantara 36",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Pontianak",
+      "code": "R-10",
+      "ship_name": "KM. Sabuk Nusantara 30",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kotabaru",
+      "code": "R-12",
+      "ship_name": "KM. Sabuk Nusantara 111",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tarakan",
+      "code": "R-13",
+      "ship_name": "KM. Sabuk Nusantara 116",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kalianget",
+      "code": "R-16",
+      "ship_name": "KM. Bung Tomo",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kalianget",
+      "code": "R-18",
+      "ship_name": "KM. Sabuk Nusantara 74",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Bima",
+      "code": "R-19",
+      "ship_name": "KM. Sabuk Nusantara 49",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Bima",
+      "code": "R-20",
+      "ship_name": "KM. Sabuk Nusantara 51",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Bima",
+      "code": "R-21",
+      "ship_name": "KM. Amukti Palapa",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Bima",
+      "code": "R-22",
+      "ship_name": "KM. Sabuk Nusantara 27",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kupang",
+      "code": "R-26",
+      "ship_name": "KM. Sabuk Nusantara 55",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kupang",
+      "code": "R-27",
+      "ship_name": "KM. Sabuk Nusantara 38",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Laurentius Say/Maumere",
+      "code": "R-28",
+      "ship_name": "KM. Sabuk Nusantara 101",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Reo",
+      "code": "R-30",
+      "ship_name": "KM. Maloli",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Laurentius Say/Maumere",
+      "code": "R-31",
+      "ship_name": "KM. Sabuk Nusantara 31",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Laurentius Say/Maumere",
+      "code": "R-32",
+      "ship_name": "KM. Sabuk Nusantara 107",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Waingapu",
+      "code": "R-33",
+      "ship_name": "KM. Sabuk Nusantara 79",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Waingapu",
+      "code": "R-34",
+      "ship_name": "KM. Sabuk Nusantara 43",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kalabahi",
+      "code": "R-88",
+      "ship_name": "KM. Sabuk Nusantara 28",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Bitung",
+      "code": "R-36",
+      "ship_name": "KM. Laksamana Muda John Lie",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tahuna",
+      "code": "R-38",
+      "ship_name": "KM. Sabuk Nusantara 70",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tahuna",
+      "code": "R-39",
+      "ship_name": "KM. Sabuk Nusantara 109",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Gorontalo",
+      "code": "R-6",
+      "ship_name": "KM. Sabuk Nusantara 83",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Gorontalo",
+      "code": "R-40",
+      "ship_name": "KM. Darakinusa",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Gorontalo",
+      "code": "R-41",
+      "ship_name": "KM. Sabuk Nusantara 76",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tilamuta",
+      "code": "R-42",
+      "ship_name": "KM. Sabuk Nusantara 113",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Mamuju",
+      "code": "R-44",
+      "ship_name": "KM. Entebe Express",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Poso",
+      "code": "R-46",
+      "ship_name": "KM. Sabuk Nusantara 102",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Palu/Wani",
+      "code": "R-47",
+      "ship_name": "KM. Sabuk Nusantara 89",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Pagimana",
+      "code": "R-49",
+      "ship_name": "KM. Sabuk Nusantara 59",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kolonodale",
+      "code": "R-51",
+      "ship_name": "KM. Sabuk Nusantara 50",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Parigi",
+      "code": "R-52",
+      "ship_name": "KM. Bandanaira",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Mantangisi",
+      "code": "R-53",
+      "ship_name": "KM. Gunung Bintan",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kendari",
+      "code": "R-54",
+      "ship_name": "KM. Sabuk Nusantara 84",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kendari",
+      "code": "R-55",
+      "ship_name": "KM. Barombong",
+      "vessel_size": "500 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Kendari",
+      "code": "R-56",
+      "ship_name": "KM. Sabuk Nusantara 82",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Makassar",
+      "code": "R-58",
+      "ship_name": "KM. Sultan Hasanuddin",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tobelo",
+      "code": "R-50",
+      "ship_name": "KM. Sabuk Nusantara 35",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ternate",
+      "code": "R-61",
+      "ship_name": "KM. Kie Raha III",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ternate",
+      "code": "R-62",
+      "ship_name": "KM. Sabuk Nusantara 115",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Babang",
+      "code": "R-65",
+      "ship_name": "KM. Sabuk Nusantara 40",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Babang",
+      "code": "R-66",
+      "ship_name": "KM. Sabuk Nusantara 99",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sanana",
+      "code": "R-67",
+      "ship_name": "KM. Sabuk Nusantara 88",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sanana",
+      "code": "R-68",
+      "ship_name": "KM. Sabuk Nusantara 57",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ambon",
+      "code": "R-70",
+      "ship_name": "KM. Sabuk Nusantara 34",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ambon",
+      "code": "R-71",
+      "ship_name": "KM. Sabuk Nusantara 44",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ambon",
+      "code": "R-72",
+      "ship_name": "KM. Sabuk Nusantara 103",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ambon",
+      "code": "R-73",
+      "ship_name": "KM. Sabuk Nusantara 87",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ambon",
+      "code": "R-76",
+      "ship_name": "KM. Sabuk Nusantara 33",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Ambon",
+      "code": "R-77",
+      "ship_name": "KM. Frans Kaisiepo",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tual",
+      "code": "R-78",
+      "ship_name": "KM. Sabuk Nusantara 54",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tual",
+      "code": "R-79",
+      "ship_name": "KM. Sabuk Nusantara 67",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tual",
+      "code": "R-81",
+      "ship_name": "KM. Sabuk Nusantara 39",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Tual",
+      "code": "R-82",
+      "ship_name": "KM. Sabuk Nusantara 60",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Dobo",
+      "code": "R-84",
+      "ship_name": "KM. Sabuk Nusantara 32",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Saumlaki",
+      "code": "R-85",
+      "ship_name": "KM. Sabuk Nusantara 72",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Saumlaki",
+      "code": "R-89",
+      "ship_name": "KM. Sabuk Nusantara 73",
+      "vessel_size": "2000 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Saumlaki",
+      "code": "R-91",
+      "ship_name": "KM. Sabuk Nusantara 41",
+      "vessel_size": "1200 GT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Jayapura",
+      "code": "R-93",
+      "ship_name": "KM. Sabuk Nusantara 45",
+      "vessel_size": "200 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Jayapura",
+      "code": "R-95",
+      "ship_name": "KM. Sabuk Nusantara 29",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Biak",
+      "code": "R-99",
+      "ship_name": "KM. Sabuk Nusantara 64",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Merauke",
+      "code": "R-100",
+      "ship_name": "KM. Sabuk Nusantara 65",
+      "vessel_size": "200 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Merauke",
+      "code": "R-101",
+      "ship_name": "KM. Sabuk Nusantara 47",
+      "vessel_size": "200 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Merauke",
+      "code": "R-103",
+      "ship_name": "KM. Meliku Nusa",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Merauke",
+      "code": "R-105",
+      "ship_name": "KM. Sabuk Nusantara 114",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Merauke",
+      "code": "R-106",
+      "ship_name": "KM. Bukit Patung",
+      "vessel_size": "350 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Merauke",
+      "code": "R-107",
+      "ship_name": "KM. Sabuk Nusantara 66",
+      "vessel_size": "200 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Manokwari",
+      "code": "R-109",
+      "ship_name": "KM. Kasuari Pasifik III",
+      "vessel_size": "500 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sorong",
+      "code": "R-113",
+      "ship_name": "KM. Sabuk Nusantara 62",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sorong",
+      "code": "R-114",
+      "ship_name": "KM. Berkat Taloda",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sorong",
+      "code": "R-115",
+      "ship_name": "KM. Sabuk Nusantara 56",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sorong",
+      "code": "R-117",
+      "ship_name": "KM. Sabuk Nusantara 61",
+      "vessel_size": "750 DWT"
+    },
+    {
+      "scheme": "PENYEDIA_JASA_LAINNYA",
+      "base": "Sorong",
+      "code": "R-118",
+      "ship_name": "KM. Sabuk Nusantara 77",
+      "vessel_size": "2000 GT"
+    }
+  ]
+}

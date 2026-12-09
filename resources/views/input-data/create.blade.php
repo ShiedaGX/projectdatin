@@ -1353,9 +1353,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!btn || !target) return;
 
+    const actions = Array.from(target.closest('form')?.querySelectorAll('.actions') ?? []).pop();
+
     function refreshFloating() {
         const rect = target.getBoundingClientRect();
-        btn.hidden = rect.bottom >= 100;
+        // Aktif lebih awal, saat kolom tujuan mendekati header.
+        btn.hidden = rect.top >= 140;
+        btn.style.bottom = '';
+
+        if (btn.hidden || !actions) return;
+
+        // Jaga jarak dari tombol Batal dan Ajukan Laporan.
+        const buttonRect = btn.getBoundingClientRect();
+        const actionRect = actions.getBoundingClientRect();
+        const gap = 16;
+        if (buttonRect.right > actionRect.left &&
+            buttonRect.left < actionRect.right &&
+            buttonRect.bottom + gap > actionRect.top &&
+            buttonRect.top < actionRect.bottom + gap) {
+            const bottom = window.innerHeight - buttonRect.bottom;
+            btn.style.bottom = `${bottom + buttonRect.bottom + gap - actionRect.top}px`;
+        }
     }
 
     btn.addEventListener('click', () => {
@@ -3360,6 +3378,254 @@ const daftar = document.createElement('ul');
 .kom-row .hapus:disabled {
     opacity: .3;
     cursor: not-allowed;
+}
+</style>
+<style id="ias-input-data-visual-v1">
+/* Visual only: scoped to the new submission form. */
+#formInput[enctype="multipart/form-data"] {
+    --form-ink: #172b46;
+    --form-line: #dce5ed;
+    --form-accent: #0e7490;
+    padding: clamp(16px, 3vw, 34px);
+    border-color: #dce5ed;
+    border-radius: 18px;
+    box-shadow: 0 5px 24px rgba(15, 23, 42, .045);
+    min-width: 0;
+}
+#formInput[enctype="multipart/form-data"] > .card-head {
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    border: 1px solid #d9e8ef;
+    border-radius: 13px;
+    background: linear-gradient(115deg, #f0f7fb, #f8fbfc);
+}
+#formInput[enctype="multipart/form-data"] > .card-head h2 {
+    color: #173353;
+    font-size: clamp(19px, 2vw, 24px);
+    letter-spacing: -.025em;
+}
+#formInput[enctype="multipart/form-data"] > .card-head p {
+    margin-top: 7px;
+    max-width: 78ch;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #52677e;
+}
+#formInput[enctype="multipart/form-data"] > .step,
+#formInput[enctype="multipart/form-data"] > .upload-card {
+    border: 1px solid var(--form-line);
+    border-radius: 14px;
+    padding: clamp(14px, 2vw, 24px);
+    margin: 0 0 22px;
+    background: #fff;
+    min-width: 0;
+}
+#formInput[enctype="multipart/form-data"] > .step > h3,
+#formInput[enctype="multipart/form-data"] > .upload-card > h3 {
+    font-size: 17px;
+    color: var(--form-ink);
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e8eef3;
+    margin-bottom: 22px;
+}
+#formInput[enctype="multipart/form-data"] .step-no {
+    background: #203e69;
+    border-radius: 9px;
+    width: 32px;
+    height: 32px;
+}
+#formInput[enctype="multipart/form-data"] .grid-2 {
+    gap: 18px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#formInput[enctype="multipart/form-data"] .field label,
+#formInput[enctype="multipart/form-data"] .field legend {
+    color: #33475d;
+    font-size: 13px;
+    font-weight: 600;
+}
+#formInput[enctype="multipart/form-data"] input[type="text"]:not(.upload-name),
+#formInput[enctype="multipart/form-data"] select:not([hidden]) {
+    border-color: #ccd9e5;
+    border-radius: 9px;
+    font-size: 14px;
+}
+#formInput[enctype="multipart/form-data"] > .step > .grid-2 input[type="text"],
+#formInput[enctype="multipart/form-data"] > .step > .grid-2 select:not([hidden]),
+#formInput[enctype="multipart/form-data"] .nomor-surat input {
+    max-width: none;
+}
+#formInput[enctype="multipart/form-data"] input.is-locked {
+    background: #f1f5f9;
+    border-color: #e0e8ef;
+    color: #526479;
+}
+#formInput[enctype="multipart/form-data"] .hint {
+    color: #596e82;
+    font-size: 12px;
+    line-height: 1.65;
+}
+#formInput[enctype="multipart/form-data"] > .step > fieldset.field > .chips > .chip > span {
+    border-radius: 9px;
+    background: #f8fafc;
+    border-color: #dce5ed;
+    font-size: 13px;
+    padding: 9px 13px;
+}
+#formInput[enctype="multipart/form-data"] > .step > fieldset.field > .chips > .chip > input:checked + span {
+    background: #e8f7f4;
+    border-color: #68bfb1;
+    color: #0f766e;
+}
+#formInput[enctype="multipart/form-data"] #potensiAsalRows .potensi-asal-row {
+    background: #f8fafc;
+    border-color: #dce5ed;
+    border-radius: 12px;
+}
+#formInput[enctype="multipart/form-data"] #tambahSektorAsal {
+    background: #f0f9fb;
+    border-color: #65b4c5;
+    border-radius: 10px;
+}
+#formInput[enctype="multipart/form-data"] .tujuan-card {
+    border: 1px solid #dce5ed;
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 16px;
+}
+#formInput[enctype="multipart/form-data"] .tujuan-card-head {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+#formInput[enctype="multipart/form-data"] .tujuan-card .nama {
+    color: #203e69;
+}
+#formInput[enctype="multipart/form-data"] .tujuan-kosong {
+    background: #f8fafc;
+    border-color: #c8d6e3;
+    padding: 16px;
+    line-height: 1.65;
+}
+#formInput[enctype="multipart/form-data"] .ringkasan-multimoda > div {
+    background: #f2f8fb;
+    border: 1px solid #d5e6ee;
+    border-top: 3px solid #4b9eb3;
+    border-radius: 10px;
+    padding: 15px 13px;
+}
+#formInput[enctype="multipart/form-data"] .ringkasan-multimoda strong {
+    color: #155e75;
+    font-variant-numeric: tabular-nums;
+    font-size: 25px;
+    line-height: 1.25;
+}
+#formInput[enctype="multipart/form-data"] .ringkasan-multimoda span {
+    font-size: 12px;
+    color: #475d73;
+}
+#formInput[enctype="multipart/form-data"] > .upload-card > .card-head {
+    border: 0;
+    padding-bottom: 0;
+    margin-bottom: 14px;
+}
+#formInput[enctype="multipart/form-data"] > .upload-card > .card-head h2 {
+    /* Repeated by the numbered heading below. */
+    display: none;
+}
+#formInput[enctype="multipart/form-data"] > .upload-card > .grid-2 > .field {
+    border: 1px solid #e0e8ef;
+    border-radius: 11px;
+    background: #f8fafc;
+    padding: 15px;
+}
+#formInput[enctype="multipart/form-data"] > .upload-card > .grid-2 > .field > label {
+    color: #203e69;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+#formInput[enctype="multipart/form-data"] .upload-box {
+    max-width: none;
+    border-radius: 9px;
+    background: #fff;
+}
+#formInput[enctype="multipart/form-data"] .btn-upload {
+    border-color: #b7d5df;
+    background: #edf7fa;
+    color: #0e6479;
+    font-weight: 600;
+}
+#formInput[enctype="multipart/form-data"] > .actions {
+    padding-top: 20px;
+    gap: 12px;
+}
+#formInput[enctype="multipart/form-data"] > .actions .btn-primary {
+    box-shadow: 0 3px 10px rgba(15, 118, 110, .15);
+}
+@media (max-width: 720px) {
+    #formInput[enctype="multipart/form-data"] .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    #formInput[enctype="multipart/form-data"] > .card-head {
+        padding: 16px;
+    }
+}
+</style>
+<style id="ias-rute-tujuan-highlight-v1">
+/* Visual only: highlight the existing destination field. */
+#formInput[enctype="multipart/form-data"] .field-wide:has(> label[for="tujuanCari"]) {
+    margin-top: 26px;
+    padding: clamp(16px, 2.5vw, 26px);
+    border: 1px solid #a9cfde;
+    border-left: 4px solid #0891b2;
+    border-radius: 14px;
+    background: #f0f8fb;
+    min-width: 0;
+}
+#formInput[enctype="multipart/form-data"] label[for="tujuanCari"] {
+    display: block;
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 700;
+    color: #164e63;
+    line-height: 1.45;
+    margin-bottom: 16px;
+}
+#formInput[enctype="multipart/form-data"] .ac:has(> #tujuanCari) {
+    width: 100%;
+    max-width: none;
+}
+#formInput[enctype="multipart/form-data"] #tujuanCari {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 54px;
+    padding: 12px 16px 12px 46px;
+    border: 1px solid #7db6c9;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230e7490' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 15px center;
+}
+#formInput[enctype="multipart/form-data"] #tujuanCari:focus {
+    outline: 2px solid #0891b2;
+    outline-offset: 2px;
+}
+#formInput[enctype="multipart/form-data"] #tujuanKosong {
+    background: #fff;
+    border: 1px dashed #a9cbd9;
+    border-radius: 10px;
+    padding: 22px 16px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #475569;
+    text-align: center;
+}
+#formInput[enctype="multipart/form-data"] .field-wide:has(> label[for="tujuanCari"]) > .hint {
+    font-size: 13px;
+    color: #476477;
+    line-height: 1.7;
+    margin-top: 14px;
 }
 </style>
 @endsection

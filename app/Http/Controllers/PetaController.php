@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Support\KonektivitasRegional;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\DB;
 
 class PetaController extends Controller
 {
@@ -152,12 +153,41 @@ class PetaController extends Controller
             ];
         }
 
+        // Only reports already authorized by the connectivity query.
+        $potensiAsal = [];
+        $ids = array_values(array_unique(array_column($rutePeta, 'id')));
+        foreach (array_chunk($ids, 500) as $batch) {
+            $sektor = DB::table('rute_subsidi_potensi_sektor as p')
+                ->join('master_sektor as s', 's.id_sektor', '=', 'p.id_sektor')
+                ->whereIn('p.id_rute_subsidi', $batch)
+                ->get(['p.id_rute_subsidi', 's.nama_sektor']);
+            foreach ($sektor as $row) {
+                $potensiAsal[$row->id_rute_subsidi]['sektor'][] = $row->nama_sektor;
+            }
+            $komoditas = DB::table('rute_subsidi_potensi_komoditas as p')
+                ->join('master_komoditas as k', 'k.id_komoditas', '=', 'p.id_komoditas')
+                ->join('master_sektor as s', 's.id_sektor', '=', 'k.id_sektor')
+                ->leftJoin('master_satuan_data as u', 'u.id_satuan_data', '=', 'p.id_satuan_data')
+                ->whereIn('p.id_rute_subsidi', $batch)
+                ->get(['p.id_rute_subsidi', 'k.nama_komoditas', 's.nama_sektor', 'p.jumlah', 'u.nama_satuan']);
+            foreach ($komoditas as $row) {
+                $potensiAsal[$row->id_rute_subsidi]['komoditas'][] = [
+                    'nama' => $row->nama_komoditas,
+                    'sektor' => $row->nama_sektor,
+                    'jumlah' => $row->jumlah === null ? null : (float) $row->jumlah,
+                    'satuan' => $row->nama_satuan,
+                ];
+            }
+        }
+
         $dataGeospasial = app(PetaGeospasialController::class)->dataPeta();
 
         return view('peta.index', [
             'pengajuanSpasial' => $dataGeospasial['pengajuanPeta'],
             'fasilitasDatabase' => $dataGeospasial['fasilitasDatabase'],
             'statistikFasilitas' => $dataGeospasial['statistikFasilitas'],
+
+            'potensiAsalPeta' => $potensiAsal,
 
             'titikPeta' =>
                 array_values($titik),

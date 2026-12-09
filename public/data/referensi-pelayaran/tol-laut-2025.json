@@ -1,0 +1,2472 @@
+{
+  "year": 2025,
+  "source": "KP-DJPL 702 Tahun 2024",
+  "service": "TOL_LAUT",
+  "historical_only": true,
+  "valid_from": "2025-01-01",
+  "valid_until": "2025-12-31",
+  "matching": "indicative",
+  "routes": [
+    {
+      "no": 1,
+      "code": "H-1",
+      "base": "Tanjung Perak",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tahuna",
+          "facility": {
+            "id": 724,
+            "nama": "Tahuna",
+            "kab": 373,
+            "lat": 3.6011963,
+            "lon": 125.5015869,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Nunukan",
+          "facility": null
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        438,
+        766,
+        648,
+        959
+      ],
+      "total_nm_reported": 2811,
+      "total_nm_calculated": 2811,
+      "distance_check": "PASS",
+      "note": "Makassar: transhipment dan pelabuhan muat"
+    },
+    {
+      "no": 2,
+      "code": "H-2",
+      "base": "Tanjung Perak",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bobong (Taliabu)",
+          "facility": null
+        },
+        {
+          "nama": "Malbufa (Sula)",
+          "facility": null
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        438,
+        570,
+        108,
+        1075
+      ],
+      "total_nm_reported": 2191,
+      "total_nm_calculated": 2191,
+      "distance_check": "PASS",
+      "note": "Makassar: transhipment dan pelabuhan muat"
+    },
+    {
+      "no": 3,
+      "code": "H-3",
+      "base": "Tanjung Priok",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Teluk Bayur",
+          "facility": {
+            "id": 478,
+            "nama": "Teluk Bayur",
+            "kab": 69,
+            "lat": -0.9971924,
+            "lon": 100.3712158,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        562,
+        562
+      ],
+      "total_nm_reported": 1124,
+      "total_nm_calculated": 1124,
+      "distance_check": "PASS",
+      "note": "Teluk Bayur: transhipment dan pelabuhan muat"
+    },
+    {
+      "no": 4,
+      "code": "H-4",
+      "base": "Tanjung Perak",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Sorong",
+          "facility": {
+            "id": 984,
+            "nama": "Sorong",
+            "kab": 514,
+            "lat": -0.8775635,
+            "lon": 131.244812,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1359,
+        1359
+      ],
+      "total_nm_reported": 2718,
+      "total_nm_calculated": 2718,
+      "distance_check": "PASS",
+      "note": "Sorong: transhipment dan pelabuhan muat"
+    },
+    {
+      "no": 5,
+      "code": "H-5",
+      "base": "Tanjung Perak",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Ende (Maumbawa)",
+          "facility": null
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        715,
+        144,
+        562
+      ],
+      "total_nm_reported": 1421,
+      "total_nm_calculated": 1421,
+      "distance_check": "PASS",
+      "note": "Kupang: transhipment dan muat; barang dibongkar di Ende untuk distribusi ke Kabupaten Ngada (Maumbawa)"
+    },
+    {
+      "no": 6,
+      "code": "S-1",
+      "base": "Bitung",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Bitung",
+          "facility": {
+            "id": 722,
+            "nama": "Bitung",
+            "kab": 383,
+            "lat": 1.4390259,
+            "lon": 125.1948242,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tahuna",
+          "facility": {
+            "id": 724,
+            "nama": "Tahuna",
+            "kab": 373,
+            "lat": 3.6011963,
+            "lon": 125.5015869,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Lirung/Melonguane",
+          "facility": null
+        },
+        {
+          "nama": "Bitung",
+          "facility": {
+            "id": 722,
+            "nama": "Bitung",
+            "kab": 383,
+            "lat": 1.4390259,
+            "lon": 125.1948242,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        134,
+        100,
+        204
+      ],
+      "total_nm_reported": 438,
+      "total_nm_calculated": 438,
+      "distance_check": "PASS",
+      "note": "Spoke Trayek H-1"
+    },
+    {
+      "no": 7,
+      "code": "S-2A",
+      "base": "Makassar",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Ereke",
+          "facility": {
+            "id": 806,
+            "nama": "Ereke",
+            "kab": 432,
+            "lat": -4.78327,
+            "lon": 123.1681,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Raha",
+          "facility": {
+            "id": 815,
+            "nama": "Raha",
+            "kab": 425,
+            "lat": -4.8414917,
+            "lon": 122.7313843,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Sikeli",
+          "facility": {
+            "id": 796,
+            "nama": "Sikeli",
+            "kab": 428,
+            "lat": -5.262207,
+            "lon": 121.7949829,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        358,
+        89,
+        111,
+        185
+      ],
+      "total_nm_reported": 743,
+      "total_nm_calculated": 743,
+      "distance_check": "PASS",
+      "note": "Spoke Trayek H-2"
+    },
+    {
+      "no": 8,
+      "code": "S-2B",
+      "base": "Makassar",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bungku",
+          "facility": {
+            "id": 774,
+            "nama": "Bungku",
+            "kab": 391,
+            "lat": -2.54261,
+            "lon": 121.972,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kolonodale",
+          "facility": null
+        },
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        501,
+        61,
+        563
+      ],
+      "total_nm_reported": 1125,
+      "total_nm_calculated": 1125,
+      "distance_check": "PASS",
+      "note": "Spoke Trayek H-2"
+    },
+    {
+      "no": 9,
+      "code": "S-3",
+      "base": "Teluk Bayur",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Teluk Bayur",
+          "facility": {
+            "id": 478,
+            "nama": "Teluk Bayur",
+            "kab": 69,
+            "lat": -0.9971924,
+            "lon": 100.3712158,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Gn Sitoli",
+          "facility": null
+        },
+        {
+          "nama": "Sinabang",
+          "facility": {
+            "id": 446,
+            "nama": "Sinabang",
+            "kab": 9,
+            "lat": 2.4786377,
+            "lon": 96.3826294,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Pulau Baai",
+          "facility": {
+            "id": 523,
+            "nama": "Pulau Baai",
+            "kab": 125,
+            "lat": -3.907898,
+            "lon": 102.3057861,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Teluk Bayur",
+          "facility": {
+            "id": 478,
+            "nama": "Teluk Bayur",
+            "kab": 69,
+            "lat": -0.9971924,
+            "lon": 100.3712158,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        219,
+        109,
+        616,
+        221
+      ],
+      "total_nm_reported": 1165,
+      "total_nm_calculated": 1165,
+      "distance_check": "PASS",
+      "note": "Spoke Trayek H-3"
+    },
+    {
+      "no": 10,
+      "code": "S-4",
+      "base": "Sorong",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Sorong",
+          "facility": {
+            "id": 984,
+            "nama": "Sorong",
+            "kab": 514,
+            "lat": -0.8775635,
+            "lon": 131.244812,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Oransbari",
+          "facility": {
+            "id": 979,
+            "nama": "Oransbari",
+            "kab": 487,
+            "lat": -1.3522949,
+            "lon": 134.2709961,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Waren",
+          "facility": {
+            "id": 1006,
+            "nama": "Waren",
+            "kab": 478,
+            "lat": -2.2006836,
+            "lon": 136.4227905,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Sarmi",
+          "facility": {
+            "id": 1004,
+            "nama": "Sarmi",
+            "kab": 476,
+            "lat": -1.8582764,
+            "lon": 138.7532349,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Sorong",
+          "facility": {
+            "id": 984,
+            "nama": "Sorong",
+            "kab": 514,
+            "lat": -0.8775635,
+            "lon": 131.244812,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        237,
+        370,
+        164,
+        487
+      ],
+      "total_nm_reported": 1258,
+      "total_nm_calculated": 1258,
+      "distance_check": "PASS",
+      "note": "Spoke Trayek H-4"
+    },
+    {
+      "no": 11,
+      "code": "S-5A",
+      "base": "Kupang",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Rote",
+          "facility": null
+        },
+        {
+          "nama": "Sabu",
+          "facility": null
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        45,
+        78,
+        160
+      ],
+      "total_nm_reported": 283,
+      "total_nm_calculated": 283,
+      "distance_check": "PASS",
+      "note": "Spoke Trayek H-5"
+    },
+    {
+      "no": 12,
+      "code": "S-5B",
+      "base": "Kupang",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Larantuka",
+          "facility": {
+            "id": 635,
+            "nama": "Larantuka",
+            "kab": 298,
+            "lat": -8.3421631,
+            "lon": 122.9904175,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Lembata (Lewoleba)",
+          "facility": null
+        },
+        {
+          "nama": "Kalabahi",
+          "facility": {
+            "id": 627,
+            "nama": "Kalabahi",
+            "kab": 297,
+            "lat": -8.2196655,
+            "lon": 124.5162354,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        120,
+        32,
+        91,
+        745
+      ],
+      "total_nm_reported": 988,
+      "total_nm_calculated": 988,
+      "distance_check": "PASS",
+      "note": "Spoke Trayek H-5"
+    },
+    {
+      "no": 13,
+      "code": "T-1",
+      "base": "Tanjung Priok",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Lhoksumawe (Aceh Utara)",
+          "facility": null
+        },
+        {
+          "nama": "Malahayati",
+          "facility": {
+            "id": 442,
+            "nama": "Malahayati",
+            "kab": 19,
+            "lat": 5.5952148,
+            "lon": 95.5264282,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        982,
+        114,
+        1078
+      ],
+      "total_nm_reported": 2174,
+      "total_nm_calculated": 2174,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 14,
+      "code": "T-2",
+      "base": "Tanjung Priok",
+      "page": 7,
+      "stops": [
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kota Segara/Tanjung Uban",
+          "facility": null
+        },
+        {
+          "nama": "Letung",
+          "facility": {
+            "id": 492,
+            "nama": "Letung",
+            "kab": 152,
+            "lat": 2.988956,
+            "lon": 105.697,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tarempa",
+          "facility": {
+            "id": 491,
+            "nama": "Tarempa",
+            "kab": 152,
+            "lat": 3.2175903,
+            "lon": 106.2175903,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Selat Lampa",
+          "facility": {
+            "id": 496,
+            "nama": "Selat Lampa",
+            "kab": 150,
+            "lat": 3.662404,
+            "lon": 108.1320431,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Subi",
+          "facility": {
+            "id": 502,
+            "nama": "Subi",
+            "kab": 150,
+            "lat": 3.012903,
+            "lon": 108.8637,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Serasan",
+          "facility": {
+            "id": 501,
+            "nama": "Serasan",
+            "kab": 150,
+            "lat": 2.497342,
+            "lon": 109.0082,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Midai",
+          "facility": {
+            "id": 497,
+            "nama": "Midai",
+            "kab": 150,
+            "lat": 3.005333,
+            "lon": 107.748,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kota Segara/Tanjung Uban",
+          "facility": null
+        },
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        484,
+        147,
+        36,
+        122,
+        61,
+        47,
+        85,
+        245,
+        484
+      ],
+      "total_nm_reported": 1711,
+      "total_nm_calculated": 1711,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 15,
+      "code": "T-3",
+      "base": "Makassar",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Nunukan",
+          "facility": null
+        },
+        {
+          "nama": "Tarakan",
+          "facility": {
+            "id": 700,
+            "nama": "Tarakan/ Malundung",
+            "kab": 370,
+            "lat": 3.2833862,
+            "lon": 117.5960083,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        617,
+        77,
+        570
+      ],
+      "total_nm_reported": 1264,
+      "total_nm_calculated": 1264,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 16,
+      "code": "T-4",
+      "base": "Bitung",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Bitung",
+          "facility": null
+        },
+        {
+          "nama": "Pagimana",
+          "facility": null
+        },
+        {
+          "nama": "Bunta",
+          "facility": {
+            "id": 749,
+            "nama": "Bunta",
+            "kab": 386,
+            "lat": -0.8369751,
+            "lon": 122.1622315,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Ampana (Mantangisi)",
+          "facility": null
+        },
+        {
+          "nama": "Parigi",
+          "facility": {
+            "id": 778,
+            "nama": "Parigi",
+            "kab": 393,
+            "lat": -0.8117676,
+            "lon": 120.1791992,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bitung",
+          "facility": {
+            "id": 722,
+            "nama": "Bitung",
+            "kab": 383,
+            "lat": 1.4390259,
+            "lon": 125.1948242,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        138,
+        35,
+        28,
+        107,
+        422
+      ],
+      "total_nm_reported": 730,
+      "total_nm_calculated": 730,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 17,
+      "code": "T-5",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Nabire",
+          "facility": {
+            "id": 1003,
+            "nama": "Nabire",
+            "kab": 493,
+            "lat": -3.2310181,
+            "lon": 135.5814209,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Serui",
+          "facility": {
+            "id": 1008,
+            "nama": "Serui",
+            "kab": 474,
+            "lat": -1.8875732,
+            "lon": 136.2456055,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Biak",
+          "facility": {
+            "id": 993,
+            "nama": "Biak",
+            "kab": 475,
+            "lat": -1.1856689,
+            "lon": 136.0762329,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Wasior",
+          "facility": {
+            "id": 990,
+            "nama": "Wasior",
+            "kab": 485,
+            "lat": -2.7276001,
+            "lon": 134.5029907,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1878,
+        95,
+        110,
+        159,
+        1540
+      ],
+      "total_nm_reported": 3782,
+      "total_nm_calculated": 3782,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 18,
+      "code": "T-6",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tidore",
+          "facility": null
+        },
+        {
+          "nama": "Jailolo",
+          "facility": {
+            "id": 851,
+            "nama": "Jailolo",
+            "kab": 463,
+            "lat": 1.0571899,
+            "lon": 127.4694214,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1145,
+        23,
+        1168
+      ],
+      "total_nm_reported": 2336,
+      "total_nm_calculated": 2336,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 19,
+      "code": "T-7",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Merauke",
+          "facility": {
+            "id": 1000,
+            "nama": "Merauke",
+            "kab": 489,
+            "lat": -8.4782105,
+            "lon": 140.3900147,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Agats",
+          "facility": {
+            "id": 992,
+            "nama": "Agats",
+            "kab": 492,
+            "lat": -5.5385132,
+            "lon": 138.132019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Pomako",
+          "facility": {
+            "id": 1002,
+            "nama": "Pomako",
+            "kab": 496,
+            "lat": -4.8024902,
+            "lon": 136.7687988,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1692,
+        363,
+        99,
+        1477
+      ],
+      "total_nm_reported": 3631,
+      "total_nm_calculated": 3631,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 20,
+      "code": "T-8",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kisar",
+          "facility": {
+            "id": 927,
+            "nama": "Kisar",
+            "kab": 459,
+            "lat": -8.07986,
+            "lon": 127.1481,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Letti",
+          "facility": null
+        },
+        {
+          "nama": "Moa",
+          "facility": null
+        },
+        {
+          "nama": "Damer (Wulur)",
+          "facility": null
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        865,
+        34,
+        11,
+        81,
+        963
+      ],
+      "total_nm_reported": 1954,
+      "total_nm_calculated": 1954,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 21,
+      "code": "T-9",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Makassar",
+          "facility": {
+            "id": 831,
+            "nama": "Makassar",
+            "kab": 420,
+            "lat": -5.123291,
+            "lon": 119.4089966,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Morotai",
+          "facility": null
+        },
+        {
+          "nama": "Galela",
+          "facility": {
+            "id": 891,
+            "nama": "Galela",
+            "kab": 465,
+            "lat": 1.821228,
+            "lon": 127.8469849,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Maba",
+          "facility": null
+        },
+        {
+          "nama": "Weda",
+          "facility": {
+            "id": 875,
+            "nama": "Weda",
+            "kab": 464,
+            "lat": 0.3344116,
+            "lon": 127.882019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        437,
+        862,
+        72,
+        144,
+        125,
+        1205
+      ],
+      "total_nm_reported": 2845,
+      "total_nm_calculated": 2845,
+      "distance_check": "PASS",
+      "note": "Makassar: pelabuhan muat dan penerima muatan balik"
+    },
+    {
+      "no": 22,
+      "code": "T-10",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Wanci",
+          "facility": {
+            "id": 817,
+            "nama": "Wanci",
+            "kab": 429,
+            "lat": -5.3383789,
+            "lon": 123.53479,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Namrole",
+          "facility": {
+            "id": 919,
+            "nama": "Namrole",
+            "kab": 460,
+            "lat": -3.8515015,
+            "lon": 126.7319946,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        710,
+        216,
+        895
+      ],
+      "total_nm_reported": 1821,
+      "total_nm_calculated": 1821,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 23,
+      "code": "T-11",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Saumlaki",
+          "facility": {
+            "id": 954,
+            "nama": "Saumlaki",
+            "kab": 454,
+            "lat": -7.980896,
+            "lon": 131.291626,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Dobo",
+          "facility": {
+            "id": 921,
+            "nama": "Dobo",
+            "kab": 458,
+            "lat": -5.7570801,
+            "lon": 134.2382202,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1133,
+        231,
+        1313
+      ],
+      "total_nm_reported": 2677,
+      "total_nm_calculated": 2677,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 24,
+      "code": "T-12",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Badas",
+          "facility": {
+            "id": 624,
+            "nama": "Badas",
+            "kab": 286,
+            "lat": -8.4626437,
+            "lon": 117.3727467,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bima",
+          "facility": {
+            "id": 614,
+            "nama": "Bima",
+            "kab": 292,
+            "lat": -8.4475098,
+            "lon": 118.7122192,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        334,
+        118,
+        415
+      ],
+      "total_nm_reported": 867,
+      "total_nm_calculated": 867,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 25,
+      "code": "T-13",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tarakan",
+          "facility": {
+            "id": 700,
+            "nama": "Tarakan/ Malundung",
+            "kab": 370,
+            "lat": 3.2833862,
+            "lon": 117.5960083,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        854,
+        854
+      ],
+      "total_nm_reported": 1708,
+      "total_nm_calculated": 1708,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 26,
+      "code": "T-14",
+      "base": "Tanjung Perak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Namlea",
+          "facility": {
+            "id": 916,
+            "nama": "Namlea",
+            "kab": 455,
+            "lat": -3.2698975,
+            "lon": 127.0875855,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        992,
+        992
+      ],
+      "total_nm_reported": 1984,
+      "total_nm_calculated": 1984,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 27,
+      "code": "T-15",
+      "base": "Biak",
+      "page": 8,
+      "stops": [
+        {
+          "nama": "Biak",
+          "facility": {
+            "id": 993,
+            "nama": "Biak",
+            "kab": 475,
+            "lat": -1.1856689,
+            "lon": 136.0762329,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Teba",
+          "facility": null
+        },
+        {
+          "nama": "Bagusa",
+          "facility": null
+        },
+        {
+          "nama": "Trimuris",
+          "facility": null
+        },
+        {
+          "nama": "Kasonaweja",
+          "facility": null
+        },
+        {
+          "nama": "Teba",
+          "facility": null
+        },
+        {
+          "nama": "Biak",
+          "facility": {
+            "id": 993,
+            "nama": "Biak",
+            "kab": 475,
+            "lat": -1.1856689,
+            "lon": 136.0762329,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Brumsi",
+          "facility": null
+        },
+        {
+          "nama": "Biak",
+          "facility": {
+            "id": 993,
+            "nama": "Biak",
+            "kab": 475,
+            "lat": -1.1856689,
+            "lon": 136.0762329,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        120,
+        45,
+        25,
+        21,
+        91,
+        120,
+        35,
+        35
+      ],
+      "total_nm_reported": 492,
+      "total_nm_calculated": 492,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 28,
+      "code": "T-16",
+      "base": "Merauke (Kelapa Lima)",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Merauke (Kelapa Lima)",
+          "facility": null
+        },
+        {
+          "nama": "Kimaam",
+          "facility": null
+        },
+        {
+          "nama": "Moor",
+          "facility": {
+            "id": 999,
+            "nama": "Moor",
+            "kab": 491,
+            "lat": -6.91028,
+            "lon": 139.2202,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bade (Mapi)",
+          "facility": null
+        },
+        {
+          "nama": "Gantentiri (Bovendigul)",
+          "facility": null
+        },
+        {
+          "nama": "Merauke (Kelapa Lima)",
+          "facility": null
+        }
+      ],
+      "legs_nm": [
+        194,
+        180,
+        40,
+        105,
+        519
+      ],
+      "total_nm_reported": 1038,
+      "total_nm_calculated": 1038,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 29,
+      "code": "T-17",
+      "base": "Merauke (Kelapa Lima)",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Merauke (Kelapa Lima)",
+          "facility": null
+        },
+        {
+          "nama": "Atsy",
+          "facility": null
+        },
+        {
+          "nama": "Agats",
+          "facility": {
+            "id": 992,
+            "nama": "Agats",
+            "kab": 492,
+            "lat": -5.5385132,
+            "lon": 138.132019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Atsy",
+          "facility": null
+        },
+        {
+          "nama": "Senggo",
+          "facility": null
+        },
+        {
+          "nama": "Atsy",
+          "facility": null
+        },
+        {
+          "nama": "Merauke (Kelapa Lima)",
+          "facility": null
+        }
+      ],
+      "legs_nm": [
+        360,
+        86,
+        86,
+        96,
+        96,
+        360
+      ],
+      "total_nm_reported": 1084,
+      "total_nm_calculated": 1084,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 30,
+      "code": "T-18",
+      "base": "Timika (Pomako)",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Timika (Pomako)",
+          "facility": null
+        },
+        {
+          "nama": "Atsy",
+          "facility": null
+        },
+        {
+          "nama": "Eci",
+          "facility": null
+        },
+        {
+          "nama": "Atsy",
+          "facility": null
+        },
+        {
+          "nama": "Ewer",
+          "facility": null
+        },
+        {
+          "nama": "Agats",
+          "facility": {
+            "id": 992,
+            "nama": "Agats",
+            "kab": 492,
+            "lat": -5.5385132,
+            "lon": 138.132019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Sawaerma",
+          "facility": null
+        },
+        {
+          "nama": "Mamugu",
+          "facility": null
+        },
+        {
+          "nama": "Timika (Pomako)",
+          "facility": null
+        }
+      ],
+      "legs_nm": [
+        212,
+        110,
+        110,
+        82,
+        8,
+        66,
+        22,
+        610
+      ],
+      "total_nm_reported": 1220,
+      "total_nm_calculated": 1220,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 31,
+      "code": "T-19",
+      "base": "Timika (Pomako)",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Timika (Pomako)",
+          "facility": null
+        },
+        {
+          "nama": "Agats",
+          "facility": {
+            "id": 992,
+            "nama": "Agats",
+            "kab": 492,
+            "lat": -5.5385132,
+            "lon": 138.132019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Warse",
+          "facility": null
+        },
+        {
+          "nama": "Yosakor",
+          "facility": null
+        },
+        {
+          "nama": "Agats",
+          "facility": {
+            "id": 992,
+            "nama": "Agats",
+            "kab": 492,
+            "lat": -5.5385132,
+            "lon": 138.132019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Ayam",
+          "facility": null
+        },
+        {
+          "nama": "Katew",
+          "facility": null
+        },
+        {
+          "nama": "Agats",
+          "facility": {
+            "id": 992,
+            "nama": "Agats",
+            "kab": 492,
+            "lat": -5.5385132,
+            "lon": 138.132019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Yurfi",
+          "facility": null
+        },
+        {
+          "nama": "Komor",
+          "facility": null
+        },
+        {
+          "nama": "Agats",
+          "facility": {
+            "id": 992,
+            "nama": "Agats",
+            "kab": 492,
+            "lat": -5.5385132,
+            "lon": 138.132019,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Timika (Pomako)",
+          "facility": null
+        }
+      ],
+      "legs_nm": [
+        126,
+        24,
+        40,
+        64,
+        33,
+        20,
+        53,
+        23,
+        41,
+        64,
+        126
+      ],
+      "total_nm_reported": 614,
+      "total_nm_calculated": 614,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 32,
+      "code": "T-20",
+      "base": "Biak",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Biak",
+          "facility": {
+            "id": 993,
+            "nama": "Biak",
+            "kab": 475,
+            "lat": -1.1856689,
+            "lon": 136.0762329,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Manokwari",
+          "facility": {
+            "id": 976,
+            "nama": "Manokwari",
+            "kab": 482,
+            "lat": -0.8685913,
+            "lon": 134.0751953,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Numfor",
+          "facility": null
+        },
+        {
+          "nama": "Biak",
+          "facility": {
+            "id": 993,
+            "nama": "Biak",
+            "kab": 475,
+            "lat": -1.1856689,
+            "lon": 136.0762329,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        126,
+        51,
+        75
+      ],
+      "total_nm_reported": 252,
+      "total_nm_calculated": 252,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 33,
+      "code": "T-21",
+      "base": "Tanjung Perak",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Pulau Obi",
+          "facility": null
+        },
+        {
+          "nama": "Saketa",
+          "facility": {
+            "id": 872,
+            "nama": "Saketa",
+            "kab": 466,
+            "lat": -0.3392944,
+            "lon": 127.8187866,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tapeleo(Gimea)/Patani",
+          "facility": null
+        },
+        {
+          "nama": "Piru",
+          "facility": null
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1044,
+        22,
+        148,
+        1222,
+        1000
+      ],
+      "total_nm_reported": 3436,
+      "total_nm_calculated": 3436,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 34,
+      "code": "T-22",
+      "base": "Tanjung Perak",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bula",
+          "facility": {
+            "id": 952,
+            "nama": "Bula",
+            "kab": 452,
+            "lat": -3.06348,
+            "lon": 130.4514,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Elat",
+          "facility": {
+            "id": 953,
+            "nama": "Elat",
+            "kab": 453,
+            "lat": -5.65137,
+            "lon": 132.9965,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Larat",
+          "facility": {
+            "id": 956,
+            "nama": "Larat",
+            "kab": 454,
+            "lat": -7.15313,
+            "lon": 131.7138,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tepa",
+          "facility": {
+            "id": 942,
+            "nama": "Tepa",
+            "kab": 459,
+            "lat": -7.8699472,
+            "lon": 129.5906659,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1154,
+        221,
+        121,
+        152,
+        1056
+      ],
+      "total_nm_reported": 2704,
+      "total_nm_calculated": 2704,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 35,
+      "code": "T-23",
+      "base": "Tanjung Perak",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Reo",
+          "facility": {
+            "id": 647,
+            "nama": "Reo",
+            "kab": 302,
+            "lat": -8.2844849,
+            "lon": 120.453186,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        507,
+        507
+      ],
+      "total_nm_reported": 1014,
+      "total_nm_calculated": 1014,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 36,
+      "code": "T-24",
+      "base": "Tanjung Perak",
+      "page": 9,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Fak-Fak",
+          "facility": {
+            "id": 973,
+            "nama": "Fak-fak",
+            "kab": 483,
+            "lat": -2.9326782,
+            "lon": 132.3096314,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kaimana",
+          "facility": {
+            "id": 975,
+            "nama": "Kaimana",
+            "kab": 486,
+            "lat": -3.6646729,
+            "lon": 133.7590332,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tual (Pulau Pulau Kur & Tayando Tam)",
+          "facility": null
+        },
+        {
+          "nama": "Dobo",
+          "facility": {
+            "id": 921,
+            "nama": "Dobo",
+            "kab": 458,
+            "lat": -5.7570801,
+            "lon": 134.2382202,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1264,
+        180,
+        130,
+        117,
+        1313
+      ],
+      "total_nm_reported": 3004,
+      "total_nm_calculated": 3004,
+      "distance_check": "PASS",
+      "note": "Barang dibongkar di Tual untuk distribusi ke Kecamatan Pulau Pulau Kur dan Kecamatan Tayando Tam"
+    },
+    {
+      "no": 37,
+      "code": "T-25",
+      "base": "Tanjung Perak",
+      "page": 10,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Nunukan",
+          "facility": null
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        903,
+        903
+      ],
+      "total_nm_reported": 1806,
+      "total_nm_calculated": 1806,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 38,
+      "code": "T-26",
+      "base": "Tanjung Perak",
+      "page": 10,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Banggai",
+          "facility": {
+            "id": 769,
+            "nama": "Banggai",
+            "kab": 392,
+            "lat": -1.5895996,
+            "lon": 123.4993897,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        892,
+        892
+      ],
+      "total_nm_reported": 1784,
+      "total_nm_calculated": 1784,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 39,
+      "code": "T-27",
+      "base": "Tanjung Perak",
+      "page": 10,
+      "stops": [
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Babang",
+          "facility": {
+            "id": 856,
+            "nama": "Babang",
+            "kab": 466,
+            "lat": -0.6257935,
+            "lon": 127.604187,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Perak",
+          "facility": {
+            "id": 607,
+            "nama": "Tanjung Perak",
+            "kab": 264,
+            "lat": -7.1976929,
+            "lon": 112.7260132,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        1086,
+        1086
+      ],
+      "total_nm_reported": 2172,
+      "total_nm_calculated": 2172,
+      "distance_check": "PASS",
+      "note": ""
+    }
+  ]
+}

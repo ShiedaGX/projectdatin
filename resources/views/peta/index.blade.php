@@ -5508,6 +5508,2134 @@
 }
 
 /* END IAS PK MULTIMODAL SEGMENTS STYLE V1 */
+
+/* IAS COMMODITY DETAIL V4 */
+#pk-interactive-card .pk-commodity-detail-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #526b80;
+    margin: 6px 0;
+}
+#pk-interactive-card .pk-commodity-detail-body { padding: 10px 12px; }
+#pk-interactive-card .pk-commodity-detail-sector {
+    font-weight: 700;
+    font-size: 12px;
+    color: #164e63;
+    background: #eff7fa;
+    border-radius: 5px;
+    padding: 7px 9px;
+    margin: 8px 0 3px;
+}
+#pk-interactive-card .pk-commodity-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 3px;
+    border-bottom: 1px solid #e6edf3;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+#pk-interactive-card .pk-commodity-detail-row strong {
+    color: #0e7490;
+    text-align: right;
+}
+
+/* IAS OVERVIEW INSIDE DETAIL CARD V3 */
+#pk-overview-open[hidden],
+#pk-interactive-card .pk-embedded-overview[hidden],
+#pk-interactive-card .pk-interactive-section[hidden] {
+    display: none !important;
+}
+#pk-interactive-card .pk-embedded-overview {
+    margin: 16px 0;
+    padding-top: 12px;
+    border-top: 1px solid #e1e8ef;
+    min-width: 0;
+}
+#pk-interactive-card .pk-overview-scope {
+    margin: 0 0 9px;
+    color: #526b80;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .25px;
+}
+#pk-interactive-card .pk-external-overview {
+    display: block;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+#pk-interactive-card .pk-overview-fold {
+    min-width: 0;
+    margin: 8px 0;
+    border: 1px solid #dce5ee;
+    border-radius: 9px;
+    background: #fff;
+}
+#pk-interactive-card .pk-overview-fold > summary {
+    cursor: pointer;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #18324f;
+    background: #f4f8fa;
+    border-radius: 8px;
+}
+#pk-interactive-card .pk-overview-fold[open] > summary {
+    border-bottom: 1px solid #dce5ee;
+    border-radius: 8px 8px 0 0;
+}
+#pk-interactive-card .pk-overview-fold > summary:focus-visible {
+    outline: 2px solid #087f83;
+    outline-offset: -2px;
+}
+#pk-interactive-card .pk-external-overview .pk-overview-header {
+    margin: 0;
+    padding: 12px 12px 0;
+    border: 0;
+}
+#pk-interactive-card .pk-external-overview .pk-overview-header h2,
+#pk-interactive-card .pk-external-overview .pk-commodity-header h3 {
+    display: none;
+}
+#pk-interactive-card .pk-external-overview .pk-summary {
+    margin: 0;
+    padding: 12px;
+    border: 0;
+}
+#pk-interactive-card .pk-external-overview .pk-stat-grid,
+#pk-interactive-card .pk-external-overview .pk-distribution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#pk-interactive-card .pk-external-overview .pk-commodity-section {
+    height: auto;
+    padding: 12px;
+    border: 0;
+}
+#pk-interactive-card .pk-external-overview .pk-commodity-grid {
+    flex: none;
+    min-height: 0;
+    max-height: 220px;
+}
+#pk-interactive-card .pk-node-analysis {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+#pk-interactive-card .pk-node-analysis-heading h3 {
+    display: none;
+}
+#pk-interactive-card .pk-node-analysis-header {
+    padding: 12px;
+    flex-wrap: wrap;
+}
+#pk-interactive-card .pk-node-analysis-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+#pk-interactive-card .pk-node-panel {
+    padding: 12px;
+}
+#pk-interactive-card .pk-node-panel + .pk-node-panel {
+    border-left: 0;
+    border-top: 1px solid #e8edf3;
+}
+#pk-interactive-card .pk-node-analysis-footer {
+    padding: 12px;
+}
+/* IAS V7: explicit focus affordance for recommendation rows. */
+.pk-detail-map-focus {
+    border: 0;
+    padding: 2px 0;
+    background: transparent;
+    color: #087f83;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.pk-detail-map-focus:hover { color: #164e63; }
+.pk-detail-map-focus:focus-visible { outline: 2px solid #087f83; outline-offset: 3px; }
+/* IAS V6: detail wilayah dan analisis filter memiliki ruang tersendiri. */
+#pk-interactive-card .pk-direction-stats {
+    display: none;
+}
+#pk-interactive-card .pk-interactive-commodity-extra {
+    margin: 8px 0 14px;
+}
+#pk-interactive-card .pk-region-fold {
+    margin: 10px 0;
+    padding: 0;
+    border: 1px solid #dce5ee;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+#pk-interactive-card .pk-region-fold > summary {
+    cursor: pointer;
+    padding: 12px;
+    color: #18324f;
+    background: #f4f8fa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+#pk-interactive-card .pk-region-fold > summary > span {
+    display: block;
+    margin: 3px 0 0 18px;
+    font-size: 12px;
+    color: #64778c;
+}
+#pk-interactive-card .pk-region-fold > summary:focus-visible {
+    outline: 2px solid #087f83;
+    outline-offset: -2px;
+}
+#pk-interactive-card .pk-region-fold-content {
+    padding: 0 10px 10px;
+}
+#pk-interactive-card .pk-region-fold[open] > summary {
+    border-bottom: 1px solid #dce5ee;
+}
+
+
+/* ==================================================
+   IAS DETAIL SIMPUL VISUAL V10
+   CSS ONLY - NO FUNCTION CHANGES
+================================================== */
+
+#pk-interactive-card {
+    --detail-ink: #18324f;
+    --detail-muted: #64748b;
+    --detail-accent: #087f83;
+    --detail-border: #dce5ee;
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(15, 35, 55, .17);
+}
+
+/* HEADER */
+
+#pk-interactive-card .pk-interactive-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #f0faf9, #ffffff 80%);
+    border-bottom: 1px solid #dce8ed;
+    gap: 13px;
+}
+
+#pk-interactive-card .pk-interactive-pin {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #dff2ef;
+    color: #087f83;
+}
+
+#pk-interactive-card .pk-interactive-pin svg {
+    width: 23px;
+    height: 23px;
+}
+
+#pk-interactive-card .pk-interactive-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.1px;
+    font-weight: 750;
+    color: #64748b;
+}
+
+#pk-interactive-card .pk-interactive-title {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--detail-ink);
+}
+
+#pk-interactive-card .pk-interactive-subtitle {
+    font-size: 13px;
+    color: var(--detail-muted);
+}
+
+#pk-interactive-card .pk-interactive-close {
+    border-radius: 9px;
+}
+
+/* AREA SCROLL */
+
+#pk-interactive-card .pk-interactive-scroll {
+    background: #ffffff;
+    scrollbar-width: thin;
+    scrollbar-color: #c4d3de transparent;
+}
+
+/* STATISTIK SIMPUL */
+
+#pk-interactive-card .pk-interactive-stats {
+    gap: 10px;
+}
+
+#pk-interactive-card .pk-interactive-stat {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #dce5ee;
+    border-top: 3px solid #94a9bf;
+    background: linear-gradient(150deg, #ffffff, #f3f7fa);
+    box-shadow: 0 3px 8px rgba(24, 50, 79, .025);
+}
+
+#pk-interactive-card .pk-interactive-stat.out {
+    border-color: #cce5e1;
+    border-top-color: #0d9488;
+    background: linear-gradient(150deg, #ffffff, #edf8f6);
+}
+
+#pk-interactive-card .pk-interactive-stat.in {
+    border-color: #d8e6f5;
+    border-top-color: #4389c6;
+    background: linear-gradient(150deg, #ffffff, #eff6fd);
+}
+
+#pk-interactive-card .pk-interactive-stat span {
+    font-size: 12px;
+    font-weight: 650;
+    color: #64748b;
+}
+
+#pk-interactive-card .pk-interactive-stat strong {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    margin-top: 7px;
+}
+
+/* JUDUL SECTION */
+
+#pk-interactive-card .pk-interactive-section {
+    border-top-color: #e1e8ef;
+    margin-top: 18px;
+    padding-top: 17px;
+}
+
+#pk-interactive-card .pk-interactive-section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--detail-ink);
+    letter-spacing: -.15px;
+    margin-bottom: 12px;
+}
+
+/* MODA TRANSPORTASI */
+
+#pk-interactive-card .pk-interactive-tags {
+    gap: 8px;
+}
+
+#pk-interactive-card .pk-interactive-tag {
+    border-radius: 9px;
+    background: #f7f9fc;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 650;
+    border-color: #dce5ee;
+    color: #40566c;
+}
+
+#pk-interactive-card .pk-interactive-moda-line {
+    width: 18px;
+    height: 4px;
+    border-radius: 6px;
+}
+
+/* POTENSI UNGGULAN DAERAH ASAL */
+
+#pk-interactive-card .pk-interactive-commodity-extra {
+    margin-top: 15px;
+    margin-bottom: 18px;
+}
+
+#pk-interactive-card .pk-interactive-commodity-extra > .pk-overview-fold {
+    border: 1px solid #cce2e3;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+#pk-interactive-card .pk-interactive-commodity-extra > .pk-overview-fold > summary {
+    padding: 14px;
+    background: #edf7f7;
+    color: #155e63;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+#pk-interactive-card .pk-commodity-detail-list {
+    padding: 12px;
+}
+
+#pk-interactive-card .pk-commodity-detail-note {
+    font-size: 12px;
+    line-height: 1.65;
+    color: #64748b;
+    margin: 4px 0 12px;
+}
+
+#pk-interactive-card .pk-commodity-report {
+    border-radius: 10px;
+    border-color: #dce5ee;
+}
+
+#pk-interactive-card .pk-commodity-report > summary {
+    background: #f5f8fb;
+    padding: 12px;
+    font-size: 13px;
+    color: #18324f;
+}
+
+#pk-interactive-card .pk-commodity-detail-body {
+    padding: 14px;
+}
+
+#pk-interactive-card .pk-commodity-detail-sector {
+    background: #eff6f7;
+    color: #155e63;
+    font-size: 12px;
+    font-weight: 750;
+    padding: 8px 10px;
+    border-radius: 7px;
+    margin-top: 8px;
+}
+
+#pk-interactive-card .pk-commodity-detail-row {
+    padding: 9px 5px;
+    font-size: 13px;
+}
+
+#pk-interactive-card .pk-commodity-detail-row strong {
+    color: #087f83;
+    font-weight: 750;
+}
+
+/* FILTER ARAH KONEKTIVITAS */
+
+#pk-interactive-card .pk-direction-control-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+#pk-interactive-card .pk-direction-switch {
+    background: #eef3f7;
+    border: 1px solid #dce5ee;
+    border-radius: 11px;
+    padding: 5px;
+    gap: 5px;
+}
+
+#pk-interactive-card .pk-direction-switch button {
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#pk-interactive-card .pk-direction-switch button[aria-pressed="true"] {
+    background: #ffffff;
+    color: #087f83;
+    box-shadow: 0 2px 7px rgba(24, 50, 79, .09);
+}
+
+#pk-interactive-card .pk-direction-hint {
+    background: #f3f8fb;
+    border: 1px solid #e0e9f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* KELOMPOK HUBUNGAN */
+
+#pk-interactive-card .pk-interactive-body .pk-direction {
+    border-radius: 13px;
+    padding: 13px;
+    margin-top: 15px;
+}
+
+#pk-interactive-card .pk-direction-out {
+    background: #f4faf9;
+    border-color: #dcece8;
+}
+
+#pk-interactive-card .pk-direction-in {
+    background: #f3f7fc;
+    border-color: #dce6f2;
+}
+
+/* CARD DAERAH TUJUAN */
+
+#pk-interactive-card .pk-region-fold {
+    border: 1px solid #d8e3ec;
+    border-radius: 12px;
+    margin: 10px 0;
+    padding: 0;
+    background: #ffffff;
+    box-shadow: 0 3px 8px rgba(24, 50, 79, .035);
+}
+
+#pk-interactive-card .pk-region-fold > summary {
+    background: #ffffff;
+    color: #18324f;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+#pk-interactive-card .pk-region-fold > summary:hover {
+    background: #f1f8f8;
+    color: #087f83;
+}
+
+#pk-interactive-card .pk-region-fold[open] {
+    border-color: #b8d8d9;
+}
+
+#pk-interactive-card .pk-region-fold[open] > summary {
+    background: #eaf5f5;
+    color: #155e63;
+    border-bottom-color: #d1e6e6;
+}
+
+#pk-interactive-card .pk-region-fold > summary > span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+#pk-interactive-card .pk-region-fold-content {
+    padding: 10px;
+}
+
+/* LAPORAN INDUK */
+
+#pk-interactive-card .pk-region-fold .pk-report-card {
+    background: #ffffff;
+    border: 1px solid #e0e7ee;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 0 0 10px;
+}
+
+#pk-interactive-card .pk-region-fold .pk-report-card:last-child {
+    margin-bottom: 0;
+}
+
+#pk-interactive-card .pk-region-fold .pk-report-number {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    color: #71849a;
+    text-transform: uppercase;
+}
+
+#pk-interactive-card .pk-region-fold .pk-report-card p {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 6px 0;
+    color: #52677d;
+}
+
+#pk-interactive-card .pk-region-fold .pk-report-card p strong {
+    color: #18324f;
+    font-weight: 750;
+}
+
+/* TOMBOL LIHAT RUTE */
+
+#pk-interactive-card .pk-region-fold .pk-report-mode {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top-color: #e2e9ef;
+}
+
+#pk-interactive-card .pk-region-fold .pk-report-focus {
+    background: #edf7f7;
+    border: 1px solid #c5e1e1;
+    color: #087f83;
+    border-radius: 9px;
+    padding: 11px 13px;
+    font-size: 13px;
+    font-weight: 750;
+    margin-top: 5px;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+#pk-interactive-card .pk-region-fold .pk-report-focus:hover {
+    background: #dff1ef;
+    border-color: #8fc6c2;
+    color: #075e62;
+}
+
+#pk-interactive-card .pk-region-fold .pk-report-focus:focus-visible {
+    outline: 2px solid #087f83;
+    outline-offset: 2px;
+}
+
+/* TABEL KOMODITAS */
+
+#pk-interactive-card .pk-region-fold table {
+    border: 1px solid #dce5ee;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    margin-top: 14px;
+    background: #ffffff;
+    font-size: 13px;
+}
+
+#pk-interactive-card .pk-region-fold table th {
+    background: #eef4f8;
+    font-size: 12px;
+    font-weight: 750;
+    color: #40566c;
+    padding: 11px 10px;
+}
+
+#pk-interactive-card .pk-region-fold table th:first-child {
+    border-top-left-radius: 9px;
+}
+
+#pk-interactive-card .pk-region-fold table th:last-child {
+    border-top-right-radius: 9px;
+}
+
+#pk-interactive-card .pk-region-fold table td {
+    padding: 11px 10px;
+    border-bottom-color: #edf1f5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#pk-interactive-card .pk-region-fold table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#pk-interactive-card .pk-region-fold table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#pk-interactive-card .pk-region-fold table th:last-child,
+#pk-interactive-card .pk-region-fold table td:last-child {
+    text-align: right;
+}
+
+#pk-interactive-card .pk-region-fold table td:last-child {
+    color: #087f83;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+/* FOOTER */
+
+#pk-interactive-card .pk-interactive-footer {
+    background: #f5f8fb;
+    border-top: 1px solid #dce5ee;
+    color: #64748b;
+    font-size: 11px;
+    padding: 12px 18px;
+}
+
+/* END IAS DETAIL SIMPUL VISUAL V10 */
+
+
+
+/* ==================================================
+   IAS FILTER VISUAL V11
+   CSS ONLY - NO FUNCTION CHANGES
+================================================== */
+
+#pk-filterbar {
+    --filter-ink: #183a5c;
+    --filter-muted: #64748b;
+    --filter-accent: #087f83;
+    --filter-border: #dce5ee;
+    padding: 16px 18px;
+    border: 1px solid #dce6ed;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .98);
+    box-shadow: 0 12px 36px rgba(24, 50, 79, .14);
+}
+
+/* FILTER UTAMA */
+
+#pk-filterbar .pk-fb-main {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#pk-filterbar .pk-fb-main > .pk-field {
+    flex: 1 1 135px;
+    min-width: 120px;
+    max-width: none;
+}
+
+#pk-filterbar .pk-fb-main > .pk-fb-search {
+    flex: 1.6 1 220px;
+    min-width: 180px;
+}
+
+#pk-filterbar .pk-fb-main > .pk-fb-klas {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* LABEL DAN INPUT */
+
+#pk-filterbar .pk-field label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #52677d;
+    letter-spacing: .05px;
+    margin-bottom: 7px;
+    line-height: 1.4;
+}
+
+#pk-filterbar input:not([type="checkbox"]):not([type="radio"]),
+#pk-filterbar select {
+    min-height: 40px;
+    border: 1px solid #d9e3ed;
+    border-radius: 9px;
+    background-color: #f8fafc;
+    color: #183a5c;
+    font-size: 12px;
+    font-weight: 550;
+    padding: 9px 12px;
+    box-shadow: none;
+    transition: border-color .15s ease,
+                background-color .15s ease,
+                box-shadow .15s ease;
+}
+
+#pk-filterbar select {
+    padding-right: 30px;
+}
+
+#pk-filterbar input:not([type="checkbox"]):not([type="radio"]):hover,
+#pk-filterbar select:hover {
+    border-color: #b8cbdc;
+    background-color: #ffffff;
+}
+
+#pk-filterbar input:not([type="checkbox"]):not([type="radio"]):focus,
+#pk-filterbar select:focus {
+    border-color: #73b9bb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(8, 127, 131, .09);
+}
+
+#pk-filterbar input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+/* SEARCH */
+
+#pk-filterbar #pk-search {
+    padding-left: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23768ba1' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-position: 11px center;
+    background-repeat: no-repeat;
+}
+
+#pk-filterbar .pk-search-results {
+    border-radius: 11px;
+    border-color: #dce5ee;
+    box-shadow: 0 14px 30px rgba(24, 50, 79, .16);
+}
+
+/* KLASIFIKASI DAERAH */
+
+#pk-filterbar #pk-klas {
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#pk-filterbar #pk-klas .pk-toggle {
+    min-height: 40px;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* TOMBOL FILTER */
+
+#pk-filterbar .pk-fb-btn,
+#pk-filterbar .pk-reset-filter {
+    min-height: 40px;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background-color .15s ease,
+                border-color .15s ease;
+}
+
+#pk-filterbar .pk-fb-btn {
+    background: #edf4f8;
+    border-color: #d5e3ee;
+    color: #183a5c;
+}
+
+#pk-filterbar .pk-fb-btn:hover {
+    background: #e1edf4;
+}
+
+#pk-filterbar .pk-fb-btn.is-open,
+#pk-filterbar .pk-fb-btn[aria-expanded="true"] {
+    background: #183a5c;
+    border-color: #183a5c;
+    color: #ffffff;
+}
+
+#pk-filterbar .pk-reset-filter {
+    background: #ffffff;
+    border-color: #dce5ee;
+    color: #52677d;
+}
+
+#pk-filterbar .pk-reset-filter:hover {
+    background: #fff5f5;
+    border-color: #edcaca;
+    color: #b45353;
+}
+
+/* FILTER TAMBAHAN */
+
+#pk-filterbar .pk-fb-more {
+    margin-top: 15px;
+    padding: 14px;
+    border: 1px solid #e0e8ef;
+    border-radius: 12px;
+    background: #f7f9fc;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+#pk-filterbar .pk-fb-more[hidden] {
+    display: none !important;
+}
+
+#pk-filterbar .pk-fb-more > .pk-field {
+    flex: 1 1 160px;
+    min-width: 140px;
+    max-width: 240px;
+}
+
+#pk-filterbar .pk-fb-more > .pk-period-field {
+    flex: 1 1 280px;
+    max-width: 340px;
+}
+
+#pk-filterbar .pk-fb-more input:not([type="checkbox"]):not([type="radio"]),
+#pk-filterbar .pk-fb-more select {
+    background-color: #ffffff;
+}
+
+/* PEMBATAS TAMPILAN PETA */
+
+#pk-filterbar .pk-fb-sep {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 0;
+    padding: 12px 0 2px;
+    border-top: 1px solid #dce5ee;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #155e63;
+}
+
+#pk-filterbar .pk-fb-sep::before {
+    content: "";
+    width: 4px;
+    height: 15px;
+    border-radius: 4px;
+    background: #087f83;
+}
+
+/* JARINGAN JALAN DAN RADIUS */
+
+#pk-filterbar .pk-road-field {
+    flex: 1 1 170px;
+    max-width: 220px;
+}
+
+#pk-filterbar .pk-field.pk-spatial-radius-field {
+    flex: 0 1 140px;
+    max-width: 160px;
+}
+
+#pk-filterbar #pk-road-status {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+/* LAYER FASILITAS */
+
+#pk-filterbar .pk-field.pk-facility-field {
+    flex: 1 1 650px !important;
+    max-width: none !important;
+    min-width: 0 !important;
+}
+
+#pk-filterbar .pk-facility-controls {
+    gap: 12px;
+}
+
+#pk-filterbar .pk-facility-toggle-field {
+    flex: 0 1 170px;
+    min-width: 155px;
+}
+
+#pk-filterbar #pk-facility-options {
+    gap: 12px;
+    flex: 1 1 450px;
+    min-width: 0;
+}
+
+#pk-filterbar #pk-facility-options[hidden] {
+    display: none !important;
+}
+
+#pk-filterbar .pk-facility-source-field {
+    flex: 1 1 165px;
+    min-width: 140px;
+    max-width: 220px;
+}
+
+#pk-filterbar .pk-facility-mode-field {
+    flex: 2 1 300px;
+    min-width: 0;
+}
+
+/* CHECKBOX LAYER */
+
+#pk-filterbar .pk-facility-switch {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border-color: #d9e3ed;
+    background: #ffffff;
+    color: #40566c;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+#pk-filterbar .pk-facility-switch:has(input:checked) {
+    background: #edf7f6;
+    border-color: #badbd8;
+    color: #155e63;
+}
+
+#pk-filterbar .pk-facility-field input[type="checkbox"] {
+    accent-color: #087f83;
+}
+
+/* JENIS FASILITAS */
+
+#pk-filterbar .pk-facility-modes {
+    gap: 7px;
+    min-height: 40px;
+}
+
+#pk-filterbar .pk-facility-chip {
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border-color: #dce5ee;
+    background: #ffffff;
+    font-size: 11px;
+    font-weight: 650;
+    transition: background-color .15s ease,
+                border-color .15s ease;
+}
+
+#pk-filterbar .pk-facility-chip:hover {
+    border-color: #a9c8ce;
+    background: #f0f8f8;
+}
+
+#pk-filterbar .pk-facility-chip:has(input:checked) {
+    background: #edf7f6;
+    border-color: #bddbd9;
+    color: #155e63;
+}
+
+#pk-filterbar .pk-facility-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    box-shadow: 0 0 0 2px rgba(100, 116, 139, .08);
+}
+
+/* INFORMASI JUMLAH FASILITAS */
+
+#pk-filterbar .pk-facility-meta {
+    padding: 8px 10px;
+    margin-top: 0;
+    gap: 10px;
+    border: 1px solid #e0e8ef;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+#pk-filterbar .pk-facility-meta strong {
+    color: #087f83;
+    font-weight: 750;
+    font-size: 12px;
+}
+
+#pk-filterbar .pk-facility-meta small {
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* PERIODE KHUSUS */
+
+#pk-filterbar .pk-period-dates {
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#pk-filterbar .pk-period-apply {
+    border-radius: 8px;
+    min-height: 36px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    #pk-filterbar .pk-fb-main {
+        gap: 10px;
+    }
+
+    #pk-filterbar .pk-fb-main > .pk-field {
+        flex: 1 1 145px;
+    }
+
+    #pk-filterbar .pk-fb-main > .pk-fb-search {
+        flex: 2 1 220px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #pk-filterbar {
+        padding: 12px;
+    }
+
+    #pk-filterbar .pk-fb-main > .pk-field,
+    #pk-filterbar .pk-fb-more > .pk-field {
+        flex: 1 1 135px;
+        min-width: 120px;
+        max-width: none;
+    }
+
+    #pk-filterbar .pk-fb-main > .pk-fb-search {
+        flex: 1 1 100%;
+    }
+
+    #pk-filterbar .pk-fb-more {
+        padding: 10px;
+    }
+
+    #pk-filterbar .pk-facility-toggle-field,
+    #pk-filterbar .pk-facility-source-field,
+    #pk-filterbar .pk-facility-mode-field {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+}
+
+/* END IAS FILTER VISUAL V11 */
+
+
+
+/* ==================================================
+   IAS FILTER COMPACT V12
+   LAYOUT ONLY - NO FUNCTION CHANGES
+================================================== */
+
+#pk-filterbar {
+    padding: 12px 14px;
+    border-radius: 14px;
+}
+
+/* FILTER UTAMA */
+
+#pk-filterbar .pk-fb-main {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1.65fr)
+        minmax(115px, 1fr)
+        repeat(4, minmax(105px, 1fr))
+        auto auto;
+    gap: 8px;
+    align-items: end;
+}
+
+#pk-filterbar .pk-fb-main > .pk-field {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+}
+
+#pk-filterbar .pk-field label {
+    font-size: 11px;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+
+#pk-filterbar input:not([type="checkbox"]):not([type="radio"]),
+#pk-filterbar select {
+    min-height: 36px;
+    height: 36px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 12px;
+}
+
+#pk-filterbar #pk-klas .pk-toggle,
+#pk-filterbar .pk-fb-btn,
+#pk-filterbar .pk-reset-filter {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+/* FILTER TAMBAHAN */
+
+#pk-filterbar .pk-fb-more:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 9px;
+    padding: 10px;
+    margin-top: 10px;
+    align-items: end !important;
+    border-radius: 11px;
+}
+
+#pk-filterbar .pk-fb-more > .pk-field {
+    grid-column: span 3;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+}
+
+/* JARAK DAN PERIODE */
+
+#pk-filterbar .pk-fb-more > .pk-field:has(#pk-jarak) {
+    grid-column: span 4;
+}
+
+#pk-filterbar .pk-fb-more > .pk-period-field {
+    grid-column: span 8;
+    max-width: none;
+    min-width: 0;
+}
+
+#pk-filterbar .pk-fb-more:has(#pk-status-monitoring)
+    > .pk-field:has(#pk-jarak),
+
+#pk-filterbar .pk-fb-more:has(#pk-status-monitoring)
+    > .pk-field:has(#pk-status-monitoring) {
+    grid-column: span 3;
+}
+
+#pk-filterbar .pk-fb-more:has(#pk-status-monitoring)
+    > .pk-period-field {
+    grid-column: span 6;
+}
+
+/* PEMISAH TAMPILAN PETA */
+
+#pk-filterbar .pk-fb-sep {
+    grid-column: 1 / -1;
+    padding: 9px 0 1px;
+    margin: 0;
+    border-top: 1px solid #dce5ee;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* PENGATURAN JALAN DAN RADIUS */
+
+#pk-filterbar .pk-fb-more > .pk-road-field {
+    grid-column: span 3;
+    max-width: none;
+}
+
+#pk-filterbar .pk-fb-more > .pk-spatial-radius-field {
+    grid-column: span 2;
+    max-width: none;
+}
+
+/* LAYER FASILITAS */
+
+#pk-filterbar .pk-fb-more > .pk-facility-field {
+    grid-column: span 7;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+#pk-filterbar .pk-facility-controls {
+    display: grid;
+    grid-template-columns: minmax(125px, .9fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 8px;
+}
+
+#pk-filterbar .pk-facility-toggle-field {
+    min-width: 0;
+    max-width: none;
+}
+
+#pk-filterbar #pk-facility-options:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) minmax(0, 2.4fr);
+    align-items: start;
+    gap: 7px;
+}
+
+#pk-filterbar .pk-facility-source-field,
+#pk-filterbar .pk-facility-mode-field {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+}
+
+#pk-filterbar .pk-facility-switch {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 11px;
+    white-space: normal;
+}
+
+#pk-filterbar .pk-facility-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    min-height: 0;
+}
+
+#pk-filterbar .pk-facility-chip {
+    min-height: 24px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    gap: 4px;
+}
+
+/* JUMLAH FASILITAS TANPA KOTAK PANJANG */
+
+#pk-filterbar .pk-facility-meta {
+    grid-column: 1 / -1;
+    border: 0;
+    background: transparent;
+    padding: 0 2px;
+    margin: 0;
+    min-height: 0;
+    gap: 8px;
+    line-height: 1.4;
+}
+
+#pk-filterbar .pk-facility-meta strong {
+    font-size: 11px;
+}
+
+#pk-filterbar .pk-facility-meta small {
+    font-size: 10px;
+}
+
+#pk-filterbar #pk-facility-detail:not(:empty) {
+    grid-column: 1 / -1;
+}
+
+/* LAYER NONAKTIF TETAP TERSEMBUNYI */
+
+#pk-filterbar #pk-fb-more[hidden],
+#pk-filterbar #pk-facility-options[hidden] {
+    display: none !important;
+}
+
+/* DESKTOP MENENGAH */
+
+@media (max-width: 1200px) {
+
+    #pk-filterbar .pk-fb-main {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #pk-filterbar .pk-fb-more > .pk-facility-field {
+        grid-column: 1 / -1;
+    }
+
+    #pk-filterbar .pk-facility-controls {
+        grid-template-columns: minmax(150px, 1fr) 4fr;
+    }
+
+    #pk-filterbar .pk-facility-modes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* LAYAR KECIL */
+
+@media (max-width: 768px) {
+
+    #pk-filterbar .pk-fb-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #pk-filterbar .pk-fb-main > .pk-fb-search {
+        grid-column: 1 / -1;
+    }
+
+    #pk-filterbar .pk-fb-more > .pk-field {
+        grid-column: span 6;
+    }
+
+    #pk-filterbar .pk-fb-more > .pk-period-field {
+        grid-column: 1 / -1;
+    }
+
+    #pk-filterbar .pk-facility-controls,
+    #pk-filterbar #pk-facility-options:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #pk-filterbar .pk-facility-modes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* END IAS FILTER COMPACT V12 */
+
+
+
+/* ==================================================
+   IAS FILTER ALIGNMENT V13
+   CSS ONLY - NO FUNCTION CHANGES
+================================================== */
+
+#pk-filterbar .pk-fb-main {
+    align-items: end;
+    column-gap: 8px;
+    row-gap: 10px;
+}
+
+/* Seragamkan posisi label */
+
+#pk-filterbar .pk-fb-main > .pk-field {
+    align-self: end;
+    min-width: 0;
+    margin: 0;
+}
+
+#pk-filterbar .pk-fb-main .pk-field > label {
+    display: flex;
+    align-items: flex-end;
+    min-height: 28px;
+    line-height: 14px;
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* Seragamkan seluruh input dan tombol */
+
+#pk-filterbar .pk-fb-main input:not([type="checkbox"]):not([type="radio"]),
+#pk-filterbar .pk-fb-main select,
+#pk-filterbar .pk-fb-main .pk-toggle,
+#pk-filterbar .pk-fb-main .pk-fb-btn,
+#pk-filterbar .pk-fb-main .pk-reset-filter {
+    box-sizing: border-box;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+/* Input dan dropdown */
+
+#pk-filterbar .pk-fb-main input:not([type="checkbox"]):not([type="radio"]),
+#pk-filterbar .pk-fb-main select {
+    width: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: normal;
+}
+
+/* Posisi teks tombol */
+
+#pk-filterbar .pk-fb-main .pk-toggle,
+#pk-filterbar .pk-fb-main .pk-fb-btn,
+#pk-filterbar .pk-fb-main .pk-reset-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+/* Klasifikasi */
+
+#pk-filterbar #pk-klas {
+    align-items: center;
+    margin-bottom: 0;
+}
+
+/* Perbaikan proporsi desktop */
+
+@media (min-width: 1201px) {
+
+    #pk-filterbar .pk-fb-main {
+        grid-template-columns:
+            minmax(170px, 1.55fr)
+            minmax(112px, 1fr)
+            minmax(110px, 1fr)
+            minmax(110px, 1fr)
+            minmax(135px, 1.2fr)
+            minmax(125px, 1.1fr)
+            auto
+            auto;
+    }
+
+}
+
+/* END IAS FILTER ALIGNMENT V13 */
+
+
+
+/* ==================================================
+   IAS MULTIMODA HORIZONTAL V16 FIX
+   PRESENTATION ONLY
+================================================== */
+
+#pk-interactive-card .pk-journey-card,
+#pk-detail .pk-journey-card {
+    min-width: 0;
+    border-radius: 12px;
+    padding: 12px;
+    gap: 10px;
+    background: #f8fafc;
+}
+
+/* TIMELINE HORIZONTAL */
+
+#pk-interactive-card .pk-journey-steps,
+#pk-detail .pk-journey-steps {
+    display: grid;
+    grid-template-columns:
+        minmax(75px, 1fr)
+        minmax(65px, .85fr)
+        minmax(75px, 1fr)
+        minmax(65px, .85fr)
+        minmax(75px, 1fr)
+        minmax(65px, .85fr)
+        minmax(75px, 1fr);
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    min-width: 0;
+    padding: 12px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+/* TITIK WILAYAH DAN FASILITAS */
+
+#pk-interactive-card .pk-journey-node,
+#pk-detail .pk-journey-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 85px;
+    padding: 10px 5px;
+    background: #fff;
+    border: 1px solid #dce5ed;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#pk-interactive-card .pk-journey-node-dot,
+#pk-detail .pk-journey-node-dot {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(24, 50, 79, .07);
+}
+
+/* SEGMEN PENGHUBUNG */
+
+#pk-interactive-card .pk-journey-leg,
+#pk-detail .pk-journey-leg {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    padding: 8px 2px 12px;
+    border-left: 0;
+    border-bottom-width: 2px;
+    border-bottom-style: dashed;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#pk-interactive-card .pk-journey-leg::after,
+#pk-detail .pk-journey-leg::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -5px;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+/* ROUTING AKSES DARAT: DUA KOLOM */
+
+#pk-interactive-card [data-pk-access-panel],
+#pk-detail [data-pk-access-panel] {
+    min-width: 0;
+}
+
+#pk-interactive-card [data-pk-access-panel] > .pk-journey-card,
+#pk-detail [data-pk-access-panel] > .pk-journey-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #d8e5e9;
+    background: #eef5f6;
+    border-radius: 11px;
+}
+
+#pk-interactive-card [data-pk-access-panel] > .pk-journey-card > strong,
+#pk-detail [data-pk-access-panel] > .pk-journey-card > strong {
+    grid-column: 1 / -1;
+    color: #18324f;
+    font-size: 13px;
+}
+
+#pk-interactive-card [data-pk-access-panel] > .pk-journey-card > div,
+#pk-detail [data-pk-access-panel] > .pk-journey-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #dce5ed;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+#pk-interactive-card [data-pk-access-panel] b,
+#pk-detail [data-pk-access-panel] b {
+    color: #18324f;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#pk-interactive-card [data-pk-access-panel] small,
+#pk-detail [data-pk-access-panel] small {
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#pk-interactive-card [data-pk-access-panel] > .pk-journey-card > small,
+#pk-detail [data-pk-access-panel] > .pk-journey-card > small {
+    grid-column: 1 / -1;
+}
+
+#pk-interactive-card [data-pk-access-panel] button,
+#pk-detail [data-pk-access-panel] button {
+    width: 100%;
+    margin-top: auto;
+    min-height: 34px;
+    padding: 7px;
+    color: #087f83;
+    background: #edf7f7;
+    border: 1px solid #cce2e3;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+#pk-interactive-card [data-pk-access-panel] button:not(:disabled):hover,
+#pk-detail [data-pk-access-panel] button:not(:disabled):hover {
+    background: #dcefed;
+}
+
+/* TAB PILIHAN MODA */
+
+#pk-interactive-card .pk-journey-mode-buttons,
+#pk-detail .pk-journey-mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid #dce5ed;
+    border-radius: 9px;
+    background: #eaf0f5;
+}
+
+#pk-interactive-card .pk-journey-mode-buttons button,
+#pk-detail .pk-journey-mode-buttons button {
+    flex: 1 1 90px;
+    min-height: 34px;
+    border-radius: 7px;
+    font-weight: 650;
+}
+
+#pk-interactive-card .pk-journey-mode-buttons button[aria-pressed="true"],
+#pk-detail .pk-journey-mode-buttons button[aria-pressed="true"] {
+    background: #183a5c;
+    border-color: #183a5c;
+    color: #ffffff;
+}
+
+@media (max-width: 480px) {
+    #pk-interactive-card [data-pk-access-panel] > .pk-journey-card,
+    #pk-detail [data-pk-access-panel] > .pk-journey-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* END IAS MULTIMODA HORIZONTAL V16 FIX */
+
+
+
+/* ==================================================
+   IAS JOURNEY VISUAL V17
+   CSS ONLY - NO FUNCTION CHANGES
+================================================== */
+
+/* KARTU PERJALANAN */
+
+#pk-interactive-card .pk-journey-card:has(> .pk-journey-steps),
+#pk-detail .pk-journey-card:has(> .pk-journey-steps) {
+    padding: 14px;
+    border: 1px solid #dce5ed;
+    border-radius: 14px;
+    background: #ffffff;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* JUDUL PERJALANAN */
+
+#pk-interactive-card .pk-journey-card:has(> .pk-journey-steps) > strong,
+#pk-detail .pk-journey-card:has(> .pk-journey-steps) > strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #18324f;
+    letter-spacing: -.25px;
+}
+
+#pk-interactive-card .pk-journey-card:has(> .pk-journey-steps) > strong::before,
+#pk-detail .pk-journey-card:has(> .pk-journey-steps) > strong::before {
+    content: "";
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: #e7f4f3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087f83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M9 18h6a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h6'/%3E%3Ccircle cx='18' cy='4' r='3'/%3E%3C/svg%3E");
+    background-size: 21px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* KETERANGAN */
+
+#pk-interactive-card .pk-journey-card:has(> .pk-journey-steps) > small,
+#pk-detail .pk-journey-card:has(> .pk-journey-steps) > small {
+    font-size: 11px;
+    line-height: 1.65;
+    color: #64748b;
+}
+
+/* TIMELINE HORIZONTAL */
+
+#pk-interactive-card .pk-journey-steps,
+#pk-detail .pk-journey-steps {
+    display: grid;
+    grid-template-columns:
+        minmax(52px, 1fr)
+        minmax(45px, .8fr)
+        minmax(52px, 1fr)
+        minmax(45px, .8fr)
+        minmax(52px, 1fr)
+        minmax(45px, .8fr)
+        minmax(52px, 1fr);
+    align-items: start;
+    gap: 0;
+    padding: 16px 8px 12px;
+    border: 1px solid #e0e8ef;
+    border-radius: 11px;
+    background: linear-gradient(
+        180deg,
+        #f3f7fa 0%,
+        #fbfdff 100%
+    );
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+/* TITIK ASAL DAN TRANSIT */
+
+#pk-interactive-card .pk-journey-node,
+#pk-detail .pk-journey-node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 95px;
+    padding: 35px 3px 4px;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* TITIK TIMELINE */
+
+#pk-interactive-card .pk-journey-node-dot,
+#pk-detail .pk-journey-node-dot {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    border: 3px solid #ffffff;
+    box-shadow:
+        0 0 0 1px #a9becb,
+        0 0 0 5px #e4edf3;
+    z-index: 1;
+}
+
+/* NAMA FASILITAS TETAP INTERAKTIF */
+
+#pk-interactive-card .pk-journey-node b,
+#pk-detail .pk-journey-node b,
+#pk-interactive-card .pk-journey-node button,
+#pk-detail .pk-journey-node button,
+#pk-interactive-card .pk-journey-node a,
+#pk-detail .pk-journey-node a {
+    max-width: 100%;
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#pk-interactive-card .pk-journey-node button:not(:disabled):hover,
+#pk-detail .pk-journey-node button:not(:disabled):hover,
+#pk-interactive-card .pk-journey-node a:hover,
+#pk-detail .pk-journey-node a:hover {
+    color: #075e62;
+}
+
+/* GARIS SEGMEN */
+
+#pk-interactive-card .pk-journey-leg,
+#pk-detail .pk-journey-leg {
+    position: relative;
+    box-sizing: border-box;
+    align-self: start;
+    margin: 0;
+    height: 43px;
+    min-width: 0;
+    padding: 0 1px 8px;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    border-bottom-width: 2px;
+    border-bottom-style: dashed;
+    border-radius: 0;
+    background: transparent;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.4;
+    text-align: center;
+    color: #52677d;
+}
+
+/* PANAH PENGHUBUNG */
+
+#pk-interactive-card .pk-journey-leg::after,
+#pk-detail .pk-journey-leg::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -4px;
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-top: 2px solid;
+    border-right: 2px solid;
+    border-color: inherit;
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+/* RUANG UNTUK NAMA PANJANG */
+
+#pk-interactive-card .pk-journey-node:hover,
+#pk-detail .pk-journey-node:hover {
+    background: transparent;
+}
+
+/* PANEL YANG SEMPIT TETAP BISA DIGESER */
+
+@media (max-width: 480px) {
+    #pk-interactive-card .pk-journey-steps,
+    #pk-detail .pk-journey-steps {
+        grid-template-columns:
+            65px 55px
+            65px 55px
+            65px 55px
+            65px;
+    }
+}
+
+/* END IAS JOURNEY VISUAL V17 */
+
+
+
+/* IAS ACTIVE MODA STYLE V18 */
+
+#pk-interactive-card .pk-journey-analysis-label,
+#pk-detail .pk-journey-analysis-label {
+    padding-top: 12px;
+    margin-top: 2px;
+    border-top: 1px solid #dce5ed;
+    font-size: 13px;
+    font-weight: 750;
+    color: #18324f;
+}
+
+#pk-interactive-card .pk-journey-mode-buttons,
+#pk-detail .pk-journey-mode-buttons {
+    margin-bottom: 2px;
+}
+
+#pk-interactive-card .pk-journey-mode-buttons
+button[aria-pressed="true"],
+#pk-detail .pk-journey-mode-buttons
+button[aria-pressed="true"] {
+    background: #183a5c;
+    border-color: #183a5c;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(24, 58, 92, .12);
+}
+
+/* END IAS ACTIVE MODA STYLE V18 */
+
+
+
+/* ==================================================
+   IAS JOURNEY MODA VISUAL V19
+================================================== */
+
+#pk-interactive-card .pk-main-segment,
+#pk-detail .pk-main-segment {
+    display: grid;
+    gap: 13px;
+    min-width: 0;
+    padding: 14px;
+    background: #f1f7fb;
+    border: 1px solid #d5e4ef;
+    border-radius: 12px;
+}
+
+/* HEADER */
+
+.pk-main-segment-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.pk-main-segment-heading strong {
+    display: block;
+    color: #183a5c;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.pk-main-segment-heading small {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.pk-main-segment-icon {
+    display: block;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    background: #e0edf7;
+    border: 1px solid #cfe0ee;
+    border-radius: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23183a5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='12' r='3'/%3E%3Ccircle cx='19' cy='12' r='3'/%3E%3Cpath d='M8 12h8M12 8l4 4-4 4'/%3E%3C/svg%3E");
+    background-size: 22px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* PASANGAN FASILITAS */
+
+.pk-main-segment-pair {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        24px
+        minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 13px 11px;
+    border: 1px solid #dce6ee;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+.pk-main-segment-point {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pk-main-segment-point small {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.pk-main-segment-point b {
+    font-size: 16px;
+    color: #18324f;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.pk-main-segment-arrow {
+    text-align: center;
+    font-size: 21px;
+    color: #4389c6;
+}
+
+/* METRIK SEGMEN */
+
+.pk-main-segment-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.pk-main-segment-metric {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 70px;
+    padding: 12px;
+    border: 1px solid #dce6ee;
+    background: #ffffff;
+    border-radius: 9px;
+}
+
+.pk-main-segment-metric small {
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.pk-main-segment-metric strong {
+    font-size: 20px;
+    color: #1677b8;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.pk-main-segment-metric b {
+    color: #52677d;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* STATUS VALIDASI */
+
+.pk-main-segment-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    border: 1px solid #eadfc5;
+    border-radius: 8px;
+    color: #856622;
+    background: #fffaf0;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.pk-main-segment-status-dot {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c49a3d;
+}
+
+.pk-main-segment-note {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 400px) {
+
+    .pk-main-segment-metric {
+        padding: 9px;
+    }
+
+    .pk-main-segment-metric strong {
+        font-size: 17px;
+    }
+
+    .pk-main-segment-point b {
+        font-size: 14px;
+    }
+}
+
+/* END IAS JOURNEY MODA VISUAL V19 */
+
+
+
+/* ==================================================
+   IAS SUMMARY GRID V20
+   CSS ONLY - FOUR COLUMN SUMMARY
+================================================== */
+
+#pk-interactive-card #pk-summary > .pk-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    align-items: stretch;
+}
+
+/* KARTU STATISTIK */
+
+#pk-interactive-card #pk-summary > .pk-stat-grid > .pk-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 82px;
+    padding: 10px 8px;
+    border: 1px solid #dce5ed;
+    border-radius: 9px;
+    background: #f5f8fa;
+    box-sizing: border-box;
+}
+
+/* LABEL STATISTIK */
+
+#pk-interactive-card #pk-summary .pk-stat-top {
+    min-height: 30px;
+    align-items: flex-start;
+}
+
+#pk-interactive-card #pk-summary .pk-stat-top > span:first-child {
+    font-size: 10px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+/* ANGKA STATISTIK */
+
+#pk-interactive-card #pk-summary .pk-stat > strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+    color: #18324f;
+    font-variant-numeric: tabular-nums;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 420px) {
+    #pk-interactive-card #pk-summary > .pk-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* END IAS SUMMARY GRID V20 */
+
 </style>
 
 
@@ -5581,6 +7709,15 @@
         {{-- KONTROL FULLSCREEN DAN SIDEBAR --}}
 
         <div class="pk-map-tools">
+
+            <button type="button" id="pk-overview-open" class="pk-tool-button"
+                    title="Buka analisis konektivitas" aria-label="Buka analisis konektivitas"
+                    aria-controls="pk-interactive-card" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4v16h16M8 16v-4M12 16V8M16 16V5"/>
+                </svg>
+                <span class="pk-tool-text">Analisis</span>
+            </button>
 
             {{-- IAS CONNECTIVITY EXPORT --}}
 
@@ -5661,8 +7798,8 @@
                         </svg>
 
                         <span>
-                            <strong>Cetak / Simpan PDF</strong>
-                            <small>Laporan analisis siap cetak</small>
+                            <strong>Unduh PDF (.pdf)</strong>
+                            <small>Laporan A4 Landscape siap cetak</small>
                         </span>
 
                     </button>
@@ -6412,7 +8549,7 @@
         <div class="pk-commodity-header">
 
             <div>
-                <h3>Potensi Komoditas</h3>
+                <h3>Rekap Komoditas Rute Tujuan</h3>
 
                 <p>
                     Rincian komoditas berdasarkan cakupan filter peta.
@@ -6507,15 +8644,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 
 <script src="{{ asset('js/peta-wilayah-detail.js') }}?v=20261127-boundary-v2"></script>
-<script src="{{ asset('js/peta-export.js') }}?v=20261127-export-v1"></script>
+<script src="{{ asset('js/peta-export.js') }}?v=20261210-v71a2"></script>
 
-<script src="{{ asset('js/peta-detail-card.js') }}?v=20261201-card-v2"></script>
+<script src="{{ asset('js/peta-detail-card.js') }}?v=20261209-tabs-v57b"></script>
 
 {{-- IAS PK SPATIAL ANALYSIS V1 --}}
 
 <script src="{{ asset('js/peta-jalan-nasional.js') }}?v=20261128-gsd03b2"></script>
 
-<script src="{{ asset('js/peta-analisis-jalan.js') }}?v=20261128-gsd06g4"></script>
+<script src="{{ asset('js/peta-analisis-jalan.js') }}?v=20261209-focus-v7"></script>
 
 <script src="{{ asset('js/peta-klasifikasi-daratan.js') }}?v=20261128-gsd05c"></script>
 
@@ -6524,7 +8661,7 @@
 
 <script src="{{ asset('js/peta-routing-jalan.js') }}"></script>
 <script src="{{ asset('js/peta-routing-layer.js') }}"></script>
-<script src="{{ asset('js/peta-routing-panel.js') }}"></script>
+<script src="{{ asset('js/peta-routing-panel.js') }}?v=detail-v9"></script>
 
 {{-- Pilihan provinsi, sektor, dan komoditas dapat dicari dengan mengetik. <select> asli tetap dipakai oleh skrip peta. --}}
 <script src="{{ asset('js/searchable-select.js') }}?v=20261201-ss2"></script>
@@ -6558,9 +8695,9 @@
         perlu_verifikasi: f.perlu_verifikasi === true
     })).map(f => ({
         ...f,
-        perlu_verifikasi: f.is_osm || f.perlu_verifikasi,
-        layak_rekomendasi: !f.is_osm &&
-            f.layak_rekomendasi !== false
+        perlu_verifikasi: f.is_osm || f.perlu_verifikasi || !(Number(f.id_kab_kota) > 0),
+        layak_rekomendasi: !f.is_osm && !f.perlu_verifikasi &&
+            Number(f.id_kab_kota) > 0 && f.layak_rekomendasi === true
     })).filter(f =>
         Number.isFinite(f.lat) &&
         Number.isFinite(f.lon) &&
@@ -6568,6 +8705,7 @@
         Math.abs(f.lon) <= 180
     );
     const routes = @json($rutePeta);
+    const potensiAsalPeta = @json($potensiAsalPeta ?? []);
 
     const pkSpatialRoutes = @json($pengajuanSpasial ?? []);
 
@@ -9413,6 +11551,74 @@
         return 'Data belum memadai';
     }
 
+    // Focus actions are delegated to the document because the floating card
+    // copies the original detail HTML. No duplicated IDs or listeners needed.
+    const pkFocusTargets = new Map();
+    let pkFocusRoute = null;
+    let pkFocusRadius = null;
+    let pkFocusSerial = 0;
+    const pkFocusLayer = root.append('g').attr('class', 'pk-detail-focus-layer')
+        .style('pointer-events', 'none');
+
+    function pkClearDetailFocus() {
+        pkFocusTargets.clear();
+        pkFocusLayer.selectAll('*').remove();
+    }
+
+    function pkFocusButton(label, coordinates, kind, properties = null) {
+        if (!Array.isArray(coordinates) || !coordinates.length ||
+            !coordinates.every(c => Array.isArray(c) && c.length >= 2 &&
+                c[0] != null && c[1] != null &&
+                Number.isFinite(Number(c[0])) && Number.isFinite(Number(c[1])) &&
+                Math.abs(Number(c[0])) <= 180 && Math.abs(Number(c[1])) <= 90)) {
+            return esc(label);
+        }
+        const key = String(++pkFocusSerial);
+        pkFocusTargets.set(key, {route: selected, coordinates, kind, properties});
+        return `<button type="button" class="pk-detail-map-focus" data-pk-map-focus="${key}" title="Fokus pada peta">${esc(label)} <span aria-hidden="true">↗</span></button>`;
+    }
+
+    function pkRoadFocusButton(label, candidate) {
+        return pkFocusButton(label, candidate?.coordinates, 'road', candidate?.properties);
+    }
+
+    function pkFacilityFocusButton(label, facility) {
+        const f = pkFacilityData.find(item => String(item.id) === String(facility?.id));
+        return pkFocusButton(label, f ? [[f.lon, f.lat]] : [], 'facility', f);
+    }
+
+    zoom.on('zoom.iasDetailFocus', event => {
+        pkFocusLayer.selectAll('circle').attr('r', 9 / event.transform.k);
+    });
+
+    document.addEventListener('click', event => {
+        const button = event.target.closest('#pk-detail [data-pk-map-focus], #pk-interactive-card [data-pk-map-focus]');
+        if (!button) return;
+        const target = pkFocusTargets.get(button.dataset.pkMapFocus);
+        if (!target || !selected || target.route !== selected || !shown().includes(selected) || !geo) return;
+        const coords = target.coordinates.map(c => projection([Number(c[0]), Number(c[1])]));
+        if (!coords.every(c => c && c.every(Number.isFinite))) return;
+        event.preventDefault();
+        event.stopPropagation();
+        pkFocusLayer.raise().selectAll('*').remove();
+        if (coords.length === 1) {
+            pkFocusLayer.append('circle').attr('cx', coords[0][0]).attr('cy', coords[0][1])
+                .attr('r', 9 / Math.max(1, currentZoom)).attr('fill', '#0e7490')
+                .attr('stroke', '#fff').attr('stroke-width', 3).attr('vector-effect', 'non-scaling-stroke');
+        } else {
+            const line = d3.line()(coords);
+            pkFocusLayer.append('path').attr('d', line).attr('fill', 'none')
+                .attr('stroke', '#fff').attr('stroke-width', 7).attr('vector-effect', 'non-scaling-stroke');
+            pkFocusLayer.append('path').attr('d', line).attr('fill', 'none')
+                .attr('stroke', '#0e7490').attr('stroke-width', 4).attr('vector-effect', 'non-scaling-stroke');
+        }
+        // Reuse the existing zoom; do not change filters or selected route.
+        // Bounds corners avoid spreading potentially large road coordinate arrays.
+        const x = d3.extent(coords, c => c[0]);
+        const y = d3.extent(coords, c => c[1]);
+        fokusKoordinat([[x[0], y[0]], [x[1], y[1]]], 12);
+    });
+
     function pkSpatialEndpoint(label, access) {
 
         const nearest = access?.nearest;
@@ -9425,7 +11631,7 @@
                 <small>${esc(label)}</small>
 
                 <h4>
-                    ${esc(p.link_name || 'Ruas belum ditemukan')}
+                    ${pkRoadFocusButton(p.link_name || 'Ruas belum ditemukan', nearest)}
                 </h4>
 
                 <div class="pk-spatial-distance">
@@ -9496,8 +11702,7 @@
 
                         <strong>
 
-                            ${index + 1}.
-                            ${esc(candidate.properties?.link_name || '-')}
+                            ${pkRoadFocusButton((index + 1) + '. ' + (candidate.properties?.link_name || '-'), candidate)}
 
                         </strong>
 
@@ -9543,10 +11748,13 @@
 
                 <div class="pk-spatial-cell">
 
-                    <small>Geografis</small>
+                    <small>Kondisi geografis</small>
 
                     <b>${esc(
-                        api?.geoLabels[geographic] ||
+                        ({
+                            SAME_LAND_PART: 'Terindikasi satu daratan',
+                            DIFFERENT_LAND_PART: 'Terindikasi berbeda daratan'
+                        })[geographic] || api?.geoLabels[geographic] ||
                         'Belum teridentifikasi'
                     )}</b>
 
@@ -9554,18 +11762,8 @@
 
             </div>
 
-            <p class="pk-spatial-message">
-
-                ${esc(
-                    api?.description(geographic) ||
-                    'Referensi geografis belum tersedia.'
-                )}
-
-            </p>
-
             <small class="pk-spatial-source">
-                Referensi geografis: Natural Earth 1:10m.
-                Bukan hasil routing kendaraan.
+                Natural Earth 1:10m · Kondisi daratan bukan bukti keterhubungan jalan.
             </small>
 
         `;
@@ -9730,7 +11928,7 @@ function pkFacilityEligible(f,moda){
     return Number(f.id_moda)===Number(moda)
 
         && f.layak_rekomendasi===true
-
+        && Number(f.id_kab_kota)>0
         && !f.is_osm
 
         && !f.perlu_verifikasi
@@ -10074,8 +12272,8 @@ function pkHybridFacilities(region,radius){
         osmCount:osmWithin.length,
         nearest:references[0] || null,
         nearestOsm:osm[0] || null,
-        top:references.slice(0,3),
-        topOsm:osm.slice(0,3)
+        top:within.slice(0,3),
+        topOsm:osmWithin.slice(0,3)
     };
 
     if(pkHybridFacilityCache.size>=512){
@@ -10093,7 +12291,7 @@ function pkHybridFacilities(region,radius){
 
             return `
                 <small>
-                    Tidak ditemukan pada data referensi.
+                    Tidak ada fasilitas yang memenuhi kriteria dalam radius analisis.
                 </small>
             `;
 
@@ -10103,7 +12301,7 @@ function pkHybridFacilities(region,radius){
 
             <div class="pk-spatial-candidate">
 
-                <strong>${esc(f.nama || '-')}</strong>
+                <strong>${pkFacilityFocusButton(f.nama || '-', f)}</strong>
 
                 <small>${esc(f.sumber || '-')}</small>
 
@@ -10181,7 +12379,7 @@ function pkHybridFacilities(region,radius){
 
                 </div>
 
-                <h4>Terminal referensi terdekat</h4>
+                <h4>Terminal referensi dalam radius</h4>
 
                 ${pkFacilityRecommendationRows(
                     result.top,
@@ -10191,7 +12389,7 @@ function pkHybridFacilities(region,radius){
                 <details class="pk-spatial-fold">
 
                     <summary>
-                        Kandidat OSM terdekat
+                        Kandidat OSM dalam radius
                     </summary>
 
                     ${pkFacilityRecommendationRows(
@@ -10223,11 +12421,7 @@ function pkHybridFacilities(region,radius){
         radius
     ) {
 
-        const rows = candidates.length
-            ? candidates
-            : nearest
-                ? [nearest]
-                : [];
+        const rows = candidates.filter(item => Number.isFinite(item.jarak) && item.jarak <= radius);
 
         const items = rows.map(item => ({
 
@@ -10341,7 +12535,19 @@ function pkHybridFacilities(region,radius){
             radius
         );
 
-        const pair = result.terbaik;
+        // IAS V39: align the selected multimodal pair with the spatial detail.
+        const activeJourney = selected ? pkBuildJourney(pkJourneyMembers(selected,shown())) : null;
+        const samePoint = (a,b) => pkSpatialValidPoint(a) && pkSpatialValidPoint(b) &&
+            Math.abs(Number(a.lat)-Number(b.lat)) < 0.000001 &&
+            Math.abs(Number(a.lon)-Number(b.lon)) < 0.000001;
+        const aligned = activeJourney?.pair && Number(activeJourney.mainMode) === moda &&
+            Number(activeJourney.radius) === Number(radius) &&
+            samePoint(route.asal,activeJourney.origin) && samePoint(route.tujuan,activeJourney.destination);
+        const pair = aligned ? activeJourney.pair : result.terbaik;
+        const screenedRow = aligned && activeJourney.accessCompared
+            ? (activeJourney.seaAccessRow || pkCompareStates.get(pkCompareKey(activeJourney))?.rows?.find(row =>
+                String(row.aId) === String(pair.a.id) && String(row.bId) === String(pair.b.id)))
+            : null;
 
         return `
 
@@ -10381,14 +12587,15 @@ function pkHybridFacilities(region,radius){
                         </strong>
 
                         <p>
-                            ${esc(pair.a.nama)}
+                            ${pkFacilityFocusButton(pair.a.nama, pair.a)}
                             &rarr;
-                            ${esc(pair.b.nama)}
+                            ${pkFacilityFocusButton(pair.b.nama, pair.b)}
                         </p>
 
                         <small>
                             Total jarak akses geografis:
                             ${esc(pkSpatialDistance(pair.total))}
+                            ${screenedRow && Number.isFinite(screenedRow.km) ? `<br>Total jarak akses darat ORS: ${esc(pkSpatialDistance(screenedRow.km))}` : ''}
                         </small>
 
                     </div>
@@ -10406,10 +12613,8 @@ function pkHybridFacilities(region,radius){
                 `}
 
                 <small>
-                    Rekomendasi berdasarkan jarak geografis
-                    dan fasilitas referensi yang memenuhi
-                    kriteria. Bukan konfirmasi tersedianya
-                    layanan perjalanan langsung.
+                    ${aligned && activeJourney.seaManual ? 'Alternatif trayek dipilih pengguna.' : screenedRow ? 'Pasangan dipilih berdasarkan akses darat ORS yang lolos screening.' : 'Pasangan dipilih berdasarkan jarak geografis.'}
+                    Layanan moda utama belum terverifikasi.
                 </small>
 
             </section>
@@ -10477,9 +12682,9 @@ function pkHybridFacilities(region,radius){
 
         host.innerHTML = `
 
-            <h3>Rekomendasi Spasial Darat</h3>
+            <h3>Analisis Konektivitas Darat</h3>
 
-            <small>Radius analisis ${radius} km</small>
+            <small>Radius analisis: ${radius} km</small>
 
             <p>Memeriksa referensi geografis dan ruas jalan...</p>
 
@@ -10499,9 +12704,9 @@ function pkHybridFacilities(region,radius){
 
                 host.innerHTML = `
 
-                    <h3>Rekomendasi Spasial Darat</h3>
+                    <h3>Analisis Konektivitas Darat</h3>
 
-                    <small>Radius analisis ${radius} km</small>
+                    <small>Radius analisis: ${radius} km</small>
 
                     <div data-gsd-land-summary
     data-routing-relation="${esc(String(route.id_hubungan))}"
@@ -10586,7 +12791,7 @@ function pkHybridFacilities(region,radius){
 
                     host.innerHTML = `
 
-                        <h3>Rekomendasi Spasial Darat</h3>
+                        <h3>Analisis Konektivitas Darat</h3>
 
                         <p>Analisis belum berhasil dimuat.</p>
 
@@ -10598,6 +12803,13 @@ function pkHybridFacilities(region,radius){
     }
 
     function detail(r) {
+
+        if (pkFocusRoute !== r || pkFocusRadius !== pkSpatialRadiusKm()) {
+            pkClearDetailFocus();
+            pkFocusRoute = r;
+            pkFocusRadius = pkSpatialRadiusKm();
+        }
+        pkFocusTargets.clear();
 
         if (!r) {
 
@@ -10744,20 +12956,13 @@ function pkHybridFacilities(region,radius){
 
                 return `
 
-                    <div class="pk-related-region">
-
-                        <h4>
-                            ${index + 1}.
-                            ${esc(
-                                wilayah?.nama ||
-                                'Wilayah tidak diketahui'
-                            )}
-                        </h4>
-
-                        <p>
-                            ${laporanList.length} laporan pengajuan
-                            · ${daftar.length} hubungan konektivitas
-                        </p>
+                    <details class="pk-related-region pk-region-fold"
+                        data-pk-region-key="${esc(arah + ':' + String(id))}">
+                        <summary>
+                            <strong>${index + 1}. ${esc(wilayah?.nama || 'Wilayah tidak diketahui')}</strong>
+                            <span>${laporanList.length} laporan · ${daftar.length} hubungan</span>
+                        </summary>
+                        <div class="pk-region-fold-content">
 
                         ${laporanList.map(items => {
 
@@ -10770,6 +12975,8 @@ function pkHybridFacilities(region,radius){
                                     )
                                 )
                             ];
+
+                            const jarakUnik = [...new Set(items.map(r => String(r.jarak ?? '-')))];
 
                             return `
 
@@ -10790,23 +12997,13 @@ function pkHybridFacilities(region,radius){
                                         · ${modaUnik.map(m => esc(m)).join(', ')}
                                     </p>
 
+                                    ${jarakUnik.length === 1 ? `<p>Jarak lurus: <strong>${esc(jarakUnik[0])} km</strong></p>` : ''}
+
                                     ${items.map(r => `
 
                                         <div class="pk-report-mode">
 
-                                            <p>
-                                                Moda Transportasi:
-                                                <strong>
-                                                    ${esc(r.moda || '-')}
-                                                </strong>
-                                            </p>
-
-                                            <p>
-                                                Jarak lurus:
-                                                <strong>
-                                                    ${esc(r.jarak)} km
-                                                </strong>
-                                            </p>
+                                            ${jarakUnik.length > 1 ? `<p>Jarak lurus (${esc(r.moda || '-')}): <strong>${esc(r.jarak)} km</strong></p>` : ''}
 
                                             ${monitoringIntram ? `
 
@@ -10848,7 +13045,8 @@ function pkHybridFacilities(region,radius){
 
                         }).join('')}
 
-                    </div>
+                        </div>
+                    </details>
 
                 `;
 
@@ -12545,6 +14743,48 @@ function pkHybridFacilities(region,radius){
     // STATISTIK SIMPUL WILAYAH
     // ==========================================
 
+    // Potential belongs to the report; cargo belongs to a destination, not a mode.
+    function pkCommodityDetail(id, rs) {
+        const asal = new Map();
+        const tujuan = new Map();
+        for (const r of rs) {
+            if (r.asal !== id) continue;
+            const lp = String(r.id);
+            if (!asal.has(lp)) {
+                const p = potensiAsalPeta[lp] || {};
+                asal.set(lp, {
+                    label: r.laporan || lp,
+                    sektor: p.sektor || [],
+                    komoditas: p.komoditas || []
+                });
+            }
+            const key = JSON.stringify([lp, r.tujuan]);
+            if (!tujuan.has(key)) {
+                tujuan.set(key, {
+                    label: byId.get(r.tujuan)?.nama || String(r.tujuan),
+                    laporan: r.laporan || lp,
+                    moda: new Set(),
+                    entries: new Map()
+                });
+            }
+            const t = tujuan.get(key);
+            if (r.moda) t.moda.add(r.moda);
+            komoditasTerfilter(r).forEach((k, index) => {
+                const entry = k.id_entri || JSON.stringify([lp, r.id_detail_tujuan, index]);
+                t.entries.set(entry, k);
+            });
+        }
+        return {
+            asal: [...asal.values()],
+            tujuan: [...tujuan.values()].map(t => ({
+                label: t.label,
+                laporan: t.laporan,
+                moda: [...t.moda],
+                komoditas: [...t.entries.values()]
+            }))
+        };
+    }
+
     function statistikSmartTooltipWilayah(
         id,
         rs
@@ -13282,14 +15522,8 @@ function pkHybridFacilities(region,radius){
         // Gunakan data backend asli, termasuk
         // status kelayakan dan verifikasi fasilitas.
 
-        const eligible = pkFacilityData.filter(f =>
-
-            f.layak_rekomendasi === true &&
-            !f.is_osm &&
-            !f.perlu_verifikasi &&
-            Number(f.id_moda) === mainMode &&
-            pkSpatialValidPoint(f)
-
+        const eligible = pkFacilities.filter(f =>
+            pkFacilityEligible(f, mainMode) && pkSpatialValidPoint(f)
         );
 
         const result = pkAnalyzeNearestFacilities(
@@ -13306,7 +15540,14 @@ function pkHybridFacilities(region,radius){
 
         );
 
-        const pair = result.terbaik;
+        // IAS V35: use only a screened pair from the current candidate set.
+        const comparisonKey = pkCompareKey({key:pkJourneyKey(representative),radius,candidates:result.pairs});
+        const best = pkCompareStates.get(comparisonKey)?.rows?.[0];
+        const screened = best ? result.pairs.find(p => String(p.a.id) === String(best.aId) && String(p.b.id) === String(best.bId)) : null;
+        const manual = pkSea52Choices.get(comparisonKey);
+        const chosen = manual ? result.pairs.find(p => String(p.a.id) === manual.a && String(p.b.id) === manual.b) : null;
+        const pair = chosen || screened || result.terbaik;
+        const accessRow = chosen ? pkV58Summary({key:pkJourneyKey(representative),members,mainMode,radius,pair:chosen}).row : null;
 
         const journey = {
 
@@ -13318,6 +15559,10 @@ function pkHybridFacilities(region,radius){
             destination,
             radius,
             pair,
+            candidates: result.pairs,
+            seaManual: Boolean(chosen),
+            seaAccessRow: accessRow || null,
+            accessCompared: chosen ? Boolean(accessRow) : Boolean(screened),
             segments: []
 
         };
@@ -13790,15 +16035,496 @@ function pkHybridFacilities(region,radius){
     function pkAccessState() {
         return pkAccessState.results ?? (pkAccessState.results = new Map());
     }
+    // IAS V58: shared, session-only access cache; retain the full validated POST payload.
+    const pkV58Cache = new Map(), pkV58Pending = new Map();
+    const pkV58Ttl = 15*60*1000, pkV58FailureTtl = 60*1000;
+    let pkV58PauseUntil = 0;
+    function pkV58Key(j,p) {
+        if (!p || !j?.pair || !['first','last'].includes(p.access_segment)) return null;
+        const f = p.access_segment==='first' ? j.pair.a : j.pair.b;
+        // Opposite facility is irrelevant to this leg, but remains in the server payload.
+        return JSON.stringify([j.key,p.id_hubungan,p.main_relation_id,p.access_radius,p.access_segment,Number(f.id),f.lat,f.lon]);
+    }
+    // IAS V59: identify the actual access facility and distinguish technical failures.
+    function pkV59LegLabel(j,leg) {
+        const f=leg==='first'?j.pair?.a:j.pair?.b;
+        return (leg==='first'?'Darat keberangkatan':'Darat kedatangan')+(f?.nama?' - '+String(f.nama):'');
+    }
+    function pkV59Error(status,code) {
+        if (code==='ROUTE_OR_ENDPOINT_NOT_FOUND') return 'Jalur akses darat belum ditemukan. Perlu verifikasi titik akses jalan. (HTTP '+status+': '+code+')';
+        return 'Akses belum dapat dihitung. (HTTP '+status+': '+code+')';
+    }
+    function pkV58State(j,p) {
+        const k=pkV58Key(j,p), entry=pkV58Cache.get(k);
+        if (pkV58Pending.has(k)) return {busy:true,text:entry?.ok ? entry.text+' (memeriksa kembali...)' : 'Menghitung rute...'};
+        if (!entry) return null;
+        if (entry.until>Date.now()) return entry.reused && entry.ok ? {...entry,text:entry.text+' (cache sesi)'} : entry;
+        return {text:entry.ok ? entry.text+' (hasil sebelumnya; periksa kembali)' : entry.text+' (dapat diperiksa kembali)'};
+    }
+    async function pkV58Request(j,p,onRequest=()=>{}) {
+        const k=pkV58Key(j,p);
+        if (!k) return {text:'Identitas akses belum tersedia.'};
+        const old=pkV58Cache.get(k);
+        if (old?.until>Date.now() && old.ok) { old.reused=true; return old; }
+        if (pkV58Pending.has(k)) return pkV58Pending.get(k);
+        if (old?.until>Date.now()) return old;
+        const saveError=(text,until)=>{
+            const result={ok:false,passed:false,text:old?.ok ? old.text+' (hasil sebelumnya; '+text+')' : text,until};
+            pkV58Cache.set(k,result); return result;
+        };
+        if (Date.now()<pkV58PauseUntil) return saveError('Routing dibatasi sementara (429). Coba kembali setelah jeda.',pkV58PauseUntil);
+        const work=(async()=>{
+            try {
+                onRequest();
+                const response=await fetch(@json(route('peta.geospasial.routing')),{
+                    method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':@json(csrf_token())},body:JSON.stringify(p)
+                });
+                if (response.status===429) {
+                    const h=response.headers.get('Retry-After');
+                    const delay=h && /^\d+$/.test(h) ? Number(h)*1000 : h ? Date.parse(h)-Date.now() : 0;
+                    pkV58PauseUntil=Math.max(pkV58PauseUntil,Date.now()+Math.max(pkV58FailureTtl,Number.isFinite(delay)?delay:0));
+                    return saveError('Routing dibatasi sementara (429). Coba kembali setelah jeda.',pkV58PauseUntil);
+                }
+                const d=await response.json(), km=Number(d.distance_km), q=d.quality||{};
+                if (!response.ok || d.status!=='success' || d.distance_km==null || !Number.isFinite(km) || km<0) {
+                    return saveError(pkV59Error(response.status,d.code||'ROUTING_ERROR'),Date.now()+pkV58FailureTtl);
+                }
+                const minutes=d.duration_seconds==null?NaN:Number(d.duration_seconds)/60;
+                const passed=q.requires_review===false;
+                const text=km.toLocaleString('id-ID',{maximumFractionDigits:3})+' km'+(Number.isFinite(minutes)?' | '+minutes.toLocaleString('id-ID',{maximumFractionDigits:2})+' menit':'')+'. '+(passed?'Lolos screening.':'Perlu evaluasi.');
+                const result={ok:true,passed,km,minutes:Number.isFinite(minutes)&&minutes>=0?minutes:null,text,until:Date.now()+pkV58Ttl};
+                pkV58Cache.set(k,result); return result;
+            } catch (_) { return saveError('Permintaan routing gagal; akses belum terverifikasi.',Date.now()+pkV58FailureTtl); }
+        })();
+        pkV58Pending.set(k,work);
+        try { return await work; } finally { pkV58Pending.delete(k); }
+    }
+    function pkV58Summary(j) {
+        if (!j?.pair) return {};
+        const states=['first','last'].map(leg=>pkV58State(j,pkAccessPayload(j,leg)));
+        const passed=states.filter(s=>s?.passed===true).length;
+        const total=states.reduce((n,s)=>n+(s?.passed===true?s.km:0),0);
+        return {busy:states.some(s=>s?.busy),...(passed===2?{row:{aId:j.pair.a.id,bId:j.pair.b.id,km:total}}:{}),text:passed===2?'Total akses ORS: '+pkSpatialDistance(total)+'; dua akses lolos screening.':'Akses lolos screening: '+passed+'/2. Total akses ORS belum tersedia.',results:states.map((s,i)=>pkV59LegLabel(j,i===0?'first':'last')+': '+(s?.text||'Belum dihitung.'))};
+    }
+    // IAS V34: bounded, user-triggered access comparison.
+    const pkCompareStates = new Map();
+    // IAS V52: session-only user selection, scoped to eligible candidate set.
+    const pkSea52Choices = new Map(), pkSea52Access = new Map(), pkSea52Refs = new Map();
+    function pkSea52PairKey(key,pair) {
+        return JSON.stringify([key,String(pair.a.id),String(pair.b.id)]);
+    }
+    function pkCompareKey(j) {
+        return JSON.stringify([j.key,j.radius,j.candidates.map(p=>[p.a.id,p.b.id])]);
+    }
+    function pkCompareHtml(j) {
+        const state = pkCompareStates.get(pkCompareKey(j));
+        const rows = state?.rows || [];
+        return `<div><button type="button" class="pk-journey-mode-button" data-pk-compare="1" ${!pkRoutingEnabled || state?.busy ? 'disabled' : ''}>Bandingkan akses jalan (maks. 6)</button><small>${esc((j.seaManual && rows.length ? 'Hasil perbandingan sebelumnya (bukan screening pasangan pilihan pengguna). ' : '')+(state?.text || 'Bandingkan kandidat berdasarkan total jarak akses darat, bukan jarak garis lurus.'))}</small>${rows.map((r,i)=>`<small>${i+1}. ${esc(r.a)} &rarr; ${esc(r.b)}: ${esc(r.km.toLocaleString('id-ID',{maximumFractionDigits:2}))} km</small>`).join('')}<small>${j.seaManual ? "Alternatif trayek pilihan pengguna dipertahankan." : j.accessCompared ? "Pasangan akses terpendek diterapkan pada peta (jarak ORS)." : "Pasangan peta masih berdasarkan jarak geografis."} Layanan moda utama belum diverifikasi.</small></div>`;
+    }
+    let pkCompareBusy = false;
+    document.addEventListener('click', async event => {
+        const btn = event.target.closest('#pk-interactive-card [data-pk-compare], #pk-detail [data-pk-compare]');
+        if (!btn || btn.disabled || pkCompareBusy || !selected || !pkRoutingEnabled) return;
+        event.preventDefault(); event.stopPropagation();
+        const j = pkBuildJourney(pkJourneyMembers(selected,shown()));
+        if (!j?.pair || !j.candidates.length) return;
+        const key = pkCompareKey(j);
+        const refresh = () => {
+            if (!selected) return;
+            const current = pkBuildJourney(pkJourneyMembers(selected,shown()));
+            if (!current?.pair || pkCompareKey(current) !== key) return;
+            const panel = select('pk-detail').querySelector('[data-pk-access-panel]');
+            if (panel) panel.innerHTML = pkAccessHtml(current);
+            iasInteractiveCard?.schedule();
+        };
+        pkCompareBusy = true;
+        pkCompareStates.set(key,{busy:true,text:'Membandingkan akses jalan...'});
+        const legs = new Map();
+        let requests = 0;
+        try {
+            refresh();
+            for (const pair of j.candidates) {
+                for (const leg of ['first','last']) {
+                    const id = leg + ':' + (leg === 'first' ? pair.a.id : pair.b.id);
+                    if (legs.has(id)) continue;
+                    const p = pkAccessPayload({...j,pair},leg);
+                    legs.set(id,null);
+                    if (!p) continue;
+                    const result = await pkV58Request({...j,pair},p,()=>{requests++;});
+                    if (result.passed===true) legs.set(id,result.km);
+                }
+            }
+            const rows = j.candidates.flatMap(pair=>{
+                const a = legs.get('first:'+pair.a.id), b = legs.get('last:'+pair.b.id);
+                return a == null || b == null ? [] : [{a:pair.a.nama,b:pair.b.nama,aId:pair.a.id,bId:pair.b.id,km:a+b}];
+            }).sort((a,b)=>a.km-b.km);
+            pkCompareStates.set(key,{rows,text:rows.length ? `Kandidat akses terpendek dari ${rows.length} pasangan yang lolos screening (${j.candidates.length} kombinasi disaring; ${requests} permintaan routing).` : 'Tidak ada pasangan dengan dua akses jalan yang lolos screening.'});
+        } finally {
+            pkCompareBusy = false;
+            if (pkCompareStates.get(key)?.busy) pkCompareStates.set(key,{text:'Perbandingan tidak selesai.'});
+            if (selected) {
+                const current = pkBuildJourney(pkJourneyMembers(selected,shown()));
+                if (current?.pair && pkCompareKey(current) === key) {
+                    update();
+                }
+            }
+            refresh();
+        }
+    },true);
+    // IAS V37: reference-only ferry connectivity screening.
+    // IAS V63: air references only, no automatic selection.
+    const pkAir63Data = new Map();
+    let pkAir63Promise;
+    function pkAir63Match(f,x) {
+        return !!(f && x && Number(f.id_moda)===3 && f.layak_rekomendasi===true && !f.perlu_verifikasi && !f.is_osm && String(f.id)===String(x.id) && String(f.id_kab_kota)===String(x.kab) && pkFerry37Name(f.nama)===pkFerry37Name(x.nama) && f.sumber===x.sumber && Math.abs(Number(f.lat)-x.lat)<0.001 && Math.abs(Number(f.lon)-x.lon)<0.001);
+    }
+    function pkAir63Hits(pair,data) {
+        return data.routes.filter(r=>(pkAir63Match(pair.a,r.origin_facility)&&pkAir63Match(pair.b,r.destination_facility))||(pkAir63Match(pair.b,r.origin_facility)&&pkAir63Match(pair.a,r.destination_facility)));
+    }
+    function pkAir63Key(j) { return JSON.stringify([pkCompareKey(j),j.pair.a.id,j.pair.b.id]); }
+    function pkAir63Html(j) {
+        if(Number(j?.mainMode)!==3 || !j.pair) return '';
+        const state=pkAir63Data.get(pkAir63Key(j));
+        return `<div class="pk-journey-card"><b>Referensi penerbangan TA 2026</b><button type="button" class="pk-journey-mode-button" data-pk-air63="1" ${state?.busy?'disabled':''}>Cek referensi penerbangan</button><div data-pk-air63-out>${state?.html||'<small>Periksa rute penumpang dan kargo.</small>'}</div><small>Pencocokan nama indikatif; jadwal, kapasitas aktual dan perubahan SK belum diverifikasi. Tidak mengubah pasangan peta.</small><details><summary>Kesesuaian layanan dan komoditas</summary><small>Penumpang: bukan bukti kelayakan kargo. Kargo: periksa jenis barang, kapasitas, dan jadwal. Pilihan bandara/stasiun tidak berubah otomatis.</small></details></div>`;
+    }
+    document.addEventListener('click',async event=>{
+        const btn=event.target.closest('#pk-interactive-card [data-pk-air63], #pk-detail [data-pk-air63]');
+        if(!btn || btn.disabled || !selected) return;
+        event.preventDefault();event.stopPropagation();
+        const j=pkBuildJourney(pkJourneyMembers(selected,shown()));
+        if(Number(j?.mainMode)!==3 || !j.pair) return;
+        const key=pkAir63Key(j),out=btn.parentElement.querySelector('[data-pk-air63-out]');
+        if(pkAir63Data.get(key)?.busy) return;
+        btn.disabled=true;pkAir63Data.set(key,{busy:true,html:'<small>Memeriksa...</small>'});if(out)out.textContent='Memeriksa...';
+        try {
+            pkAir63Promise ??= fetch(@json(asset('data/referensi-penerbangan/referensi-penerbangan-2026.json')),{credentials:'same-origin'}).then(async r=>{if(!r.ok)throw new Error('Data tidak tersedia');const d=await r.json();if(d.year!==2026||d.routes?.length!==309)throw new Error('Format tidak sesuai');return d;});
+            const d=await pkAir63Promise;
+            const describe=r=>`${r.origin} - ${r.destination} (PP) | ${r.service} | target minimal ${r.frequency}/minggu | target ${r.target} ${r.service==='penumpang'?'penumpang':'kg'}/minggu | ${r.source}, hal. ${r.page}`;
+            const hits=pkAir63Hits(j.pair,d);
+            const alternatives=pkV65Alternatives(j,d,pkAir63Hits);
+            const html=(hits.length?hits.map(r=>`<small>${esc(describe(r))}</small>`).join(''):'<small>Belum ditemukan kecocokan pada pasangan ini; bukan bukti tidak ada penerbangan.</small>')+pkV65AlternativeHtml(alternatives,describe);
+            pkAir63Data.set(key,{html});
+        }catch(e){pkAir63Promise=undefined;pkAir63Data.set(key,{html:'<small>Referensi belum dapat diperiksa.</small>'});}
+        finally{btn.disabled=false;if(out)out.innerHTML=pkAir63Data.get(key).html;if(selected){const current=pkBuildJourney(pkJourneyMembers(selected,shown()));if(current?.pair&&Number(current.mainMode)===3&&pkAir63Key(current)===key){update();iasInteractiveCard?.schedule();}}}
+    },true);
+    // IAS V64: rail references only, no automatic selection.
+    const pkRail64Data = new Map();
+    let pkRail64Promise;
+    function pkRail64Match(f,x) {
+        return !!(f && x && Number(f.id_moda)===4 && f.layak_rekomendasi===true && !f.perlu_verifikasi && !f.is_osm && String(f.id)===String(x.id) && String(f.id_kab_kota)===String(x.kab) && pkFerry37Name(f.nama)===pkFerry37Name(x.nama) && f.sumber===x.sumber && Math.abs(Number(f.lat)-x.lat)<0.001 && Math.abs(Number(f.lon)-x.lon)<0.001);
+    }
+    function pkRail64Hits(pair,data) {
+        return data.routes.filter(r=>(pkRail64Match(pair.a,r.origin_facility)&&pkRail64Match(pair.b,r.destination_facility))||(pkRail64Match(pair.b,r.origin_facility)&&pkRail64Match(pair.a,r.destination_facility)));
+    }
+    function pkRail64Key(j) { return JSON.stringify([pkCompareKey(j),j.pair.a.id,j.pair.b.id]); }
+    function pkRail64Html(j) {
+        if(Number(j?.mainMode)!==4 || !j.pair) return '';
+        const state=pkRail64Data.get(pkRail64Key(j));
+        return `<div class="pk-journey-card"><b>Referensi KA perintis - KM 6/2025</b><button type="button" class="pk-journey-mode-button" data-pk-rail64="1" ${state?.busy?'disabled':''}>Cek referensi kereta api</button><div data-pk-rail64-out>${state?.html||'<small>Periksa lintas dan tarif penumpang.</small>'}</div><small>Pencocokan nama indikatif; tarif menurut SK 2025, bukan verifikasi tarif atau jadwal aktual. Tidak membuktikan kelayakan angkutan barang. Tidak mengubah pasangan peta.</small><details><summary>Kesesuaian layanan dan komoditas</summary><small>Tarif penumpang bukan tarif barang. Periksa stasiun pelayanan, jadwal dan fasilitas bongkar muat. Pilihan bandara/stasiun tidak berubah otomatis.</small></details></div>`;
+    }
+    document.addEventListener('click',async event=>{
+        const btn=event.target.closest('#pk-interactive-card [data-pk-rail64], #pk-detail [data-pk-rail64]');
+        if(!btn || btn.disabled || !selected) return;
+        event.preventDefault();event.stopPropagation();
+        const j=pkBuildJourney(pkJourneyMembers(selected,shown()));
+        if(Number(j?.mainMode)!==4 || !j.pair) return;
+        const key=pkRail64Key(j),out=btn.parentElement.querySelector('[data-pk-rail64-out]');
+        if(pkRail64Data.get(key)?.busy) return;
+        btn.disabled=true;pkRail64Data.set(key,{busy:true,html:'<small>Memeriksa...</small>'});if(out)out.textContent='Memeriksa...';
+        try {
+            pkRail64Promise ??= fetch(@json(asset('data/referensi-perkeretaapian/referensi-ka-perintis-2025.json')),{credentials:'same-origin'}).then(async r=>{if(!r.ok)throw new Error('Data tidak tersedia');const d=await r.json();if(d.year!==2025||d.routes?.length!==14)throw new Error('Format tidak sesuai');return d;});
+            const d=await pkRail64Promise;
+            const describe=r=>`${r.service} | ${r.stops.join(' - ')} | ${r.distance_km.toLocaleString('id-ID')} km | Rp${r.tariff_rp.toLocaleString('id-ID')}/orang${r.note?' | '+r.note:''} | KM 6/2025, hal. 4`;
+            const hits=pkRail64Hits(j.pair,d);
+            const alternatives=pkV65Alternatives(j,d,pkRail64Hits);
+            const html=(hits.length?hits.map(r=>`<small>${esc(describe(r))}</small>`).join(''):'<small>Belum ditemukan kecocokan pada pasangan ini; bukan bukti tidak ada layanan kereta api.</small>')+pkV65AlternativeHtml(alternatives,describe);
+            pkRail64Data.set(key,{html});
+        }catch(e){pkRail64Promise=undefined;pkRail64Data.set(key,{html:'<small>Referensi belum dapat diperiksa.</small>'});}
+        finally{btn.disabled=false;if(out)out.innerHTML=pkRail64Data.get(key).html;if(selected){const current=pkBuildJourney(pkJourneyMembers(selected,shown()));if(current?.pair&&Number(current.mainMode)===4&&pkRail64Key(current)===key){update();iasInteractiveCard?.schedule();}}}
+    },true);
+    // IAS V65: reference alternatives remain informational and ranked by geographic access only.
+    function pkV65Alternatives(j,data,find) {
+        return (j.candidates||[]).filter(p=>String(p.a.id)!==String(j.pair.a.id)||String(p.b.id)!==String(j.pair.b.id))
+            .map(p=>({p,hits:find(p,data)})).filter(x=>x.hits.length)
+            .sort((a,b)=>Number(a.p.total)-Number(b.p.total)).slice(0,3);
+    }
+    function pkV65AlternativeHtml(items,describe) {
+        if(!items.length) return '';
+        return `<details><summary>Alternatif pasangan (${items.length})</summary><small>Urutan berdasarkan akses geografis, bukan kelayakan layanan.</small>${items.map(({p,hits})=>`<div class="pk-journey-card"><b>${esc(p.a.nama)} &rarr; ${esc(p.b.nama)}</b><small>Akses geografis: ${esc(pkSpatialDistance(p.total))}</small>${hits.map(r=>`<small>${esc(describe(r))}</small>`).join('')}</div>`).join('')}</details>`;
+    }
+    function pkFerry37Name(s) {
+        return String(s ?? '').toLowerCase().replace(/^\s*pelabuhan\s+(?:penyeberangan\s+|ferry\s+)?/, '').replace(/[^a-z0-9]/g,'');
+    }
+    function pkFerry37Match(f, features) {
+        const name = pkFerry37Name(f.nama);
+        if (!name) return null;
+        const matches = features.filter(p => {
+            if (pkFerry37Name(p.namobj) !== name || p.lat == null || p.lon == null) return false;
+            const point = {lat:Number(p.lat),lon:Number(p.lon)};
+            return pkSpatialValidPoint(point) && pkFacilityDistanceKm(f,point) <= 2;
+        });
+        return matches.length === 1 ? name : null;
+    }
+    function pkFerry37Result(j, big, ports, asdp) {
+        const a = j.pair.a, b = j.pair.b;
+        const same = (f,id,name) => id != null && String(f.id) === String(id) && pkFerry37Name(f.nama) !== '' && pkFerry37Name(f.nama) === pkFerry37Name(name);
+        const listed = asdp.routes.some(r => (same(a,r.id_asal,r.asal) && same(b,r.id_tujuan,r.tujuan)) || (same(b,r.id_asal,r.asal) && same(a,r.id_tujuan,r.tujuan)));
+        const features = ports.features.map(f => f.properties || {});
+        const start = pkFerry37Match(a,features), end = pkFerry37Match(b,features);
+        const graph = new Map();
+        const add = (x,y) => { if (!graph.has(x)) graph.set(x,new Set()); graph.get(x).add(y); };
+        for (const e of big.edges) {
+            const x=pkFerry37Name(e.asal), y=pkFerry37Name(e.tujuan);
+            if (x && y && x !== y) add(x,y);
+        }
+        if (listed || (start && end && graph.get(start)?.has(end))) return 'Lintasan langsung tercatat dalam referensi '+(listed?'ASDP':'BIG')+'. Arah layanan, jadwal dan status operasional belum diverifikasi.';
+        if (start && end && start !== end) {
+            const queue=[[start,0]], seen=new Set([start]);
+            for (let i=0;i<queue.length;i++) {
+                const [node,hops]=queue[i];
+                if (node===end) return 'Jaringan BIG mencatat hubungan tidak langsung ('+hops+' lintasan). Perpindahan dan layanan aktual belum diverifikasi.';
+                for (const next of graph.get(node)||[]) if (!seen.has(next)) { seen.add(next); queue.push([next,hops+1]); }
+            }
+        }
+        return 'Belum ditemukan kecocokan dalam referensi penyeberangan BIG/ASDP. Tidak berarti layanan pelayaran tidak tersedia.';
+    }
+    // IAS V38: session-only screening state, isolated by journey and facility pair.
+    const pkFerry38States = new Map();
+    function pkFerry38Key(j) {
+        return JSON.stringify([j.key,j.mainMode,j.pair?.a.id,j.pair?.b.id]);
+    }
+    function pkJourney38Status(j) {
+        if (!j?.pair) return '';
+        return '<small><b>Status analisis:</b> ' +
+            (j.seaManual ? (j.accessCompared ? 'Alternatif trayek pilihan pengguna; akses darat tersaring ORS.' : 'Alternatif trayek pilihan pengguna; akses darat belum lolos screening.') : j.accessCompared ? 'Akses darat tersaring ORS.' : 'Kandidat spasial; ORS belum diterapkan.') +
+            ' Layanan operasional belum terverifikasi.</small>';
+    }
+    function pkFerry37Html(j) {
+        if (Number(j.mainMode)!==2) return '<small>Referensi jaringan moda utama belum tersedia untuk validasi hubungan ini.</small>';
+        if (!j.pair) return '';
+        const state = pkFerry38States.get(pkFerry38Key(j));
+        const refs = pkSea52Refs.get(pkCompareKey(j));
+        const data = refs?.perintis;
+        // IAS V53A: explicitly resolve vessel assignments by route code.
+        const ships = refs?.perintisShips;
+        const vesselByCode = new Map((ships?.year===2026 && Array.isArray(ships.assignments) ? ships.assignments : []).map(x=>[x.code,x]));
+        const describe = hit => pkPerintis51Describe(hit,vesselByCode.get(hit.code));
+        const valid = data?.year === 2026 && data.routes?.length === 107;
+        const hits = valid ? pkPerintis51Find(j.pair,data) : [];
+        const alternatives = valid ? pkSea52Alternatives(j,data) : [];
+        const summary = refs ? 'BIG/ASDP: ' + pkFerry37Result(j,refs.big,refs.ports,refs.asdp) : state?.text || 'Hubungan moda utama belum diverifikasi.';
+        const pairAccess = pkSea52Access.get(pkSea52PairKey(pkCompareKey(j),j.pair));
+        const access = {...pkV58Summary(j),busy:!!pairAccess?.busy || pkV58Summary(j).busy};
+        // IAS V57: presentation only.
+        const section = (label,body,expanded=false) => `<details ${expanded?'open':''} style="border:1px solid #94a3b855;border-radius:8px;padding:8px;margin-top:6px;min-width:0"><summary style="cursor:pointer;font-weight:600;overflow-wrap:anywhere">${esc(label)}</summary><div style="display:grid;gap:6px;margin-top:8px;overflow-wrap:anywhere">${body}</div></details>`;
+        const perintis = valid ? section('Perintis 2026 - '+hits.length+' trayek ditemukan',hits.length ? hits.slice(0,3).map(h=>`<div class="pk-journey-card"><small>${esc(describe(h))}</small></div>`).join('') : '<small>Belum ditemukan kecocokan untuk pasangan ini.</small>',true) : section('Perintis 2026','<small>Referensi belum tersedia atau belum diperiksa.</small>');
+        const options = alternatives.map(({pair,hit})=>`<div class="pk-journey-card"><b>${esc(pair.a.nama)} &rarr; ${esc(pair.b.nama)}</b><small>${esc(describe(hit))}</small><small>Akses geografis: ${esc(pkSpatialDistance(pair.total))}</small><small>Dasar alternatif: kecocokan trayek perintis 2026; prioritas titik singgah lebih sedikit, lalu akses geografis lebih pendek. Muatan belum diverifikasi.</small><button type="button" class="pk-journey-mode-button" data-pk-sea52="${esc(String(pair.a.id)+':'+String(pair.b.id))}" ${access?.busy ? 'disabled' : ''}>Gunakan pasangan ini</button></div>`).join('');
+        return `<div style="display:grid;gap:8px;min-width:0;overflow-wrap:anywhere"><button type="button" class="pk-journey-mode-button" data-pk-ferry37="1" ${state?.busy ? 'disabled' : ''}>Cek referensi lintasan laut</button>
+            <small data-pk-ferry37-result>${esc(refs ? (state?.busy ? 'Memeriksa referensi...' : 'Referensi tersedia; lihat rincian di bawah.') : summary)}</small>
+            ${options ? section('Alternatif perintis - '+alternatives.length,options,true) : ''}
+            ${refs ? section('Kesesuaian layanan dan komoditas','<small>Perintis: periksa jenis muatan, kapasitas dan jadwal kapal. Rede: referensi pengumpan, bukan jaminan angkutan langsung. BIG/ASDP: periksa layanan penyeberangan dan ketentuan kendaraan. Tol Laut 2025: referensi historis angkutan barang. Angkutan khusus ternak 2025: referensi historis khusus ternak, bukan alternatif umum untuk komoditas lain. Belum ada penilaian kelayakan muatan otomatis.</small>') : ''}
+            ${refs ? section('Referensi jaringan 2026 / BIG-ASDP',perintis+section('BIG / ASDP',`<small>${esc(summary)}</small>`)+section('Rede Transport 2026',pkRede54Html(j,refs.rede)))+section('Referensi historis 2025',section('Tol Laut 2025',pkTol55Html(j,refs.tol55))+section('Angkutan Khusus Ternak 2025',pkTernak56Html(j,refs.ternak56))) : ''}
+            ${j.seaManual ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="pk-journey-mode-button" data-pk-sea52="reset">Kembali ke rekomendasi otomatis</button><button type="button" class="pk-journey-mode-button" data-pk-sea52="retry" ${access?.busy || !pkRoutingEnabled ? 'disabled' : ''}>Periksa akses ORS</button></div>${section('Screening akses darat ORS',`<small>${esc(access?.text || 'Akses darat belum dihitung.')}</small>${(access?.results || []).map(t=>`<small>${esc(t)}</small>`).join('')}`,true)}` : ''}
+            ${valid ? '<small>Sumber trayek: KP-DJPL 618/2025; penempatan kapal: KP-DJPL 619/2025. Pencocokan indikatif; layanan dan kapasitas belum terverifikasi.</small>' : ''}</div>`;
+    }
+    // IAS V51: national pioneer shipping reference, indicative matching only.
+    function pkPerintis51Match(f, stop) {
+        const x = stop?.facility;
+        if (!f || !x || Number(f.id_moda) !== 2 || f.layak_rekomendasi !== true || f.perlu_verifikasi || f.is_osm) return false;
+        return String(f.id) === String(x.id) && String(f.id_kab_kota) === String(x.kab) &&
+            pkFerry37Name(f.nama) === pkFerry37Name(x.nama) && f.sumber === x.sumber &&
+            Number.isFinite(Number(f.lat)) && Number.isFinite(Number(f.lon)) &&
+            Math.abs(Number(f.lat) - x.lat) < 0.001 && Math.abs(Number(f.lon) - x.lon) < 0.001;
+    }
+    function pkPerintis51Find(pair, data) {
+        if (!pair?.a || !pair?.b || String(pair.a.id) === String(pair.b.id) || !Array.isArray(data?.routes)) return [];
+        const hits=[];
+        for (const r of data.routes) {
+            if (r.distance_check !== 'PASS' || !Array.isArray(r.stops) || !Array.isArray(r.legs_nm) || r.legs_nm.length !== r.stops.length-1) continue;
+            let best=null;
+            for (let a=0;a<r.stops.length-1;a++) {
+                if (!pkPerintis51Match(pair.a,r.stops[a])) continue;
+                let nm=0;
+                for (let b=a+1;b<r.stops.length;b++) {
+                    const leg=Number(r.legs_nm[b-1]);
+                    if (!Number.isFinite(leg)||leg<=0) break;
+                    nm+=leg;
+                    if (!pkPerintis51Match(pair.b,r.stops[b])) continue;
+                    const straight=pkFacilityDistanceKm(pair.a,pair.b);
+                    if (!Number.isFinite(straight) || straight > nm*1.852*1.15+20) continue;
+                    const hit={code:r.code,page:r.page,base:r.base,nm,intermediate:b-a-1,stops:r.stops.slice(a,b+1).map(s=>s.nama)};
+                    if (!best || hit.intermediate<best.intermediate || (hit.intermediate===best.intermediate && hit.nm<best.nm)) best=hit;
+                }
+            }
+            if (best) hits.push(best);
+        }
+        return hits.sort((a,b)=>a.intermediate-b.intermediate || a.nm-b.nm || a.code.localeCompare(b.code));
+    }
+    // IAS V53: vessel assignment is descriptive reference data, not cargo capacity.
+    function pkPerintis51Describe(hit, assignment) {
+        const distance=hit.nm.toLocaleString('id-ID',{maximumFractionDigits:2});
+        const via=hit.intermediate===0?'segmen langsung tercantum':`satu trayek melalui ${hit.intermediate} pelabuhan singgah`;
+        const validAssignment=assignment && assignment.code===hit.code && typeof assignment.ship_name==='string' && assignment.ship_name.trim() && typeof assignment.vessel_size==='string' && assignment.vessel_size.trim() && ['PENUGASAN_PELNI','PENYEDIA_JASA_LAINNYA'].includes(assignment.scheme);
+        const vessel=validAssignment?`; kapal ${assignment.ship_name} (${assignment.scheme==='PENUGASAN_PELNI'?'penugasan PT PELNI':'penyedia jasa lainnya'}; ${assignment.vessel_size})`:'; penempatan kapal belum tersedia';
+        return `${hit.code} (${via}; ${distance} NM menurut SK; hal. ${hit.page}${vessel})`;
+    }
+    function pkPerintis51Text(j,data,ships) {
+        if (!data || data.year!==2026 || !Array.isArray(data.routes) || data.routes.length!==107) return 'Perintis 2026: referensi belum dapat diperiksa.';
+        const vesselByCode=new Map((Array.isArray(ships?.assignments)?ships.assignments:[]).map(x=>[x.code,x]));
+        const hits=pkPerintis51Find(j.pair,data);
+        const alternatives=[];
+        if (!hits.length && Array.isArray(j.candidates)) {
+            for (const pair of j.candidates.slice(0,9)) {
+                if (String(pair.a.id)===String(j.pair.a.id)&&String(pair.b.id)===String(j.pair.b.id)) continue;
+                const found=pkPerintis51Find(pair,data);
+                if(found.length) alternatives.push({pair,hit:found[0]});
+            }
+            alternatives.sort((a,b)=>a.hit.intermediate-b.hit.intermediate || Number(a.pair.total)-Number(b.pair.total) || a.hit.nm-b.hit.nm);
+        }
+        let text=hits.length?'Perintis 2026: '+hits.slice(0,3).map(h=>pkPerintis51Describe(h,vesselByCode.get(h.code))).join('; ')+'.':'Perintis 2026: belum ditemukan kecocokan untuk pasangan ini.';
+        if(alternatives.length) text+=' Alternatif spasial dalam radius: '+alternatives.slice(0,3).map(x=>`${x.pair.a.nama} \u2192 ${x.pair.b.nama}: ${pkPerintis51Describe(x.hit,vesselByCode.get(x.hit.code))}`).join('; ')+'. Pasangan peta tidak diubah.';
+        return text+' Sumber trayek: KP-DJPL 618/2025; penempatan kapal: KP-DJPL 619/2025 (tahun anggaran 2026). Data kapal merupakan penempatan dalam SK; jadwal dan layanan aktual belum diverifikasi. GT/DWT mengikuti ukuran/tipe pada dokumen dan bukan konversi tonase komoditas.';
+    }
+    function pkSea52Alternatives(j,data) {
+        return j.candidates.slice(0,9).flatMap(pair=>{
+            if (String(pair.a.id)===String(j.pair.a.id) && String(pair.b.id)===String(j.pair.b.id)) return [];
+            const hit=pkPerintis51Find(pair,data)[0];
+            return hit ? [{pair,hit}] : [];
+        }).sort((a,b)=>a.hit.intermediate-b.hit.intermediate || a.pair.total-b.pair.total || a.hit.nm-b.hit.nm).slice(0,3);
+    }
+    document.addEventListener('click',async event=>{
+        const btn=event.target.closest('#pk-interactive-card [data-pk-sea52], #pk-detail [data-pk-sea52]');
+        if (!btn || btn.disabled || !selected) return;
+        event.preventDefault(); event.stopPropagation();
+        let j=pkBuildJourney(pkJourneyMembers(selected,shown()));
+        if (!j?.pair || Number(j.mainMode)!==2) return;
+        const key=pkCompareKey(j), action=btn.dataset.pkSea52;
+        const refresh=()=>{
+            if (!selected) return;
+            const current=pkBuildJourney(pkJourneyMembers(selected,shown()));
+            if (current?.pair && pkCompareKey(current)===key) { update(); iasInteractiveCard?.schedule(); }
+        };
+        if (action==='reset') { pkSea52Choices.delete(key); refresh(); return; }
+        if (action!=='retry') {
+            const data=pkSea52Refs.get(key)?.perintis;
+            if (data?.year!==2026 || data.routes?.length!==107) return;
+            const choice=pkSea52Alternatives(j,data).find(x=>String(x.pair.a.id)+':'+String(x.pair.b.id)===action);
+            if (!choice) return;
+            pkSea52Choices.set(key,{a:String(choice.pair.a.id),b:String(choice.pair.b.id)});
+            j=pkBuildJourney(pkJourneyMembers(selected,shown()));
+        }
+        if (!j?.seaManual) return;
+        const pairKey=pkSea52PairKey(key,j.pair);
+        if (pkSea52Access.get(pairKey)?.busy) return;
+        if (!pkRoutingEnabled) { pkSea52Access.set(pairKey,{text:'Routing ORS tidak aktif.'}); refresh(); return; }
+        pkSea52Access.set(pairKey,{busy:true,text:'Menghitung dua akses darat...'});
+        refresh();
+        // IAS V58: share per-leg results with comparison and the road tab.
+        try {
+            for (const leg of ['first','last']) {
+                const p=pkAccessPayload(j,leg);
+                if (p) await pkV58Request(j,p);
+            }
+        } finally {
+            pkSea52Access.set(pairKey,pkV58Summary(j));
+            refresh();
+        }
+    },true);
+    // IAS V54: feeder reference only; do not infer cargo eligibility or through service.
+    function pkRede54Find(pair,data) {
+        if (data?.year!==2026 || data?.service!=='REDE_TRANSPORT' || !Array.isArray(data.routes) || data.routes.length!==22) return [];
+        return data.routes.flatMap(r=>pkPerintis51Find(pair,{routes:[r]}).map(h=>({...h,variant:r.variant,ship:r.ship})))
+            .sort((a,b)=>a.intermediate-b.intermediate || a.nm-b.nm);
+    }
+    function pkRede54Html(j,data) {
+        if (!data || data.year!==2026 || data.service!=='REDE_TRANSPORT' || !Array.isArray(data.routes) || data.routes.length!==22) return '<small>Rede Transport 2026: referensi belum dapat diperiksa.</small>';
+        const describe = h => `${h.code}${h.variant?' / Rute '+h.variant:''} | ${h.intermediate===0?'segmen langsung tercantum':h.intermediate+' titik singgah'} | ${h.nm.toLocaleString('id-ID',{maximumFractionDigits:2})} NM | ${h.ship} | hal. ${h.page}`;
+        const hits=pkRede54Find(j.pair,data);
+        const alternatives=(j.candidates||[]).slice(0,9).flatMap(pair=>{
+            if(String(pair.a.id)===String(j.pair.a.id)&&String(pair.b.id)===String(j.pair.b.id)) return [];
+            const hit=pkRede54Find(pair,data)[0];
+            return hit?[{pair,hit}]:[];
+        }).sort((a,b)=>a.hit.intermediate-b.hit.intermediate || a.pair.total-b.pair.total).slice(0,3);
+        return `<div class="pk-journey-card"><b>Rede Transport 2026 (pengumpan)</b>${hits.length?hits.slice(0,3).map(h=>`<small>${esc(describe(h))}</small>`).join(''):'<small>Belum ditemukan kecocokan pada pasangan ini.</small>'}${alternatives.map(({pair,hit})=>`<small>${esc(pair.a.nama)} &rarr; ${esc(pair.b.nama)}: ${esc(describe(hit))}</small>`).join('')}<small>Sumber: KP-DJPL 615/2025. Pencocokan indikatif. Tidak mengubah pasangan peta; jadwal, transfer, muatan dan layanan aktual belum diverifikasi.</small></div>`;
+    }
+    // IAS V55: historical cargo reference; never used for pair selection.
+    function pkTol55Html(j,data) {
+        if (data?.year!==2025 || data?.service!=='TOL_LAUT' || data?.historical_only!==true || !Array.isArray(data.routes) || data.routes.length!==39) return '<small>Tol Laut historis 2025: referensi belum dapat diperiksa.</small>';
+        const find = pair => pkPerintis51Find(pair,data);
+        const describe = h => `${h.code} | ${h.intermediate===0?'segmen langsung tercantum':h.intermediate+' titik singgah'} | ${h.nm.toLocaleString('id-ID',{maximumFractionDigits:2})} NM | hal. ${h.page}`;
+        const hits=find(j.pair);
+        const alternatives=(j.candidates||[]).slice(0,9).flatMap(pair=>{
+            if(String(pair.a.id)===String(j.pair.a.id)&&String(pair.b.id)===String(j.pair.b.id)) return [];
+            const hit=find(pair)[0]; return hit?[{pair,hit}]:[];
+        }).sort((a,b)=>a.hit.intermediate-b.hit.intermediate || a.pair.total-b.pair.total).slice(0,3);
+        return `<div class="pk-journey-card"><b>Tol Laut - Referensi Historis 2025 (angkutan barang)</b>${hits.length?hits.slice(0,3).map(h=>`<small>${esc(describe(h))}</small>`).join(''):'<small>Belum ditemukan kecocokan historis pada pasangan ini.</small>'}${alternatives.map(({pair,hit})=>`<small>Alternatif historis: ${esc(pair.a.nama)} &rarr; ${esc(pair.b.nama)}: ${esc(describe(hit))}</small>`).join('')}<small>Sumber: KP-DJPL 702/2024; berlaku sampai 31 Desember 2025. Bukan bukti layanan 2026. Pencocokan indikatif; tidak mengubah pasangan peta.</small></div>`;
+    }
+    // IAS V56: historical livestock reference; never used for pair selection.
+    function pkTernak56Html(j,data) {
+        if (data?.year!==2025 || data?.service!=='ANGKUTAN_TERNAK' || data?.historical_only!==true || !Array.isArray(data.routes) || data.routes.length!==6) return '<small>Angkutan ternak historis 2025: referensi belum dapat diperiksa.</small>';
+        const find = pair => pkPerintis51Find(pair,data);
+        const describe = h => `${h.code} | ${h.intermediate===0?'segmen langsung tercantum':h.intermediate+' titik singgah'} | ${h.nm.toLocaleString('id-ID',{maximumFractionDigits:2})} NM | hal. ${h.page}`;
+        const hits=find(j.pair);
+        const alternatives=(j.candidates||[]).slice(0,9).flatMap(pair=>{
+            if(String(pair.a.id)===String(j.pair.a.id)&&String(pair.b.id)===String(j.pair.b.id)) return [];
+            const hit=find(pair)[0]; return hit?[{pair,hit}]:[];
+        }).sort((a,b)=>a.hit.intermediate-b.hit.intermediate || a.pair.total-b.pair.total).slice(0,3);
+        return `<div class="pk-journey-card"><b>Angkutan Khusus Ternak - Referensi Historis 2025</b>${hits.length?hits.slice(0,3).map(h=>`<small>${esc(describe(h))}</small>`).join(''):'<small>Belum ditemukan kecocokan historis pada pasangan ini.</small>'}${alternatives.map(({pair,hit})=>`<small>Alternatif historis: ${esc(pair.a.nama)} &rarr; ${esc(pair.b.nama)}: ${esc(describe(hit))}</small>`).join('')}<small>Sumber: KP-DJPL 692/2024; berlaku sampai 31 Desember 2025. Bukan bukti layanan 2026. Khusus ternak; kelayakan jenis hewan dan kapasitas belum diverifikasi. Pencocokan indikatif; tidak mengubah pasangan peta.</small></div>`;
+    }
+    let pkFerry37Data;
+    document.addEventListener('click',async event=>{
+        const btn=event.target.closest('#pk-interactive-card [data-pk-ferry37], #pk-detail [data-pk-ferry37]');
+        if (!btn || btn.disabled || !selected) return;
+        event.preventDefault(); event.stopPropagation();
+        const j=pkBuildJourney(pkJourneyMembers(selected,shown()));
+        if (!j?.pair || Number(j.mainMode)!==2) return;
+        const out=btn.parentElement.querySelector('[data-pk-ferry37-result]');
+        if (!out) return;
+        const key = pkFerry38Key(j);
+        if (pkFerry38States.get(key)?.busy) return;
+        pkFerry38States.set(key,{busy:true,text:'Memeriksa referensi...'});
+        btn.disabled=true; out.textContent='Memeriksa referensi...';
+        try {
+            const get=async url=>{const r=await fetch(url,{credentials:'same-origin'}); if(!r.ok) throw new Error('Referensi tidak tersedia'); return r.json();};
+            pkFerry37Data ??= Promise.all([
+                get(@json(asset('data/referensi-penyeberangan/jaringan-penyeberangan.json'))),
+                get(@json(asset('data/referensi-penyeberangan/pelabuhan-penyeberangan-big.geojson'))),
+                get(@json(asset('data/referensi-penyeberangan/lintasan.json'))),
+                get(@json(asset('data/referensi-pelayaran/perintis-2026.json'))).catch(()=>null),
+                get(@json(asset('data/referensi-pelayaran/penempatan-kapal-perintis-2026.json'))).catch(()=>null),
+                get(@json(asset('data/referensi-pelayaran/rede-transport-2026.json'))).catch(()=>null),
+                get(@json(asset('data/referensi-pelayaran/tol-laut-2025.json'))).catch(()=>null),
+                get(@json(asset('data/referensi-pelayaran/angkutan-ternak-2025.json'))).catch(()=>null)
+            ]);
+            const [big,ports,asdp,perintis,perintisShips,rede,tol55,ternak56]=await pkFerry37Data;
+            if (!Array.isArray(big.edges)||!Array.isArray(ports.features)||!Array.isArray(asdp.routes)) throw new Error('Format referensi tidak sesuai');
+            pkSea52Refs.set(pkCompareKey(j),{big,ports,asdp,perintis,perintisShips,rede,tol55,ternak56}); if (!rede || !tol55 || !ternak56) pkFerry37Data=undefined;
+            const perintisText = pkPerintis51Text(j,perintis,perintisShips);
+            if (!perintis) pkFerry37Data=undefined;
+            pkFerry38States.set(key,{text:'BIG/ASDP: '+pkFerry37Result(j,big,ports,asdp)+' '+perintisText});
+        } catch(e) {
+            pkFerry37Data=undefined;
+            pkFerry38States.set(key,{text:'Referensi belum dapat diperiksa. Coba kembali.'});
+        } finally {
+            btn.disabled=false;
+            out.textContent=pkFerry38States.get(key).text;
+            if (selected) {
+                const current = pkBuildJourney(pkJourneyMembers(selected,shown()));
+                if (current?.pair && pkFerry38Key(current) === key) {
+                    update();
+                    iasInteractiveCard?.schedule();
+                }
+            }
+        }
+    },true);
     function pkAccessHtml(j) {
         if (!j.pair) return '';
-        return '<div class="pk-journey-card"><strong>Routing akses darat</strong>' +
+        return '<div class="pk-journey-card"><strong>Routing akses darat</strong>' + pkJourney38Status(j) + pkCompareHtml(j) +
             ['first','last'].map((leg,i) => {
                 const p = pkAccessPayload(j,leg);
                 if (!p) return '<small>Identitas fasilitas atau hubungan belum tersedia.</small>';
-                const key = JSON.stringify(p);
-                const state = pkAccessState().get(key);
-                return `<div><b>${i === 0 ? 'Darat keberangkatan' : 'Darat kedatangan'}</b><small>${esc(state?.text || 'Jarak tempuh belum dihitung.')}</small><button type="button" class="pk-journey-mode-button" data-pk-access="${esc(leg)}" ${!pkRoutingEnabled || state?.busy ? 'disabled' : ''}>Hitung akses jalan</button></div>`;
+                const state = pkV58State(j,p);
+                return `<div><b>${esc(pkV59LegLabel(j,leg))}</b><small>${esc(state?.text || 'Jarak tempuh belum dihitung.')}</small><button type="button" class="pk-journey-mode-button" data-pk-access="${esc(leg)}" ${!pkRoutingEnabled || state?.busy ? 'disabled' : ''}>Hitung akses jalan</button></div>`;
             }).join('') + '<small>Segmen utama belum diverifikasi. Estimasi mobil ORS bukan kelayakan angkutan barang.</small></div>';
     }
     document.addEventListener('click', async event => {
@@ -13809,27 +16535,25 @@ function pkHybridFacilities(region,radius){
         if (!j?.pair) return;
         const p = pkAccessPayload(j,btn.dataset.pkAccess);
         if (!p) return;
-        const key = JSON.stringify(p), states = pkAccessState();
-        if (states.get(key)?.busy) return;
-        function refresh() {
+        const key=pkV58Key(j,p);
+        if (!key || pkV58Pending.has(key)) return;
+        const refresh=()=>{
             if (!selected) return;
-            const current = pkBuildJourney(pkJourneyMembers(selected,shown()));
-            if (!current?.pair || JSON.stringify(pkAccessPayload(current,p.access_segment)) !== key) return;
-            const panel = select('pk-detail').querySelector('[data-pk-access-panel]');
-            if (panel) panel.innerHTML = pkAccessHtml(current);
+            const current=pkBuildJourney(pkJourneyMembers(selected,shown()));
+            if (!current?.pair || pkV58Key(current,pkAccessPayload(current,p.access_segment))!==key) return;
+            const panel=select('pk-detail').querySelector('[data-pk-access-panel]');
+            if (panel) panel.innerHTML=pkAccessHtml(current);
             iasInteractiveCard?.schedule();
+        };
+        const work=pkV58Request(j,p);
+        refresh();
+        await work;
+        if (selected) {
+            const current=pkBuildJourney(pkJourneyMembers(selected,shown()));
+            if (current?.pair && pkV58Key(current,pkAccessPayload(current,p.access_segment))===key) {
+                update();
+            }
         }
-        states.set(key,{busy:true,text:'Menghitung rute...'}); refresh();
-        try {
-            const response = await fetch(@json(route('peta.geospasial.routing')),{
-                method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':@json(csrf_token())},body:JSON.stringify(p)
-            });
-            const d = await response.json();
-            if (!response.ok || d.status !== 'success') throw new Error(d.message || 'Routing gagal.');
-            const q = d.quality || {}, minutes = Math.round(Number(d.duration_seconds)/60);
-            const ratio = q.detour_ratio == null ? 'belum tersedia' : Number(q.detour_ratio).toLocaleString('id-ID',{maximumFractionDigits:2})+'x';
-            states.set(key,{text:`${Number(d.distance_km).toLocaleString('id-ID')} km | ${Math.floor(minutes/60)} jam ${minutes%60} menit | Deviasi: ${ratio}. ${q.requires_review !== false ? 'Perlu evaluasi.' : 'Kelayakan operasional belum diverifikasi.'}`});
-        } catch (error) { states.set(key,{text:error.message || 'Routing gagal.'}); }
         refresh();
     },true);
 
@@ -13923,7 +16647,7 @@ function pkHybridFacilities(region,radius){
                                 }">
                             </span>
 
-                            <b>${esc(node.nama || '-')}</b>
+                            <b>${index === 1 || index === 2 ? pkFacilityFocusButton(node.nama || '-', node) : pkFocusButton(node.nama || '-', [[node.lon, node.lat]], 'point')}</b>
 
                         </div>
 
@@ -13964,11 +16688,95 @@ function pkHybridFacilities(region,radius){
 
                 </small>
 
+                <!-- IAS ACTIVE MODA V18 -->
+
+                <div class="pk-journey-analysis-label">
+                    Detail Analisis per Moda
+                </div>
+
                 <div class="pk-journey-mode-buttons">
                     ${buttons}
                 </div>
 
-                <div data-pk-access-panel>${pkAccessHtml(journey)}</div>
+                <!-- IAS JOURNEY MODA V19 -->
+
+                ${Number(r.id_moda) === 1 ? `
+
+                    <div data-pk-access-panel>
+                        ${pkAccessHtml(journey)}
+                    </div>
+
+                ` : Number(r.id_moda) === Number(journey.mainMode) && journey.pair ? `
+
+                    <section class="pk-main-segment">
+
+                        <div class="pk-main-segment-heading">
+                            <span class="pk-main-segment-icon"></span>
+
+                            <div>
+                                <strong>Segmen Perjalanan ${esc(r.moda)}</strong>
+                                <small>Pasangan fasilitas referensi</small>
+                            </div>
+                        </div>
+
+                        ${pkJourney38Status(journey)}
+                        ${pkFerry37Html(journey)}${pkAir63Html(journey)}${pkRail64Html(journey)}
+
+                        <div class="pk-main-segment-pair">
+
+                            <div class="pk-main-segment-point">
+                                <small>Keberangkatan</small>
+                                <b>${esc(journey.pair.a.nama || '-')}</b>
+                            </div>
+
+                            <span class="pk-main-segment-arrow">→</span>
+
+                            <div class="pk-main-segment-point">
+                                <small>Kedatangan</small>
+                                <b>${esc(journey.pair.b.nama || '-')}</b>
+                            </div>
+
+                        </div>
+
+                        <div class="pk-main-segment-metrics">
+
+                            <div class="pk-main-segment-metric">
+                                <small>Jarak geografis</small>
+
+                                <strong>${esc(pkSpatialDistance(
+                                    pkFacilityDistanceKm(
+                                        journey.pair.a,
+                                        journey.pair.b
+                                    )
+                                ))}</strong>
+                            </div>
+
+                            <div class="pk-main-segment-metric">
+                                <small>Estimasi durasi</small>
+                                <b>Belum tersedia</b>
+                            </div>
+
+                        </div>
+
+                        <div class="pk-main-segment-status">
+                            <span class="pk-main-segment-status-dot"></span>
+                            Layanan aktual belum terverifikasi
+                        </div>
+
+                        <small class="pk-main-segment-note">
+                            Pasangan fasilitas berdasarkan rekomendasi
+                            spasial. Jarak merupakan jarak geografis,
+                            bukan jarak tempuh aktual. Rute, jadwal,
+                            dan layanan langsung belum terverifikasi.
+                        </small>
+
+                    </section>
+
+                ` : ''}
+
+<!-- END IAS JOURNEY MODA V19 -->
+
+                <!-- END IAS ACTIVE MODA V18 -->
 
                 <small>
 
@@ -14496,10 +17304,12 @@ function pkHybridFacilities(region,radius){
 
         `;
 
-        overview.insertAdjacentElement(
-            'afterend',
-            panel
-        );
+        const target = document.getElementById('pk-overview-node-slot');
+        if (target) {
+            target.appendChild(panel);
+        } else {
+            overview.insertAdjacentElement('afterend', panel);
+        }
 
         return panel;
 
@@ -15318,6 +18128,9 @@ function pkHybridFacilities(region,radius){
 
     function update() {
 
+        if (pkFocusRoute !== selected || pkFocusRadius !== pkSpatialRadiusKm()) {
+            pkClearDetailFocus();
+        }
         pkRenderFacilities();
 
         iasInteractiveCard?.schedule();
@@ -17346,6 +20159,69 @@ function pkHybridFacilities(region,radius){
     // RESET SELURUH FILTER
     // =====================================================
 
+
+    // IAS RESET LAYER V14
+    // Kembalikan pengaturan layer ke kondisi awal.
+    // Gunakan event handler yang sudah tersedia.
+
+    select('pk-reset-filter').addEventListener(
+        'click',
+        () => {
+
+            const facilityEnabled =
+                select('pk-facility-enabled');
+
+            const facilitySource =
+                select('pk-facility-source');
+
+            const roadMode =
+                select('pk-road-mode');
+
+            const spatialRadius =
+                select('pk-spatial-radius');
+
+            // RESET FASILITAS
+
+            facilityEnabled.checked = false;
+
+            facilitySource.value = 'SEMUA';
+
+            document.querySelectorAll(
+                '[data-pk-facility-mode]'
+            ).forEach(input => {
+                input.checked = input.defaultChecked;
+            });
+
+            facilityEnabled.dispatchEvent(
+                new Event('change', {
+                    bubbles: true
+                })
+            );
+
+            // RESET JARINGAN JALAN
+
+            roadMode.value = '';
+
+            roadMode.dispatchEvent(
+                new Event('change', {
+                    bubbles: true
+                })
+            );
+
+            // RESET RADIUS ANALISIS
+
+            spatialRadius.value = '50';
+
+            // Handler reset asli akan menjalankan
+            // update peta setelah listener ini.
+
+        },
+        true
+    );
+
+    // END IAS RESET LAYER V14
+
+
     select('pk-reset-filter')
 
         .addEventListener('click', () => {
@@ -17564,13 +20440,10 @@ function pkHybridFacilities(region,radius){
 
                             statistik: wilayah
 
-                                ? statistikSmartTooltipWilayah(
-
-                                    wilayah.id,
-
-                                    shown()
-
-                                )
+                                ? {
+                                    ...statistikSmartTooltipWilayah(wilayah.id, shown()),
+                                    rincianKomoditas: pkCommodityDetail(wilayah.id, shown())
+                                }
 
                                 : null
 
@@ -17615,9 +20488,123 @@ function pkHybridFacilities(region,radius){
 
     // IAS CONNECTIVITY EXPORT
 
+    // IAS V70B: export existing reference results and candidate facilities only.
+    function pkExportReferenceDetails(j) {
+        const refs = [];
+        const add = (service, text) => {
+            const value = String(text || '').trim().slice(0,4000);
+            if (value) refs.push({service, detail:value});
+        };
+        const plain = html => {
+            const t = document.createElement('template');
+            t.innerHTML = html || '';
+            return [...t.content.querySelectorAll('b,small,summary')].map(n=>n.textContent.trim()).filter(Boolean).join(' | ');
+        };
+        if (Number(j.mainMode) === 2) {
+            const r = pkSea52Refs.get(pkCompareKey(j));
+            if (!r) add('Laut','Referensi belum diperiksa dalam sesi ini.');
+            else {
+                add('BIG / ASDP',pkFerry37Result(j,r.big,r.ports,r.asdp));
+                add('Perintis TA 2026',pkPerintis51Text(j,r.perintis,r.perintisShips));
+                add('Rede TA 2026',plain(pkRede54Html(j,r.rede)));
+                add('Tol Laut historis 2025',plain(pkTol55Html(j,r.tol55)));
+                add('Ternak historis 2025',plain(pkTernak56Html(j,r.ternak56)));
+            }
+        } else if (Number(j.mainMode) === 3 || Number(j.mainMode) === 4) {
+            const air = Number(j.mainMode) === 3;
+            const state = air ? pkAir63Data.get(pkAir63Key(j)) : pkRail64Data.get(pkRail64Key(j));
+            add(air?'Penerbangan TA 2026':'KA perintis KM 6/2025',state?.busy?'Sedang diperiksa.':state?.html?plain(state.html):'Referensi belum diperiksa dalam sesi ini.');
+        }
+        return refs;
+    }
+    function pkExportCandidateFacilities(j) {
+        const seen = new Set(), out = [];
+        for (const p of [j.pair,...(j.candidates||[]).slice(0,9)]) {
+            if (!p?.a || !p?.b) continue;
+            for (const [side,f,origin] of [['asal',p.a,j.origin],['tujuan',p.b,j.destination]]) {
+                const key = JSON.stringify([side,f.id]);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                const distance = pkFacilityDistanceKm(origin,f);
+                out.push({side, name:String(f.nama||'-').slice(0,250), source:String(f.sumber||'-').slice(0,250), km:distance!=null&&Number.isFinite(Number(distance))&&Number(distance)>=0?Math.round(Number(distance)*1000)/1000:null, selected:String(f.id)===String(side==='asal'?j.pair.a.id:j.pair.b.id)});
+            }
+        }
+        return out.slice(0,20);
+    }
+
+    // IAS V69: export spatial journey snapshot without network or routing calls.
+    function pkExportJourneyDetails(rows) {
+        const groups = new Map();
+        for (const r of rows) {
+            const key = pkJourneyKey(r);
+            if (!groups.has(key)) groups.set(key, []);
+            groups.get(key).push(r);
+        }
+        const out = [];
+        for (const members of groups.values()) {
+            const id = Number(members[0].id_hubungan);
+            const modes = [...new Set(members.map(r => Number(r.id_moda)))];
+            if (!Number.isSafeInteger(id) || id < 1 || modes.length !== 2 || !modes.includes(1) || !modes.some(m => [2,3,4].includes(m))) continue;
+            try {
+                const j = pkBuildJourney(members);
+                if (!j) continue;
+                const km = (a,b) => {
+                    const n = pkFacilityDistanceKm(a,b);
+                    return n != null && Number.isFinite(Number(n)) && Number(n) >= 0 ? Math.round(Number(n)*1000)/1000 : null;
+                };
+                const name = p => String(p?.nama || '-').slice(0,250);
+                const radius = Number(j.radius);
+                const item = {id_hubungan:id, radius:Number.isFinite(radius)&&radius>0?radius:null, status:'no_pair'};
+                if (j.pair?.a && j.pair?.b) {
+                    Object.assign(item, {
+                        status:'pair',
+                        metode:j.seaManual?'manual':j.accessCompared?'screening':'geografis',
+                        keberangkatan:name(j.pair.a), kedatangan:name(j.pair.b),
+                        akses_awal:km(j.origin,j.pair.a), utama:km(j.pair.a,j.pair.b), akses_akhir:km(j.pair.b,j.destination)
+                    });
+                }
+                if (item.status === 'pair') {
+                    item.facilities = pkExportCandidateFacilities(j);
+                    try { item.references = pkExportReferenceDetails(j); } catch (e) { item.references = [{service:'Referensi',detail:'Snapshot referensi belum tersedia.'}]; }
+                }
+                // IAS V70A: read existing session results only; no fetch.
+                if (item.status === 'pair') {
+                    item.routing = ['first','last'].map(leg => {
+                        const payload = pkAccessPayload(j,leg);
+                        const key = payload ? pkV58Key(j,payload) : null;
+                        const entry = key ? pkV58Cache.get(key) : null;
+                        const busy = key && pkV58Pending.has(key);
+                        const fresh = entry && entry.until > Date.now();
+                        const status = busy ? 'pending' : !entry ? 'missing' : !fresh ? 'expired' : !entry.ok ? 'failed' : entry.passed === true ? 'passed' : 'review';
+                        return {leg,status,km:fresh&&!busy&&entry.ok&&Number.isFinite(entry.km)?entry.km:null,minutes:fresh&&!busy&&entry.ok&&Number.isFinite(entry.minutes)?entry.minutes:null,note:String(entry?.text||'Belum dihitung.').slice(0,500)};
+                    });
+                    const compare = pkCompareStates.get(pkCompareKey(j));
+                    item.comparison_note = String(compare?.text || 'Belum dibandingkan.').slice(0,500);
+                    item.comparison = compare?.busy ? [] : (compare?.rows || []).filter(r=>Number.isFinite(r.km)&&r.km>=0).slice(0,20).map(r=>({a:String(r.a||'-').slice(0,250),b:String(r.b||'-').slice(0,250),km:r.km}));
+                }
+                out.push(item);
+            } catch (error) {
+                // No synthetic distances or facilities if analysis cannot be reproduced.
+                console.warn('[IAS] Export journey snapshot unavailable', id, error);
+            }
+        }
+        return out;
+    }
+
     function dataEksporKonektivitas() {
 
-        const rs = shown();
+        // IAS V68A: export follows the active connection or node and existing filters.
+        const filtered = shown();
+        const rs = selected
+            ? pkJourneyMembers(selected, filtered)
+            : selectedWilayah !== null
+                ? filtered.filter(r => cocokArahKonektivitas(r, selectedWilayah, arahKonektivitas))
+                : filtered;
+        const exportScope = selected
+            ? 'Hubungan aktif: ' + (byId.get(selected.asal)?.nama || '-') + ' → ' + (byId.get(selected.tujuan)?.nama || '-') + ' (' + selected.laporan + ')'
+            : selectedWilayah !== null
+                ? 'Simpul aktif: ' + (byId.get(selectedWilayah)?.nama || '-') + ' | Arah: ' + arahKonektivitas
+                : 'Seluruh data sesuai filter';
 
         const pilihan = id => {
 
@@ -17644,6 +20631,8 @@ function pkHybridFacilities(region,radius){
             : null;
 
         const filterText = [
+
+            'Cakupan: ' + exportScope,
 
             'Periode: ' + (
                 periode
@@ -17738,6 +20727,8 @@ function pkHybridFacilities(region,radius){
         return {
 
             routes: data,
+
+            analisisPerjalanan: pkExportJourneyDetails(rs),
 
             sektor: select('pk-sektor').value,
 

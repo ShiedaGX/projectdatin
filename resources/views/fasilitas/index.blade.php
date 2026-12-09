@@ -783,6 +783,15 @@
         {{-- SUMBER DATA --}}
 
         <div class="ft-field">
+            <label for="ft-status">Status Fasilitas</label>
+            <select id="ft-status" name="status" data-autosubmit-ft>
+                <option value="aktif" @selected($filter['status'] === 'aktif')>Aktif</option>
+                <option value="nonaktif" @selected($filter['status'] === 'nonaktif')>Nonaktif</option>
+                <option value="semua" @selected($filter['status'] === 'semua')>Semua Status</option>
+            </select>
+        </div>
+
+        <div class="ft-field">
             <label for="ft-sumber">
                 Sumber Data
             </label>

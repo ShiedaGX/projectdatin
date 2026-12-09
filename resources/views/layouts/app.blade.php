@@ -72,7 +72,7 @@
                 <span>Peta Konektivitas</span>
             </a>
 
-            <a href="{{ route('peta.geospasial') }}"
+            {{-- <a href="{{ route('peta.geospasial') }}"
                class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" width="20" height="20"
                      fill="none" stroke="currentColor" stroke-width="1.8"
@@ -82,7 +82,7 @@
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
-            </a>
+            </a> --}}
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -178,7 +178,7 @@
                 <span>Peta Konektivitas</span>
             </a>
 
-            <a href="{{ route('peta.geospasial') }}"
+            {{-- <a href="{{ route('peta.geospasial') }}"
                class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" width="20" height="20"
                      fill="none" stroke="currentColor" stroke-width="1.8"
@@ -188,7 +188,7 @@
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
-            </a>
+            </a> --}}
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -268,7 +268,7 @@
                 <span>Peta Konektivitas</span>
             </a>
 
-            <a href="{{ route('peta.geospasial') }}"
+            {{-- <a href="{{ route('peta.geospasial') }}"
                class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" width="20" height="20"
                      fill="none" stroke="currentColor" stroke-width="1.8"
@@ -278,7 +278,7 @@
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
-            </a>
+            </a> --}}
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -370,7 +370,7 @@
                 <span>Peta Konektivitas</span>
             </a>
 
-            <a href="{{ route('peta.geospasial') }}"
+            {{-- <a href="{{ route('peta.geospasial') }}"
                class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" width="20" height="20"
                      fill="none" stroke="currentColor" stroke-width="1.8"
@@ -380,7 +380,7 @@
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
-            </a>
+            </a> --}}
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -444,7 +444,7 @@
                 <span>Peta Konektivitas</span>
             </a>
 
-            <a href="{{ route('peta.geospasial') }}"
+            {{-- <a href="{{ route('peta.geospasial') }}"
                class="nav-link {{ request()->routeIs('peta.geospasial*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24" width="20" height="20"
                      fill="none" stroke="currentColor" stroke-width="1.8"
@@ -454,7 +454,7 @@
                     <circle cx="15" cy="10" r="2"/>
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
-            </a>
+            </a> --}}
 
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">

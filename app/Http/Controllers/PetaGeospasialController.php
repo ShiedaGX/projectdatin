@@ -358,7 +358,7 @@ class PetaGeospasialController extends Controller
         $hasilFasilitas = $fasilitasPeta
             ->map(function ($f) {
 
-                $perluVerifikasi = in_array(
+                $perluVerifikasi = (int) $f->id_kab_kota <= 0 || in_array(
                     (int) $f->id_fasilitas,
                     [1, 160],
                     true

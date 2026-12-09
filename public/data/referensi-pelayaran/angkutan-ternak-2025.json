@@ -1,0 +1,425 @@
+{
+  "year": 2025,
+  "source": "KP-DJPL 692 Tahun 2024",
+  "service": "ANGKUTAN_TERNAK",
+  "historical_only": true,
+  "valid_from": "2025-01-01",
+  "valid_until": "2025-12-31",
+  "matching": "indicative",
+  "routes": [
+    {
+      "no": 1,
+      "code": "RT-1",
+      "base": "Kupang",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Wini",
+          "facility": {
+            "id": 673,
+            "nama": "Wini",
+            "kab": 295,
+            "lat": -9.1774902,
+            "lon": 124.4924316,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Panjang",
+          "facility": {
+            "id": 542,
+            "nama": "Panjang",
+            "kab": 139,
+            "lat": -5.4660645,
+            "lon": 105.319397,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        99,
+        1103,
+        119,
+        1206
+      ],
+      "total_nm_reported": 2527,
+      "total_nm_calculated": 2527,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 2,
+      "code": "RT-2",
+      "base": "Kupang",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Wini",
+          "facility": {
+            "id": 673,
+            "nama": "Wini",
+            "kab": 295,
+            "lat": -9.1774902,
+            "lon": 124.4924316,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Samarinda",
+          "facility": {
+            "id": 718,
+            "nama": "Samarinda",
+            "kab": 364,
+            "lat": -0.508606,
+            "lon": 117.1558228,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        99,
+        827,
+        814
+      ],
+      "total_nm_reported": 1740,
+      "total_nm_calculated": 1740,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 3,
+      "code": "RT-3",
+      "base": "Bima",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Bima",
+          "facility": {
+            "id": 614,
+            "nama": "Bima",
+            "kab": 292,
+            "lat": -8.4475098,
+            "lon": 118.7122192,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tanjung Priok",
+          "facility": {
+            "id": 566,
+            "nama": "Tanjung priok",
+            "kab": 157,
+            "lat": -6.1016846,
+            "lon": 106.8881836,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bima",
+          "facility": {
+            "id": 614,
+            "nama": "Bima",
+            "kab": 292,
+            "lat": -8.4475098,
+            "lon": 118.7122192,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Banjarmasin",
+          "facility": {
+            "id": 428,
+            "nama": "Banjarmasin",
+            "kab": 354,
+            "lat": -3.328064,
+            "lon": 114.5578003,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Bima",
+          "facility": {
+            "id": 614,
+            "nama": "Bima",
+            "kab": 292,
+            "lat": -8.4475098,
+            "lon": 118.7122192,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        771,
+        771,
+        429,
+        429
+      ],
+      "total_nm_reported": 2400,
+      "total_nm_calculated": 2400,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 4,
+      "code": "RT-4",
+      "base": "Kupang",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Wini",
+          "facility": {
+            "id": 673,
+            "nama": "Wini",
+            "kab": 295,
+            "lat": -9.1774902,
+            "lon": 124.4924316,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Samarinda",
+          "facility": {
+            "id": 718,
+            "nama": "Samarinda",
+            "kab": 364,
+            "lat": -0.508606,
+            "lon": 117.1558228,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        99,
+        827,
+        814
+      ],
+      "total_nm_reported": 1740,
+      "total_nm_calculated": 1740,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 5,
+      "code": "RT-5",
+      "base": "Kupang",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Wini",
+          "facility": {
+            "id": 673,
+            "nama": "Wini",
+            "kab": 295,
+            "lat": -9.1774902,
+            "lon": 124.4924316,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Banjarmasin",
+          "facility": {
+            "id": 428,
+            "nama": "Banjarmasin",
+            "kab": 354,
+            "lat": -3.328064,
+            "lon": 114.5578003,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        99,
+        782,
+        720
+      ],
+      "total_nm_reported": 1601,
+      "total_nm_calculated": 1601,
+      "distance_check": "PASS",
+      "note": ""
+    },
+    {
+      "no": 6,
+      "code": "RT-6",
+      "base": "Kwandang",
+      "page": 6,
+      "stops": [
+        {
+          "nama": "Kwandang",
+          "facility": {
+            "id": 757,
+            "nama": "Kwandang",
+            "kab": 444,
+            "lat": 0.8511963,
+            "lon": 122.9025879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Tarakan",
+          "facility": {
+            "id": 700,
+            "nama": "Tarakan/ Malundung",
+            "kab": 370,
+            "lat": 3.2833862,
+            "lon": 117.5960083,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Balikpapan",
+          "facility": {
+            "id": 708,
+            "nama": "Balikpapan",
+            "kab": 363,
+            "lat": -1.2719116,
+            "lon": 116.8062134,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kupang",
+          "facility": {
+            "id": 641,
+            "nama": "Tenau/ Kupang",
+            "kab": 314,
+            "lat": -10.1936646,
+            "lon": 123.5275879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Banjarmasin",
+          "facility": {
+            "id": 428,
+            "nama": "Banjarmasin",
+            "kab": 354,
+            "lat": -3.328064,
+            "lon": 114.5578003,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        },
+        {
+          "nama": "Kwandang",
+          "facility": {
+            "id": 757,
+            "nama": "Kwandang",
+            "kab": 444,
+            "lat": 0.8511963,
+            "lon": 122.9025879,
+            "sumber": "Kemenhub - Pelabuhan Umum"
+          }
+        }
+      ],
+      "legs_nm": [
+        409,
+        370,
+        782,
+        720,
+        749
+      ],
+      "total_nm_reported": 3030,
+      "total_nm_calculated": 3030,
+      "distance_check": "PASS",
+      "note": ""
+    }
+  ]
+}

@@ -23,7 +23,7 @@ class XlsxExporter
         $zip->addFromString('xl/workbook.xml', self::workbook($namaSheet));
         $zip->addFromString('xl/_rels/workbook.xml.rels', self::relsWorkbook());
         $zip->addFromString('xl/styles.xml', self::styles());
-        $zip->addFromString('xl/worksheets/sheet1.xml', self::sheet($header, $rows, $lebar ?? self::LEBAR, $barisTebal));
+        $zip->addFromString('xl/worksheets/sheet1.xml', self::sheet($header, $rows, $lebar ?? self::LEBAR, $barisTebal, $namaSheet === 'Konektivitas Regional'));
         $zip->close();
 
         return $path;
@@ -51,10 +51,10 @@ class XlsxExporter
 
     private static function styles(): string
     {
-        return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+        return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE1EEF1"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" horizontal="right"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
     }
 
-    private static function sheet(array $header, array $rows, array $lebarKolom, array $barisTebal = []): string
+    private static function sheet(array $header, array $rows, array $lebarKolom, array $barisTebal = [], bool $report = false): string
     {
         $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
         $xml .= '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
@@ -66,18 +66,32 @@ class XlsxExporter
         $xml .= '</cols><sheetData>';
 
         $baris = 1;
-        $xml .= '<row r="1">';
+        $xml .= $report ? '<row r="1" ht="28" customHeight="1">' : '<row r="1">';
         foreach (array_values($header) as $c => $teks) {
-            $xml .= self::sel($c, $baris, $teks, true);
+            $xml .= self::sel($c, $baris, $teks, true, $report);
         }
         $xml .= '</row>';
 
         foreach (array_values($rows) as $i => $row) {
             $baris++;
             $tebal = in_array($i, $barisTebal, true);   // mis. judul bagian
-            $xml .= '<row r="' . $baris . '">';
+            $height = '';
+            if ($report && $row) {
+                $lines = 1;
+                foreach (array_values($row) as $c => $value) {
+                    if (!is_string($value)) { continue; }
+                    $width = max(8, (int) ($lebarKolom[$c] ?? 24) - 3);
+                    $n = 0;
+                    foreach (explode("\n", $value) as $line) {
+                        $n += max(1, (int) ceil(mb_strlen($line) / $width));
+                    }
+                    $lines = max($lines, $n);
+                }
+                $height = ' ht="' . min(409, max(19, $lines * 16 + 8)) . '" customHeight="1"';
+            }
+            $xml .= '<row r="' . $baris . '"' . $height . '>';
             foreach (array_values($row) as $c => $nilai) {
-                $xml .= self::sel($c, $baris, $nilai, $tebal);
+                $xml .= self::sel($c, $baris, $nilai, $tebal, $report);
             }
             $xml .= '</row>';
         }
@@ -85,10 +99,10 @@ class XlsxExporter
         return $xml . '</sheetData></worksheet>';
     }
 
-    private static function sel(int $kolom, int $baris, mixed $nilai, bool $tebal): string
+    private static function sel(int $kolom, int $baris, mixed $nilai, bool $tebal, bool $report = false): string
     {
         $ref = self::huruf($kolom) . $baris;
-        $gaya = $tebal ? ' s="1"' : '';
+        $gaya = $report ? ($tebal ? ' s="3"' : ((is_int($nilai) || is_float($nilai)) ? ' s="4"' : ' s="2"')) : ($tebal ? ' s="1"' : '');
 
         if (is_int($nilai) || is_float($nilai)) {
             return '<c r="' . $ref . '"' . $gaya . '><v>' . $nilai . '</v></c>';

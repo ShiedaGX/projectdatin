@@ -17,6 +17,7 @@ use InvalidArgumentException;
 class RoutingController extends Controller
 {
     private const MODA_DARAT = 1;
+    private const MODA_LAUT = 2;
 
     public function __construct(
         private RoutingService $routing,
@@ -408,8 +409,8 @@ class RoutingController extends Controller
         $classification = $this->land->classifyFerrySegment(
             $origin,
             $destination,
-            $portOrigin !== null,
-            $portDestination !== null
+            $portOrigin !== null || ($accessCoordinates['origin_is_port'] ?? false),
+            $portDestination !== null || ($accessCoordinates['destination_is_port'] ?? false)
         );
 
         $geographic =
@@ -472,7 +473,7 @@ class RoutingController extends Controller
         foreach ($ids as $id) {
             $f = \App\Models\FasilitasTransportasi::query()->where('aktif', true)
                 ->where('id_moda', (int) $main['id_moda'])->where('id_fasilitas', $id)->first();
-            if (!$f || str_starts_with((string) $f->referensi_sumber, 'osm:') ||
+            if (!$f || (int) $f->id_kab_kota <= 0 || str_starts_with((string) $f->referensi_sumber, 'osm:') ||
                 (in_array($id, [1,160], true) && $f->sumber_data === 'GeoJSON Tim Statistika (Sementara)') ||
                 !is_numeric($f->latitude) || !is_numeric($f->longitude)) throw $invalid();
             $p = [(float) $f->longitude, (float) $f->latitude];
@@ -488,7 +489,17 @@ class RoutingController extends Controller
         if ($km($a,$coords[0]) > (float) $v['access_radius'] ||
             $km($coords[1],$b) > (float) $v['access_radius']) throw $invalid();
         // Only the requested road leg is dispatched. No maritime service is inferred.
-        return $v['access_segment'] === 'first' ? [$a,$coords[0]] : [$coords[1],$b];
+        $first = $v['access_segment'] === 'first';
+        $isSeaPort = (int) $main['id_moda'] === self::MODA_LAUT;
+
+        // Apply the existing bounded coastal classification only to the
+        // validated sea-port endpoint; keep original routing coordinates.
+        return [
+            0 => $first ? $a : $coords[1],
+            1 => $first ? $coords[0] : $b,
+            'origin_is_port' => $isSeaPort && !$first,
+            'destination_is_port' => $isSeaPort && $first,
+        ];
     }
 
     private function resolveFerryPort(string $code): array

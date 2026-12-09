@@ -833,6 +833,8 @@
 
                         point:nearest.point,
 
+                        coordinates:row.coordinates,
+
                         distance:nearest.distance
 
                     },topLimit);

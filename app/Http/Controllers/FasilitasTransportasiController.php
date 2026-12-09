@@ -31,6 +31,8 @@ class FasilitasTransportasiController extends Controller
          * Mengambil filter dari URL.
          */
         $filter = [
+            'status' => (string) $request->query('status', 'aktif'),
+
             'cari' => trim((string) $request->query('cari', '')),
 
             'moda' => (string) $request->query('moda', ''),
@@ -50,6 +52,10 @@ class FasilitasTransportasiController extends Controller
         |--------------------------------------------------------------------------
         */
 
+        if (!in_array($filter['status'], ['aktif', 'nonaktif', 'semua'], true)) {
+            $filter['status'] = 'aktif';
+        }
+
         $query = FasilitasTransportasi::query()
             ->with([
                 'kabKota.provinsi',
@@ -62,6 +68,10 @@ class FasilitasTransportasiController extends Controller
         | FILTER NAMA FASILITAS
         |--------------------------------------------------------------------------
         */
+
+        if ($filter['status'] !== 'semua') {
+            $query->where('aktif', $filter['status'] === 'aktif');
+        }
 
         if ($filter['cari'] !== '') {
             $query->where(
@@ -196,8 +206,9 @@ class FasilitasTransportasiController extends Controller
         /*
          * Menentukan apakah filter sedang digunakan.
          */
-        $adaFilter = collect($filter)
-            ->contains(fn ($nilai) => $nilai !== '');
+        $adaFilter = collect($filter)->except('status')
+            ->contains(fn ($nilai) => $nilai !== '')
+            || $filter['status'] !== 'aktif';
 
         /*
         |--------------------------------------------------------------------------

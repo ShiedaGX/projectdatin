@@ -7,6 +7,18 @@
         maximumFractionDigits:3
     });
 
+    const distanceFormat=new Intl.NumberFormat('id-ID',{
+        maximumFractionDigits:2
+    });
+
+    function durationLabel(value){
+        const minutes=Math.round(Number(value));
+        if(!Number.isFinite(minutes) || minutes<0) return '—';
+        const hours=Math.floor(minutes/60);
+        const remainder=minutes%60;
+        return hours ? hours+' jam '+remainder+' menit' : remainder+' menit';
+    }
+
     function validId(value){
 
         if(
@@ -307,7 +319,7 @@
             const title=node(
                 'strong',
                 'gsd-routing-title',
-                'Analisis Rute Jalan'
+                'Konektivitas jaringan jalan'
             );
 
             const subtitle=node(
@@ -357,7 +369,7 @@
                 status.dataset.state='success';
 
                 status.textContent=
-                    'Rute jaringan jalan berhasil dihitung.';
+                    'Rute jaringan jalan ditemukan.';
 
                 const metrics=node(
                     'div',
@@ -367,17 +379,15 @@
                 metrics.append(
 
                     metric(
-                        'Jarak jaringan jalan',
-                        format.format(
+                        'Jarak tempuh',
+                        distanceFormat.format(
                             result.distance_km
                         )+' km'
                     ),
 
                     metric(
-                        'Estimasi durasi',
-                        format.format(
-                            result.duration_minutes
-                        )+' menit'
+                        'Estimasi perjalanan',
+                        durationLabel(result.duration_minutes)
                     )
 
                 );
@@ -391,6 +401,12 @@
                     )+' titik'
                 );
 
+                const technical=node('details','gsd-routing-technical');
+                technical.append(
+                    node('summary','','Detail teknis routing'),
+                    info
+                );
+
                 const attribution=node(
                     'small',
                     'gsd-routing-attribution',
@@ -400,7 +416,7 @@
                 panel.append(
                     status,
                     metrics,
-                    info,
+                    technical,
                     attribution,
                     button(
                         'Hapus hasil rute',
@@ -537,7 +553,7 @@
 
                 panel.setAttribute(
                     'aria-label',
-                    'Analisis Rute Jalan'
+                    'Konektivitas jaringan jalan'
                 );
 
                 landHost.after(panel);

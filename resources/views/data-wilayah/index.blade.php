@@ -2789,17 +2789,15 @@
 
                                     @if (
                                         $rute &&
-                                        !$penggunaModa &&
-                                        $row->bisaHapus
+                                        ($pengguna->isSuperAdmin() || (!$penggunaModa && $row->bisaHapus))
                                     )
 
                                         <form
                                             method="POST"
-                                            action="{{ route(
-                                                'data-wilayah.destroy',
-                                                $pemda->id_pemda
-                                            ) }}"
-                                            data-confirm="Hapus seluruh pengajuan {{ $rute->nomor_laporan }} milik {{ $nama }}? Semua moda, tujuan, dan dokumen yang terkait dengan laporan ini akan ikut dihapus. Pengajuan lain dan data wilayah tetap tersimpan."
+                                            action="{{ $pengguna->isSuperAdmin()
+                                                ? route('data-wilayah.destroy-admin', [$pemda->id_pemda, $rute->id_rute_subsidi])
+                                                : route('data-wilayah.destroy', $pemda->id_pemda) }}"
+                                            data-confirm="{{ $pengguna->isSuperAdmin() ? 'PERMANEN: Seluruh verifikasi, CHR, snapshot, SRT, revisi dan potensi terkait akan dihapus. ' : '' }}Hapus seluruh pengajuan {{ $rute->nomor_laporan }} milik {{ $nama }}? Semua moda, tujuan, dan dokumen yang terkait dengan laporan ini akan ikut dihapus. Pengajuan lain dan data wilayah tetap tersimpan."
                                         >
 
                                             @csrf

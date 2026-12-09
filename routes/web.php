@@ -82,7 +82,7 @@ Route::middleware(['auth', AkunAktif::class])->group(function () {
         ->name('peta.export.xlsx');
 
 
-    Route::get('/peta-geospasial', [PetaGeospasialController::class, 'index'])
+    Route::view('/peta-geospasial', 'peta.pemberitahuan')
         ->name('peta.geospasial');
 
     Route::get('/peta-geospasial/data/{layer}', [PetaGeospasialController::class, 'data'])
@@ -174,6 +174,11 @@ Route::middleware(['auth', AkunAktif::class])->group(function () {
     Route::get('/data-wilayah/{pemda}', [DataWilayahController::class, 'show'])
         ->whereNumber('pemda')
         ->name('data-wilayah.show');
+
+    Route::delete('/data-wilayah/{pemda}/pengajuan/{rute}', [DataWilayahController::class, 'destroyAdmin'])
+        ->middleware(HanyaSuperAdmin::class)
+        ->whereNumber('pemda')->whereNumber('rute')
+        ->name('data-wilayah.destroy-admin');
 
     Route::delete('/data-wilayah/{pemda}', [DataWilayahController::class, 'destroy'])
         ->whereNumber('pemda')
