@@ -551,56 +551,46 @@
 
         }
 
-        // IAS V57A: tabbed presentation of the copied detail only.
-        // IAS V57B: keep navigation outside the scrolling content.
+        // IAS V89: four consistent detail tabs.
         function pk57aTabs() {
             host.querySelector(':scope > .pk57a-nav')?.remove();
             const route = options.getState()?.rute;
-            const journey = [...body.querySelectorAll('section.pk-journey-card')].find(n => n.querySelector('.pk-journey-mode-buttons') && n.querySelector('.pk-journey-steps'));
-            const facilities = [...body.children].filter(n => n.matches('.pk-spatial-card'));
-            if (!route || !journey || !facilities.length) return;
-            const mode = journey.querySelector('.pk-journey-mode-buttons');
-            let boundary = mode;
-            while (boundary.parentElement !== journey && boundary.parentElement) boundary = boundary.parentElement;
-            if (boundary.parentElement !== journey || boundary === journey) return;
-            const before = boundary.previousElementSibling;
-            if (before && before.textContent.trim() === 'Detail Analisis per Moda') boundary = before;
-            const moved = [];
-            for (let n = boundary; n; n = n.nextElementSibling) moved.push(n);
-            if (!moved.length) return;
-            const top = [...body.children].find(n => n.contains(journey));
-            if (!top || facilities.includes(top)) return;
-            const key = JSON.stringify([route.laporan,route.asal,route.tujuan]);
-            if (pk57aKey !== key) { pk57aKey = key; pk57aActive = 0; }
-            const nav = document.createElement('div');
-            nav.className = 'pk57a-nav';
-            nav.setAttribute('role','group'); nav.setAttribute('aria-label','Bagian detail konektivitas');
-            Object.assign(nav.style,{position:'relative',flex:'0 0 auto',boxSizing:'border-box',width:'100%',zIndex:'3',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:'6px',padding:'10px 16px',background:'#ffffff',borderBottom:'1px solid #dce5ee',isolation:'isolate'});
-            const panes = ['Ringkasan','Analisis Moda','Fasilitas'].map(label=>{
-                const pane = document.createElement('div'); pane.className='pk57a-pane'; pane.setAttribute('aria-label',label); return pane;
-            });
-            const summary = [...body.children].filter(n=>!facilities.includes(n));
-            // The first heading and metadata are already in the floating-card header.
-            if (summary[0]?.tagName === 'H3') { summary[0].style.display='none'; if(summary[1]?.tagName==='P') summary[1].style.display='none'; }
-            for (const n of moved) panes[1].appendChild(n);
-            for (const n of summary) panes[0].appendChild(n);
-            for (const n of facilities) panes[2].appendChild(n);
-            // Prioritize the current pair and its metrics above the reference controls.
-            const check = panes[1].querySelector('[data-pk-ferry37]');
-            const pair = panes[1].querySelector('.pk-main-segment-pair');
-            if (check && pair && check.parentElement.parentElement === pair.parentElement) {
-                const ref = check.parentElement;
-                pair.parentElement.appendChild(ref);
+            if (!route) return;
+            const all = [...body.children];
+            const spatial = all.filter(n=>n.matches('.pk-spatial-card'));
+            const final = spatial.filter(n=>n.hasAttribute('data-ias-final-analysis'));
+            const facilities = spatial.filter(n=>!final.includes(n));
+            const journey = body.querySelector('section.pk-journey-card:has(.pk-journey-mode-buttons)');
+            const labels=['Ringkasan','Analisis Moda','Fasilitas','Hasil Analisis'];
+            const panes=labels.map(label=>{const p=document.createElement('div');p.className='pk57a-pane';p.setAttribute('aria-label',label);return p;});
+            const key=JSON.stringify([route.laporan,route.asal,route.tujuan]);
+            if(pk57aKey!==key){pk57aKey=key;pk57aActive=0;}
+            if(journey){
+                let boundary=journey.querySelector('.pk-journey-mode-buttons');
+                while(boundary.parentElement!==journey && boundary.parentElement) boundary=boundary.parentElement;
+                if(boundary.parentElement===journey){
+                    const prev=boundary.previousElementSibling;
+                    if(prev && prev.textContent.trim()==='Detail Analisis per Moda') boundary=prev;
+                    while(boundary){const next=boundary.nextElementSibling;panes[1].appendChild(boundary);boundary=next;}
+                }
             }
-            const buttons = ['Ringkasan','Analisis Moda','Fasilitas'].map((label,i)=>{
-                const b=document.createElement('button'); b.type='button'; b.textContent=label;
-                Object.assign(b.style,{padding:'9px 3px',minWidth:'0',border:'1px solid #dce5ee',borderRadius:'7px',fontSize:'12px',fontWeight:'600',cursor:'pointer'});
-                b.addEventListener('click',()=>{pk57aActive=i; activate(); scroll.scrollTop=0;}); nav.appendChild(b); return b;
+            const summary=all.filter(n=>!spatial.includes(n));
+            if(summary[0]?.tagName==='H3'){summary[0].style.display='none';if(summary[1]?.tagName==='P')summary[1].style.display='none';}
+            summary.forEach(n=>panes[0].appendChild(n));
+            facilities.forEach(n=>{
+                if(n.querySelector('[data-gsd-land-summary]') || /Analisis Konektivitas Darat/i.test(n.querySelector('h3')?.textContent||'')){
+                    const f=n.querySelector('.pk-facility-recommendation');if(f)panes[2].appendChild(f);
+                    panes[1].appendChild(n);
+                }else panes[2].appendChild(n);
             });
-            function activate(){ panes.forEach((p,i)=>{p.hidden=i!==pk57aActive;p.style.display=i===pk57aActive?'block':'none';buttons[i].setAttribute('aria-pressed',String(i===pk57aActive));buttons[i].style.background=i===pk57aActive?'#193954':'#fff';buttons[i].style.color=i===pk57aActive?'#fff':'#193954';}); }
-            body.append(...panes);
-            scroll.parentElement.insertBefore(nav,scroll);
-            activate();
+            final.forEach(n=>panes[3].appendChild(n));
+            if(!final.length){const p=document.createElement('p');p.textContent='Hasil analisis belum tersedia atau sedang dimuat.';panes[3].append(p);}
+            if(!panes[1].children.length){const p=document.createElement('p');p.textContent='Lihat evaluasi moda pada Hasil Analisis dan fasilitas pendukung pada tab Fasilitas.';panes[1].append(p);}
+            const nav=document.createElement('div');nav.className='pk57a-nav';nav.setAttribute('role','group');nav.setAttribute('aria-label','Bagian detail konektivitas');
+            Object.assign(nav.style,{flex:'0 0 auto',display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:'5px',padding:'8px 16px',background:'#fff',borderBottom:'1px solid #dce5ee'});
+            const buttons=labels.map((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;Object.assign(b.style,{padding:'8px 3px',border:'1px solid #dce5ee',borderRadius:'7px',fontSize:'12px',fontWeight:'600',cursor:'pointer'});b.onclick=()=>{pk57aActive=i;activate();scroll.scrollTop=0;};nav.append(b);return b;});
+            function activate(){panes.forEach((p,i)=>{p.hidden=i!==pk57aActive;p.style.display=i===pk57aActive?'block':'none';buttons[i].setAttribute('aria-pressed',String(i===pk57aActive));buttons[i].style.background=i===pk57aActive?'#193954':'#fff';buttons[i].style.color=i===pk57aActive?'#fff':'#193954';});}
+            body.append(...panes);scroll.parentElement.insertBefore(nav,scroll);activate();
         }
         let pk57aKey = null, pk57aActive = 0;
         function salinDetail() {

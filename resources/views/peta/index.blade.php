@@ -7746,6 +7746,43 @@ button[aria-pressed="true"] {
     #pk-filterbar #pk-facility-controls, #pk-filterbar #pk-facility-options:not([hidden]), #pk-filterbar .pk-jdih-v82-bar { grid-template-columns: minmax(0,1fr); }
     #pk-filterbar .pk-fb-more > .pk-field { grid-column: 1 / -1 !important; }
 }
+/* IAS V92 UI polish: presentation only */
+#pk-filterbar,#pk-interactive-card,#pk-jdih-popup-v81,#pk-jdih-spread-popup-v91,#pk-facility-popup-v80{font-family:Inter,system-ui,sans-serif!important;scrollbar-width:thin;scrollbar-color:#b9c9d8 transparent}
+#pk-filterbar #pk-jdih-v81,#pk-filterbar .pk-v92-spread{border:1px solid #dce5ee!important;border-radius:12px!important;background:#fff!important;padding:14px!important;box-shadow:0 2px 8px #17365108}
+#pk-filterbar .pk-v92-spread{background:#f7fafc!important;margin:12px 0!important}
+#pk-filterbar .pk-v92-spread>strong,#pk-filterbar #pk-jdih-v81>strong{font-size:14px;color:#193954;font-weight:700;letter-spacing:-.015em}
+#pk-filterbar .pk-v92-spread-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;gap:8px!important}
+#pk-filterbar .pk-v92-spread-grid>label{background:#fff;border:1px solid #dce5ee!important;border-radius:9px!important;padding:10px!important;min-width:0;min-height:40px;box-sizing:border-box;transition:background .15s,border-color .15s;color:#193954;font-weight:500}
+#pk-filterbar .pk-v92-spread-grid>label:hover{border-color:#0d9488!important;background:#f0fdfa}
+#pk-filterbar .pk-v92-spread-grid>label:has(input:checked){background:#eaf8f5;border-color:#0d9488!important}
+#pk-filterbar .pk-v92-spread-grid>label:has(input:disabled){opacity:.5;cursor:not-allowed!important}
+#pk-filterbar .pk-v92-spread-grid input{width:15px!important;height:15px!important;margin:0!important;flex:none!important}
+#pk-filterbar .pk-v92-spread-grid small{font-size:10px;color:#52677b;white-space:nowrap;background:#eef3f8;padding:3px 6px;border-radius:6px}
+#pk-filterbar #pk-jdih-v81 .pk-jdih-v82-bar{grid-template-columns:minmax(130px,1fr) minmax(160px,2fr) auto auto;gap:10px;align-items:end}
+#pk-filterbar #pk-jdih-v81 input[type=search],#pk-filterbar #pk-jdih-v81 select,#pk-filterbar #pk-facility-search-v80,#pk-interactive-card select[data-jdih-mode]{font:inherit!important;font-size:12px!important;min-height:38px;box-sizing:border-box;border:1px solid #cbd5e1!important;border-radius:9px!important;background:#fff;color:#193954;padding:8px 10px!important;max-width:100%}
+#pk-filterbar #pk-jdih-v81 input:focus,#pk-filterbar #pk-jdih-v81 select:focus,#pk-filterbar #pk-facility-search-v80:focus,#pk-interactive-card select[data-jdih-mode]:focus{outline:2px solid #0d948855;outline-offset:1px;border-color:#0d9488!important}
+#pk-filterbar #pk-jdih-v81 button,#pk-filterbar #pk-facility-search-v80+div button,#pk-jdih-popup-v81 button,#pk-jdih-spread-popup-v91 button,#pk-facility-popup-v80 button{font-family:inherit!important;font-size:12px!important;line-height:1.45!important;border:1px solid #d1dce7!important;border-radius:8px!important;background:#fff;color:#193954;padding:9px 11px!important;cursor:pointer;transition:background .15s,border-color .15s;white-space:normal;overflow-wrap:anywhere}
+#pk-filterbar #pk-jdih-v81 button.pk-jdih-v82-load{background:#193954!important;color:#fff!important;border-color:#193954!important;font-weight:600}
+#pk-filterbar #pk-jdih-v81 button:not(:disabled):hover,#pk-filterbar #pk-facility-search-v80+div button:hover,#pk-jdih-popup-v81 button:hover,#pk-jdih-spread-popup-v91 button:hover,#pk-facility-popup-v80 button:hover{border-color:#0d9488!important;outline:none;background:#eef8f6}
+#pk-filterbar #pk-jdih-v81 button.pk-jdih-v82-load:hover{background:#245371!important}
+#pk-filterbar .pk-v83-tabs button,#pk-interactive-card .pk57a-nav button{border-radius:8px!important;min-height:36px;font-weight:600!important;font-family:inherit!important}
+#pk-interactive-card .pk57a-nav button[aria-pressed=true]{background:#193954!important;color:white!important;border-color:#193954!important}
+#pk-jdih-popup-v81,#pk-jdih-spread-popup-v91,#pk-facility-popup-v80{border-radius:14px!important;box-shadow:0 12px 32px #17365126!important;padding:16px!important;border-color:#dce5ee!important;line-height:1.6!important;box-sizing:border-box}
+#pk-jdih-popup-v81>strong,#pk-jdih-spread-popup-v91>strong,#pk-facility-popup-v80>strong{font-size:14px;color:#193954;overflow-wrap:anywhere}
+#pk-interactive-card [data-ias-final-analysis],#pk-detail [data-ias-final-analysis]{background:#fff;border:1px solid #dce5ee!important;border-radius:12px!important;padding:14px!important;line-height:1.6;overflow-wrap:anywhere}
+[data-ias-final-analysis]>h3{font-size:13px!important;font-weight:700;color:#193954;margin:16px 0 8px!important}
+[data-ias-final-analysis]>h3:first-child{font-size:11px!important;color:#087f83;letter-spacing:.055em;margin-top:0!important}
+[data-ias-final-analysis]>h2{font-size:18px!important;line-height:1.35;color:#193954;margin:6px 0 12px!important}
+[data-ias-final-analysis]>h3:nth-of-type(2)+p{background:#f0fdfa;border-left:3px solid #0d9488;padding:12px;border-radius:7px;color:#174c4d}
+[data-ias-final-analysis]>section{border:1px solid #dce5ee!important;border-radius:9px;padding:11px!important;margin:8px 0;background:#f8fafc}
+[data-ias-final-analysis] small{color:#52677b;line-height:1.6}
+[data-ias-final-analysis] ol{padding-left:20px;margin:8px 0 14px}
+[data-ias-final-analysis] li{padding:4px 0}
+[data-ias-final-analysis] a[download]{display:flex!important;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#193954!important;color:#fff!important;border:1px solid #193954;border-radius:9px;padding:11px!important;font-weight:600;text-decoration:none!important;margin-top:12px}
+[data-ias-final-analysis] a[download]:hover{background:#245371!important}
+@media(max-width:900px){#pk-filterbar #pk-jdih-v81 .pk-jdih-v82-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#pk-filterbar #pk-jdih-v81 .pk-jdih-v82-bar{grid-template-columns:minmax(0,1fr)}}
+/* END IAS V92 UI polish */
 </style>
 
 
@@ -9790,6 +9827,80 @@ button[aria-pressed="true"] {
             if (!Number.isFinite(lat)||!Number.isFinite(lon)||lat < -12||lat > 7||lon < 94||lon > 142) return null;
             return {lat,lon,kind:p.provider==='DATABASE'?'Kandidat fasilitas':'Padanan wilayah'};
         }
+        // IAS V91: indicative stop distribution, independent of selected route.
+        const spreadDefs = [
+            ['jalan-perintis-2026','Jalan Perintis 2026','#b45309'],
+            ['penyeberangan-2026','Penyeberangan 2026','#0891b2'],
+            ['kapal-perintis-2026','Kapal Perintis 2026','#2563eb'],
+            ['rede-transport-2026','Rede Transport 2026','#0d9488'],
+            ['tol-laut-2025','Tol Laut 2025 (historis)','#9333ea'],
+            ['ternak-2025','Angkutan Ternak 2025 (historis)','#be185d'],
+            ['penerbangan-2026','Penerbangan 2026','#64748b'],
+            ['ka-perintis-2025','Kereta Api Perintis 2025 (historis)','#15803d']
+        ];
+        const spreadBox=make('div'); spreadBox.className='pk-v92-spread'; spreadBox.style.cssText='padding:10px;margin:8px 0;border:1px solid #dce5ee;border-radius:8px;';
+        const spreadTitle=make('strong','Sebaran titik referensi JDIH');
+        const spreadInfo=make('div','Centang kategori untuk memuat sebaran fasilitas yang memiliki padanan ID. Bukan layanan operasional.');
+        spreadInfo.style.cssText='font-size:11px;color:#64748b;margin:6px 0;';
+        const spreadGrid=make('div'); spreadGrid.className='pk-v92-spread-grid'; spreadGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;';
+        const spreadControls=new Map(); let spreadRows=null, spreadPending=null, spreadLayer=null;
+        spreadBox.append(spreadTitle,spreadInfo,spreadGrid); panel.insertBefore(spreadBox,bar);
+        for(const [key,label,color] of spreadDefs){
+            const wrap=make('label'); wrap.style.cssText='display:flex;align-items:center;gap:6px;border:1px solid #dce5ee;border-radius:6px;padding:7px;font-size:12px;cursor:pointer;';
+            const cb=make('input'); cb.type='checkbox'; cb.style.cssText='width:auto;flex:none;accent-color:'+color;
+            const t=make('span',label); const count=make('small',''); count.style.marginLeft='auto';
+            wrap.append(cb,t,count); spreadGrid.append(wrap); spreadControls.set(key,{cb,count});
+            cb.addEventListener('change',async()=>{try{if(cb.checked)await fetchSpread();drawSpread();}catch(e){cb.checked=false;spreadInfo.textContent='Gagal memuat sebaran: '+e.message;}});
+        }
+        async function fetchSpread(){
+            if(spreadRows)return;
+            if(!spreadPending)spreadPending=(async()=>{
+                const res=await fetch(@json(route('jdih.reference.map')),{cache:'no-store',credentials:'same-origin'});
+                if(!res.ok)throw Error('HTTP '+res.status);
+                const data=await res.json();
+                if(data.version!=='V77B'||data.routing_eligible!==false||!Array.isArray(data.routes))throw Error('Format referensi tidak cocok');
+                spreadRows=data.routes.filter(r=>r.routing_eligible===false&&Array.isArray(r.points));
+                for(const [key,c] of spreadControls){const n=spreadRows.filter(r=>r.dataset===key).length;c.count.textContent=String(n)+' trayek';c.cb.disabled=n===0;if(!n)c.cb.checked=false;}
+            })().finally(()=>{spreadPending=null;});
+            await spreadPending;
+        }
+        function spreadPopup(d){
+            document.getElementById('pk-jdih-spread-popup-v91')?.remove();
+            const box=make('div');box.id='pk-jdih-spread-popup-v91';box.style.cssText='position:fixed;right:18px;bottom:60px;z-index:9999;width:min(340px,85vw);max-height:65vh;overflow:auto;background:white;color:#172b42;border:1px solid #cbd5e1;border-radius:10px;padding:14px;box-shadow:0 4px 18px #0002;font-size:12px;';
+            const close=make('button','Tutup');close.type='button';close.style.float='right';close.onclick=()=>box.remove();
+            box.append(close,make('strong',d.name),make('p',`${d.routes.size} referensi terkait. Padanan fasilitas indikatif, bukan bukti layanan aktual.`));
+            for(const r of d.routes.values()){
+                const b=make('button',`${r.year} | ${r.name||r.id}`);b.type='button';b.style.cssText='display:block;width:100%;text-align:left;margin:5px 0;padding:7px;white-space:normal;';
+                b.onclick=()=>{box.remove();selectedRow=r;aturFilter(false);requestAnimationFrame(()=>{draw(true);popup(r);});};box.append(b);
+            }
+            (document.fullscreenElement||document.body).append(box);
+        }
+        function drawSpread(){
+            if(!geo||!spreadRows)return;
+            if(!spreadLayer||!spreadLayer.node()?.isConnected)spreadLayer=d3.select(pkFacilityLayer.node().parentNode).append('g').attr('class','pk-jdih-spread-v91');
+            const grouped=new Map(); let occurrences=0, mapped=0;
+            for(const [key,label,color] of spreadDefs){
+                if(!spreadControls.get(key).cb.checked)continue;
+                for(const r of spreadRows.filter(r=>r.dataset===key))for(const p of r.points){
+                    occurrences++;
+                    if(p.provider!=='DATABASE')continue;
+                    const c=resolve(p);if(!c)continue;
+                    const xy=projection([c.lon,c.lat]);if(!xy||!xy.every(Number.isFinite))continue;
+                    mapped++;const id=String(p.id);
+                    if(!grouped.has(id))grouped.set(id,{xy,name:facilities.get(id)?.nama||p.name,color,routes:new Map(),categories:new Set()});
+                    const entry=grouped.get(id);entry.routes.set(r.id,r);entry.categories.add(key);
+                }
+            }
+            const marks=spreadLayer.selectAll('circle').data([...grouped.values()],d=>d.name+'|'+d.xy.join(','));
+            marks.exit().remove();
+            const merged=marks.enter().append('circle').merge(marks).attr('cx',d=>d.xy[0]).attr('cy',d=>d.xy[1]).attr('r',5/Math.max(1,currentZoom)).attr('fill',d=>d.categories.size>1?'#475569':d.color).attr('stroke','#fff').attr('stroke-width',1.4).attr('vector-effect','non-scaling-stroke').style('cursor','pointer').on('click',(event,d)=>{event.stopPropagation();spreadPopup(d);});
+            merged.selectAll('title').data(d=>[d]).join('title').text(d=>`${d.name} | ${d.routes.size} referensi JDIH`);
+            spreadLayer.raise();if(layer)layer.raise();
+            spreadInfo.textContent=`${grouped.size} fasilitas unik; ${mapped}/${occurrences} kemunculan titik memiliki padanan fasilitas yang dapat ditampilkan. Abu-abu: beberapa kategori. Titik lain tetap tekstual.`;
+        }
+        zoom.on('zoom.jdihSpreadV91',event=>{if(spreadLayer)spreadLayer.selectAll('circle').attr('r',5/Math.max(1,event.transform.k));});
+        document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('pk-jdih-spread-popup-v91');if(b)(document.fullscreenElement||document.body).append(b);if(spreadRows)requestAnimationFrame(drawSpread);});
+        window.addEventListener('resize',()=>{if(spreadRows)requestAnimationFrame(drawSpread);});
         function popup(row) {
             document.getElementById('pk-jdih-popup-v81')?.remove();
             const box=make('div'); box.id='pk-jdih-popup-v81'; box.style.cssText='position:fixed;right:18px;bottom:60px;z-index:9999;width:min(330px,85vw);max-height:65vh;overflow:auto;background:white;color:#172b42;border:1px solid #cbd5e1;border-radius:10px;padding:14px;box-shadow:0 4px 18px #0002;font-size:12px;';
@@ -12805,6 +12916,13 @@ function pkHybridFacilities(region,radius){
             };
             card.innerHTML = `<h3>Referensi Layanan JDIH</h3><small>Kecocokan nama atau ID wilayah bersifat indikatif. Kedua wilayah dalam satu lintasan bukan bukti layanan langsung atau operasional. Jarak dokumen bukan jarak antarwilayah pengajuan.</small><p><label>Moda <select data-jdih-mode style="max-width:100%"><option value="">Semua Moda</option>${Object.entries(modes).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></p><div data-jdih-results></div>`;
             const filter = card.querySelector('[data-jdih-mode]');
+            // IAS V90 JDIH counts
+            for (const option of filter.options) {
+                const count = option.value ? matches.filter(x => x.row.mode === option.value).length : matches.length;
+                option.textContent = `${option.value ? modes[option.value] : 'Semua Moda'} (${count})`;
+                option.disabled = Boolean(option.value) && count === 0;
+                option.toggleAttribute('disabled', option.disabled);
+            }
             const results = card.querySelector('[data-jdih-results]');
             const draw = (mode = '') => {
                 if (!card.isConnected || selected !== r) return;
@@ -12822,10 +12940,66 @@ function pkHybridFacilities(region,radius){
                 results.innerHTML = `<p>${visible.length} referensi terkait.</p>` + groups.filter(([,v])=>v.length).map(([title,v])=>`<h4>${esc(title)} (${v.length})</h4>${v.slice(0,3).map(render).join('')}${v.length>3?`<details class="pk-spatial-fold"><summary>Lihat ${v.length-3} lainnya</summary>${v.slice(3).map(render).join('')}</details>`:''}`).join('') + (!visible.length?'<p>Belum ada referensi yang cocok.</p>':'');
                 iasInteractiveCard?.schedule();
             };
+            // IAS EXECUTIVE ANALYSIS V89
+            const summary = document.createElement('section');
+            summary.className = 'pk-spatial-card'; summary.dataset.iasFinalAnalysis = '1';
+            const origin = points.find(p => String(p.id) === ids[0]);
+            const destination = points.find(p => String(p.id) === ids[1]);
+            const radius = pkSpatialRadiusKm() || 50;
+            const current = matches.filter(x => !x.row.historical);
+            const modeLabels = {1:'Darat',2:'Laut',3:'Udara',4:'Kereta api'};
+            const modeId = Number(r.id_moda);
+            const routeText = `${origin?.nama || '-'} - ${destination?.nama || '-'}`;
+            const commodities = (r.komoditas || []).map(k => `${k.nama || '-'}: ${jumlahValid(k.jumlah) ? fmt(Number(k.jumlah)) : '-'} ${k.satuan || '(satuan belum tersedia)'}`);
+            const valid = pkSpatialValidPoint(origin) && pkSpatialValidPoint(destination);
+            const distance = valid ? pkFacilityDistanceKm(origin,destination) : null;
+            const actions = [];
+            const evaluations = [];
+            let journey = null;
+            try { journey = pkBuildJourney(pkJourneyMembers(r,shown())); } catch(e) { console.warn('[IAS V88 journey]',e); }
+            const requested = journey ? [1,journey.mainMode] : [modeId];
+            const requestedLabel = requested.map(id=>modeLabels[id]||'-').join(' + ');
+            for (const [id,label,keys] of [[1,'Darat',['darat']],[2,'Laut',['pelayaran','penyeberangan']],[3,'Udara',['penerbangan']],[4,'Kereta api',['perkeretaapian']]]) {
+                const hits = current.filter(x => keys.includes(x.row.mode));
+                const both = hits.filter(x => x.score === 2);
+                const one = hits.filter(x => x.score === 1);
+                let a = [], b = [], countA = null, countB = null;
+                if(valid && id===1) {
+                    const aa=pkHybridFacilities(origin,radius), bb=pkHybridFacilities(destination,radius);
+                    countA=aa?.total ?? null; countB=bb?.total ?? null;
+                    a=aa?.top || []; b=bb?.top || [];
+                } else if(valid) {
+                    const eligible=pkSpatialFacilityPoints.filter(f=>pkFacilityEligible(f,id)&&pkSpatialValidPoint(f));
+                    const nearby=p=>eligible.map(f=>({nama:f.nama,jarak:pkFacilityDistanceKm(p,f)})).filter(f=>Number.isFinite(f.jarak)&&f.jarak>=0&&f.jarak<=radius).sort((x,y)=>x.jarak-y.jarak);
+                    a=nearby(origin); b=nearby(destination); countA=a.length; countB=b.length;
+                }
+                const gap=countA===null?'Koordinat belum memadai':`Fasilitas referensi/kandidat layak analisis: asal ${countA}, tujuan ${countB} (radius ${radius} km)`;
+                const evidence=`JDIH: ${both.length} kedua wilayah, ${one.length} satu wilayah.`;
+                const status=requested.includes(id)?'Moda pengajuan - perlu validasi':both.length?'Alternatif berdasar referensi':(countA>0&&countB>0)?'Kandidat fasilitas di kedua sisi':'Bukti terbatas';
+                const examples=both.slice(0,3).map(x=>String(x.row.name||x.row.id)).join('; ');
+                const facilities=[a[0]?'Asal: '+a[0].nama:'',b[0]?'Tujuan: '+b[0].nama:''].filter(Boolean).join('; ');
+                evaluations.push({label,status,gap,evidence,examples,facilities,countA,countB,both:both.length});
+            }
+            const main=evaluations[modeId-1];
+            if(modeId===1 || journey) actions.push('Hitung atau tinjau hasil routing jalan sebelum menilai akses darat; jarak lurus bukan jarak perjalanan.');
+            if(main&&(main.countA===0||main.countB===0)) actions.push(`Periksa kebutuhan fasilitas ${main.label.toLowerCase()} di ${main.countA===0&&main.countB===0?'kedua wilayah':main.countA===0?'wilayah asal':'wilayah tujuan'}; tidak ada fasilitas yang memenuhi kriteria dalam radius saat ini.`);
+            const alternatives=evaluations.filter((e,i)=>!requested.includes(i+1)&&e.both>0);
+            if(alternatives.length) actions.push('Kaji referensi '+alternatives.map(e=>e.label).join(', ')+' yang mencakup kedua wilayah; konfirmasi arah, titik singgah, jenis muatan dan kapasitas.');
+            if(requested.some(id=>!evaluations[id-1]?.both)) actions.push('Konfirmasi layanan pada segmen moda pengajuan yang belum memiliki padanan kedua wilayah.');
+            actions.push('Konfirmasi volume per periode, jadwal, kapasitas, biaya dan kelayakan operasional sebelum menetapkan kebutuhan subsidi.');
+            const conclusion=journey ? `Kaji integrasi ${requestedLabel} sebagai satu rangkaian, bukan moda terpisah. ${journey.pair?'Pasangan fasilitas tersedia sebagai kandidat.':'Pasangan fasilitas belum ditemukan dalam radius.'} Validasi setiap segmen sebelum menetapkan layanan.` : `Kaji ${requestedLabel} sesuai pengajuan; kelayakan jaringan dan layanan belum dipastikan.${alternatives.length?' Alternatif referensi: '+alternatives.map(e=>e.label).join(', ')+'.':''}`;
+            const journeyText=journey?.pair?`Kandidat integrasi ${requestedLabel}. Akses dan operasional perlu konfirmasi.`:'';
+            const journeyReport=journey?.pair?`<h3>Perjalanan Multimoda</h3><small>Kandidat rangkaian perjalanan. Layanan aktual belum terverifikasi.</small><table style="width:100%;border-collapse:collapse"><thead><tr><th>Asal segmen</th><th>Moda</th><th>Tujuan segmen</th><th>Jarak skematis</th></tr></thead><tbody>${journey.segments.map(s=>`<tr><td>${esc(s.from.nama||'-')}</td><td>${esc(modeLabels[s.moda]||'-')}</td><td>${esc(s.to.nama||'-')}</td><td>${esc(pkSpatialDistance(pkFacilityDistanceKm(s.from,s.to)))}</td></tr>`).join('')}</tbody></table><p>Total skematis: ${esc(pkSpatialDistance(journey.segments.reduce((sum,s)=>sum+pkFacilityDistanceKm(s.from,s.to),0)))}. Bukan jarak routing aktual.</p>`:'';
+            const note='Indikatif; bukan keputusan subsidi. Jumlah fasilitas tidak membuktikan ada atau tidaknya layanan. Referensi kedua wilayah bukan bukti layanan langsung. Cakupan mengikuti hak akses, data dan filter aktif; hasil routing tidak otomatis dimasukkan.';
+            const heading='HASIL ANALISIS DAN REKOMENDASI INTEGRASI ANGKUTAN SUBSIDI';
+            const content=`<h1>${esc(heading)}</h1><h2>${esc(routeText)}</h2><p><strong>Moda pengajuan:</strong> ${esc(requestedLabel)} | <strong>Jarak lurus:</strong> ${Number.isFinite(distance)?esc(fmt(distance))+' km':'Belum tersedia'}</p><p><strong>Barang / komoditas:</strong> ${esc(commodities.filter(x=>! /^(wisatawan|penumpang)\s*:/i.test(x)).join('; ')||'Belum tersedia')}</p><p><strong>Penumpang / wisatawan:</strong> ${esc(commodities.filter(x=>/^(wisatawan|penumpang)\s*:/i.test(x)).join('; ')||'Belum tersedia')}</p><h3>Kesimpulan</h3><p>${esc(conclusion)}</p><h3>Evaluasi alternatif moda</h3>${evaluations.map(e=>`<section style="padding:8px 0;border-bottom:1px solid #aab5c0"><strong>${esc(e.label)} - ${esc(e.status)}</strong><br><small>${esc(e.evidence)} ${esc(e.gap)}${e.facilities?'<br>'+esc(e.facilities):''}${e.examples?'<br>Contoh referensi: '+esc(e.examples):''}</small></section>`).join('')}${journeyText?'<p>'+esc(journeyText)+'</p>':''}${journeyReport}<h3>Prioritas tindak lanjut</h3><ol>${actions.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol><small>${esc(note)}</small>`;
+            const printable='<!doctype html><html lang="id"><meta charset="utf-8"><title>Laporan IAS</title><style>body{font:11pt/1.55 Inter,Arial,sans-serif;color:#193954;max-width:800px;margin:24px auto;padding:20px}h1{font-size:19pt;line-height:1.25;border-bottom:3px solid #087f83;padding-bottom:12px}h2{font-size:15pt}h3{font-size:13pt;margin-top:20px;color:#087f83;break-after:avoid}li{margin:6px 0}section{break-inside:avoid;border:1px solid #dce5ee;border-radius:8px;padding:10px!important;margin:8px 0}small{color:#52677b}.print{background:#193954;color:white;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}@page{size:A4;margin:16mm}@media print{body{margin:0;padding:0}.print{display:none}}</style><body><button class="print" onclick="window.print()">Cetak / Simpan PDF</button>'+content+'</body></html>';
+            summary.innerHTML=content.replace('<h1>','<h3>').replace('</h1>','</h3>')+`<p><a class="pk-fb-btn" download="laporan-analisis-ias.html" href="${esc('data:text/html;charset=utf-8,'+encodeURIComponent(printable))}">Unduh laporan (cetak PDF)</a></p>`;
+            detail.appendChild(summary);
             pkJdihActiveFilter = {key: filterKey, card, route: r, draw};
             draw();
             iasInteractiveCard?.schedule();
-        }).catch(error => { if (card.isConnected) card.innerHTML = '<h3>Referensi Layanan JDIH</h3><p>Referensi belum berhasil dimuat.</p>'; console.warn('[IAS JDIH]',error); });
+        }).catch(error => { if (card.isConnected) card.innerHTML = '<h3>Referensi Layanan JDIH</h3><p>Referensi belum berhasil dimuat.</p>'; if (card.isConnected) { const note = document.createElement('section'); note.className = 'pk-spatial-card'; note.textContent = 'Hasil analisis terpadu belum tersedia karena referensi JDIH gagal dimuat. Gunakan detail spasial dan ulangi pemilihan rute.'; detail.appendChild(note); iasInteractiveCard?.schedule(); } console.warn('[IAS JDIH]',error); });
     }
     function pkPopulateSpatialDetail(r) {
 
