@@ -247,7 +247,12 @@
         mo.observe(sel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
 
         syncButton();
-        return { refresh: syncButton };
+        return { refresh: syncButton, destroy: function () {
+            close();
+            mo.disconnect();
+            panel.remove();
+            // Only used when the owning point is removed from the DOM.
+        } };
     }
 
     global.IASSearchSelect = { enhance: enhance };

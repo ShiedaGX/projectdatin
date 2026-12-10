@@ -12,9 +12,40 @@ use Illuminate\View\View;
 
 class FasilitasTransportasiController extends Controller
 {
-    private function pastikanAdmin(): void
+    private function pastikanAkses(): void
     {
-        abort_unless(auth()->user()->isSuperAdmin(), 403);
+        $user = auth()->user();
+
+        abort_unless(
+            $user && (
+                $user->isSuperAdmin()
+                || $user->isIntram()
+                || (
+                    $user->isModa()
+                    && in_array((int) $user->id_moda, [1, 2, 3, 4], true)
+                )
+            ),
+            403
+        );
+    }
+
+    private function modaTerkunci(): ?int
+    {
+        $user = auth()->user();
+
+        return $user->isModa()
+            ? (int) $user->id_moda
+            : null;
+    }
+
+    private function pastikanKepemilikan(
+        FasilitasTransportasi $fasilitas
+    ): void {
+        $moda = $this->modaTerkunci();
+
+        if ($moda !== null) {
+            abort_unless((int) $fasilitas->id_moda === $moda, 404);
+        }
     }
 
     /*
@@ -25,7 +56,17 @@ class FasilitasTransportasiController extends Controller
 
     public function index(Request $request): View
     {
-        $this->pastikanAdmin();
+        $this->pastikanAkses();
+
+        if ($request->query('tab') === 'jdih') {
+            return view(
+                'fasilitas.referensi-jdih',
+                app(\App\Services\ReferensiJdihService::class)->data(
+                    $request,
+                    auth()->user()
+                )
+            );
+        }
 
         /*
          * Mengambil filter dari URL.
@@ -46,6 +87,12 @@ class FasilitasTransportasiController extends Controller
             'kab_kota' => (string) $request->query('kab_kota', ''),
         ];
 
+        $modaTerkunci = $this->modaTerkunci();
+
+        if ($modaTerkunci !== null) {
+            $filter['moda'] = (string) $modaTerkunci;
+        }
+
         /*
         |--------------------------------------------------------------------------
         | QUERY UTAMA
@@ -62,6 +109,10 @@ class FasilitasTransportasiController extends Controller
                 'kabKota.wilayah',
                 'moda',
             ]);
+
+        if ($modaTerkunci !== null) {
+            $query->where('id_moda', $modaTerkunci);
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -196,9 +247,15 @@ class FasilitasTransportasiController extends Controller
         /*
          * Daftar sumber data.
          */
-        $sumberData = FasilitasTransportasi::query()
+        $sumberDataQuery = FasilitasTransportasi::query()
             ->whereNotNull('sumber_data')
-            ->where('sumber_data', '!=', '')
+            ->where('sumber_data', '!=', '');
+
+        if ($modaTerkunci !== null) {
+            $sumberDataQuery->where('id_moda', $modaTerkunci);
+        }
+
+        $sumberData = $sumberDataQuery
             ->distinct()
             ->orderBy('sumber_data')
             ->pluck('sumber_data');
@@ -247,22 +304,29 @@ class FasilitasTransportasiController extends Controller
 
     public function create(): View
     {
-        $this->pastikanAdmin();
+        $this->pastikanAkses();
 
-        return $this->form(null);
+        return $this->form(null, $this->modaTerkunci());
     }
 
     public function edit(FasilitasTransportasi $fasilitas): View
     {
-        $this->pastikanAdmin();
+        $this->pastikanAkses();
 
-        return $this->form($fasilitas);
+        $this->pastikanKepemilikan($fasilitas);
+
+        return $this->form($fasilitas, $this->modaTerkunci());
     }
 
-    private function form(?FasilitasTransportasi $fasilitas): View
+    private function form(
+        ?FasilitasTransportasi $fasilitas,
+        ?int $lockedModaId = null
+    ): View
     {
         return view('fasilitas.form', [
             'fasilitas' => $fasilitas,
+
+            'lockedModaId' => $lockedModaId,
 
             'kabKota' => KabKota::query()
                 ->with('provinsi')
@@ -279,10 +343,16 @@ class FasilitasTransportasiController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $this->pastikanAdmin();
+        $this->pastikanAkses();
+
+        $data = $this->validasi($request);
+
+        if ($this->modaTerkunci() !== null) {
+            $data['id_moda'] = $this->modaTerkunci();
+        }
 
         FasilitasTransportasi::create(
-            $this->validasi($request) + [
+            $data + [
                 'sumber_data' => 'Input Admin',
             ]
         );
@@ -302,11 +372,16 @@ class FasilitasTransportasiController extends Controller
         Request $request,
         FasilitasTransportasi $fasilitas
     ): RedirectResponse {
-        $this->pastikanAdmin();
+        $this->pastikanAkses();
+        $this->pastikanKepemilikan($fasilitas);
 
-        $fasilitas->update(
-            $this->validasi($request)
-        );
+        $data = $this->validasi($request);
+
+        if ($this->modaTerkunci() !== null) {
+            $data['id_moda'] = $this->modaTerkunci();
+        }
+
+        $fasilitas->update($data);
 
         return redirect()
             ->route('fasilitas.index')
@@ -322,7 +397,8 @@ class FasilitasTransportasiController extends Controller
     public function destroy(
         FasilitasTransportasi $fasilitas
     ): RedirectResponse {
-        $this->pastikanAdmin();
+        $this->pastikanAkses();
+        $this->pastikanKepemilikan($fasilitas);
 
         /*
          * Data tidak dihapus permanen.
@@ -344,11 +420,17 @@ class FasilitasTransportasiController extends Controller
 
     private function validasi(Request $request): array
     {
-        return $request->validate([
+        $modaTerkunci = $this->modaTerkunci();
+
+        $data = $request->validate([
             'id_moda' => [
                 'required',
                 'integer',
-                Rule::in([1, 2, 3, 4]),
+                Rule::in(
+                    $modaTerkunci !== null
+                        ? [$modaTerkunci]
+                        : [1, 2, 3, 4]
+                ),
             ],
 
             'id_kab_kota' => [
@@ -380,5 +462,11 @@ class FasilitasTransportasiController extends Controller
                 'boolean',
             ],
         ]);
+
+        if ($modaTerkunci !== null) {
+            $data['id_moda'] = $modaTerkunci;
+        }
+
+        return $data;
     }
 }

@@ -1,0 +1,21 @@
+{
+  "source": "KM 174 Tahun 2024",
+  "year": 2025,
+  "valid_from": "2025-01-01",
+  "valid_to": "2025-12-31",
+  "historical_only": true,
+  "count": 1,
+  "note": "Dokumen penugasan, bukan daftar lintasan. Lintasan ditetapkan oleh Direktur Jenderal Perhubungan Darat.",
+  "source_file_sha256": "7fc6d971a40053961e7ac46c66d57d4c6e773470c32fde6c14837a031420cdc4",
+  "assignments": [
+    {
+      "operator": "Perum DAMRI",
+      "service": "Kewajiban pelayanan publik angkutan barang di jalan",
+      "coverage": "Daerah tertinggal, terpencil, terluar, dan perbatasan",
+      "period": "1 Januari - 31 Desember 2025",
+      "route_status": "Tidak tercantum dalam dokumen",
+      "source": "KM 174 Tahun 2024",
+      "page": "2-3"
+    }
+  ]
+}

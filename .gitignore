@@ -25,3 +25,8 @@ yarn-error.log
 /storage/framework/hasil_*
 /storage/framework/audit_*
 /storage/framework/diagnosa_*
+
+# Testing dan backup lokal
+.env.testing
+/backups/
+*.backup*

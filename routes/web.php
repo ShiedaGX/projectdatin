@@ -99,25 +99,6 @@ Route::middleware(['auth', AkunAktif::class])->group(function () {
 
     // END IAS GSD.06 ROUTING API
 
-    // IAS GSD.03B1 ROAD API
-
-    Route::get(
-        '/peta-geospasial/jalan-pu/manifest',
-        [\App\Http\Controllers\JalanNasionalController::class, 'manifest']
-    )
-        ->middleware('throttle:240,1')
-        ->name('peta.geospasial.jalan.manifest');
-
-    Route::get(
-        '/peta-geospasial/jalan-pu/{level}/{province}',
-        [\App\Http\Controllers\JalanNasionalController::class, 'geometry']
-    )
-        ->where('level', 'lod[123]')
-        ->where('province', '[0-9]{2}')
-        ->middleware('throttle:240,1')
-        ->name('peta.geospasial.jalan.geometry');
-
-    // END IAS GSD.03B1 ROAD API
 
 
 
@@ -127,6 +108,11 @@ Route::middleware(['auth', AkunAktif::class])->group(function () {
     )->name('peta.terminal-osm.geojson');
 
 
+
+    Route::get('/peta/referensi-jdih', [\App\Http\Controllers\JdihMapReferenceController::class, 'index'])->middleware('auth')->name('jdih.reference.map');
+    // IAS V77A - authorization is also enforced inside each action.
+    Route::get('/referensi-jdih/{dataset}/{record}', [\App\Http\Controllers\JdihReferenceController::class, 'edit'])->middleware('auth')->name('jdih.reference.edit');
+    Route::post('/referensi-jdih/{dataset}/{record}', [\App\Http\Controllers\JdihReferenceController::class, 'save'])->middleware('auth')->name('jdih.reference.save');
 
     // Data fasilitas referensi dapat dikelola hanya oleh Super Admin.
     Route::get('/fasilitas-transportasi', [FasilitasTransportasiController::class, 'index'])->name('fasilitas.index');

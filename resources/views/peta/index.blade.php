@@ -5285,68 +5285,6 @@
     overflow-wrap: anywhere;
 }
 
-/* IAS PK ROAD ROUTING STYLE V1 */
-
-.pk-road-field {
-    min-width: 150px;
-    align-self: flex-start;
-}
-
-#pk-road-status {
-    display: block;
-    margin-top: 4px;
-    color: #64748b;
-    font-size: 10px;
-    line-height: 1.5;
-}
-
-.pk-road-legend[hidden],
-.pk-road-detail[hidden] {
-    display: none !important;
-}
-
-.pk-road-legend {
-    display: grid;
-    gap: 4px;
-    margin-top: 8px;
-}
-
-.pk-road-legend > div {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.pk-road-legend > div > span {
-    display: inline-block;
-    width: 18px;
-    height: 3px;
-    flex-shrink: 0;
-    border-radius: 2px;
-}
-
-.pk-road-legend small {
-    color: #64748b;
-    font-size: 10px;
-}
-
-.pk-road-detail {
-    margin-top: 8px;
-    padding: 9px;
-    border: 1px solid #e2e8f0;
-    border-radius: 7px;
-    background: #f8fafc;
-    font-size: 11px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.pk-road-detail strong {
-    display: block;
-    margin-bottom: 6px;
-    color: #173651;
-}
-
 .gsd-routing-panel {
     display: grid;
     gap: 9px;
@@ -6370,22 +6308,11 @@
     background: #087f83;
 }
 
-/* JARINGAN JALAN DAN RADIUS */
-
-#pk-filterbar .pk-road-field {
-    flex: 1 1 170px;
-    max-width: 220px;
-}
+/* RADIUS ANALISIS */
 
 #pk-filterbar .pk-field.pk-spatial-radius-field {
     flex: 0 1 140px;
     max-width: 160px;
-}
-
-#pk-filterbar #pk-road-status {
-    font-size: 11px;
-    line-height: 1.5;
-    color: #64748b;
 }
 
 /* LAYER FASILITAS */
@@ -6680,12 +6607,7 @@
     letter-spacing: 1px;
 }
 
-/* PENGATURAN JALAN DAN RADIUS */
-
-#pk-filterbar .pk-fb-more > .pk-road-field {
-    grid-column: span 3;
-    max-width: none;
-}
+/* PENGATURAN RADIUS */
 
 #pk-filterbar .pk-fb-more > .pk-spatial-radius-field {
     grid-column: span 2;
@@ -8137,23 +8059,6 @@ button[aria-pressed="true"] {
             </div>
 
 
-            <div class="pk-field pk-road-field">
-
-    <label for="pk-road-mode">
-        Jaringan jalan nasional
-    </label>
-
-    <select id="pk-road-mode">
-        <option value="">Sembunyikan</option>
-        <option value="kelas">Kelas jalan</option>
-        <option value="kondisi">Kondisi jalan</option>
-    </select>
-
-    <small id="pk-road-status"
-        aria-live="polite"></small>
-
-</div>
-
 <div class="pk-field pk-spatial-radius-field">
 
     {{-- IAS PK SPATIAL RADIUS V1 --}}
@@ -8650,9 +8555,7 @@ button[aria-pressed="true"] {
 
 {{-- IAS PK SPATIAL ANALYSIS V1 --}}
 
-<script src="{{ asset('js/peta-jalan-nasional.js') }}?v=20261128-gsd03b2"></script>
 
-<script src="{{ asset('js/peta-analisis-jalan.js') }}?v=20261209-focus-v7"></script>
 
 <script src="{{ asset('js/peta-klasifikasi-daratan.js') }}?v=20261128-gsd05c"></script>
 
@@ -8716,12 +8619,7 @@ button[aria-pressed="true"] {
         ])
     );
 
-    const pkRoadApiAvailable = @json(
-        app()->environment(['local', 'testing'])
-    );
-
     let pkLandEngine = null;
-    let pkRoadEngine = null;
 
     const pkSpatialJobs = new Map();
 
@@ -9459,276 +9357,8 @@ button[aria-pressed="true"] {
 
     const pkRoutingEnabled = @json($pkRoutingEnabled);
 
-    let pkRoadRenderer = null;
     let pkRoutingGeometry = null;
     let pkRoutingPanel = null;
-
-    const pkRoadMode = select('pk-road-mode');
-    const pkRoadStatus = select('pk-road-status');
-
-    const pkRoadLegend =
-        document.createElement('div');
-
-    pkRoadLegend.className = 'pk-road-legend';
-    pkRoadLegend.hidden = true;
-
-    pkRoadMode.closest('.pk-field')
-        .appendChild(pkRoadLegend);
-
-    const pkRoadDetail =
-        document.createElement('div');
-
-    pkRoadDetail.className = 'pk-road-detail';
-    pkRoadDetail.hidden = true;
-
-    pkRoadMode.closest('.pk-field')
-        .appendChild(pkRoadDetail);
-
-    function pkRoadAllowed() {
-
-        const moda = select('pk-moda').value;
-
-        return pkRoadApiAvailable &&
-            (
-                moda === '' ||
-                /\bdarat\b/i.test(moda) ||
-                moda === '1'
-            );
-
-    }
-
-    function pkRoadEnabled() {
-
-        return !!geo &&
-            pkRoadAllowed() &&
-            ['kelas','kondisi'].includes(pkRoadMode.value);
-
-    }
-
-    function pkRoadFormat(value,suffix = '') {
-
-        if (value == null || value === '') {
-            return '-';
-        }
-
-        const number = Number(value);
-
-        return Number.isFinite(number)
-            ? new Intl.NumberFormat('id-ID',{
-                maximumFractionDigits:2
-            }).format(number) + suffix
-            : String(value);
-
-    }
-
-    function pkShowRoadDetail(p) {
-
-        pkRoadDetail.replaceChildren();
-        pkRoadDetail.hidden = false;
-
-        const heading =
-            document.createElement('strong');
-
-        heading.textContent =
-            p.link_name || 'Ruas tanpa nama';
-
-        pkRoadDetail.appendChild(heading);
-
-        const rows = [
-
-            ['Kode ruas', p.linkid],
-
-            ['Kabupaten/Kota', p.city_regency],
-
-            ['Kelas jalan', p.road_class],
-
-            ['Fungsi jalan', p.road_function],
-
-            ['Panjang ruas',
-                pkRoadFormat(p.real_length,' km')],
-
-            ['Kondisi baik',
-                pkRoadFormat(p.good_km,' km')],
-
-            ['Kondisi sedang',
-                pkRoadFormat(p.fair_km,' km')],
-
-            ['Rusak ringan',
-                pkRoadFormat(p.poor_km,' km')],
-
-            ['Rusak berat',
-                pkRoadFormat(p.bad_km,' km')],
-
-            ['Kemantapan',
-                pkRoadFormat(
-                    window.IASRoadLayer.percent(
-                        p.mantap_psn
-                    ),
-                    '%'
-                )],
-
-            ['Periode',
-                `${p.year ?? '-'} / Semester ${p.semester ?? '-'}`]
-
-        ];
-
-        for (const [label,value] of rows) {
-
-            const row =
-                document.createElement('div');
-
-            row.textContent =
-                `${label}: ${value ?? '-'}`;
-
-            pkRoadDetail.appendChild(row);
-
-        }
-
-    }
-
-    function pkUpdateRoadLegend() {
-
-        pkRoadLegend.replaceChildren();
-
-        pkRoadLegend.hidden = !pkRoadEnabled();
-
-        if (pkRoadLegend.hidden) return;
-
-        const items =
-            window.IASRoadLayer.legendItems(
-                pkRoadMode.value
-            );
-
-        for (const [label,color] of items) {
-
-            const row =
-                document.createElement('div');
-
-            const swatch =
-                document.createElement('span');
-
-            swatch.style.background = color;
-
-            const text =
-                document.createElement('small');
-
-            text.textContent = label;
-
-            row.append(swatch,text);
-
-            pkRoadLegend.appendChild(row);
-
-        }
-
-        const note =
-            document.createElement('small');
-
-        note.textContent =
-            pkRoadMode.value === 'kondisi'
-                ? 'Kategori visual IAS, bukan standar resmi PU.'
-                : 'Sumber: Kementerian PU, 2025 Semester 2.';
-
-        pkRoadLegend.appendChild(note);
-
-    }
-
-    function pkSyncRoadLayer() {
-
-        if (!pkRoadRenderer) return;
-
-        pkRoadMode.disabled = !pkRoadAllowed();
-
-        if (!pkRoadEnabled()) {
-
-            pkRoadRenderer.clear();
-
-            pkRoadDetail.hidden = true;
-
-            pkRoadStatus.textContent =
-                pkRoadAllowed()
-                    ? ''
-                    : 'Jaringan jalan tidak tersedia pada filter ini.';
-
-        } else {
-
-            pkRoadRenderer.schedule();
-
-        }
-
-        pkUpdateRoadLegend();
-
-    }
-
-    if (window.IASRoadLayer) {
-
-        pkRoadRenderer =
-            window.IASRoadLayer.create({
-
-                root,
-
-                beforeLayer:links,
-
-                svg,
-
-                projection,
-
-                path,
-
-                getTransform:() =>
-                    d3.zoomTransform(svg.node()),
-
-                getZoom:() => currentZoom,
-
-                getEnabled:pkRoadEnabled,
-
-                getMode:() =>
-                    pkRoadMode.value === 'kondisi'
-                        ? 'kondisi'
-                        : 'kelas',
-
-                onStatus:message => {
-
-                    pkRoadStatus.textContent = message;
-
-                },
-
-                onSelect:pkShowRoadDetail,
-
-                manifestUrl:
-                    @json(route('peta.geospasial.jalan.manifest')),
-
-                geometryBase:
-                    @json(url('/peta-geospasial/jalan-pu'))
-
-            });
-
-    }
-
-    pkRoadMode.addEventListener('change',() => {
-
-        pkRoadDetail.hidden = true;
-
-        pkSyncRoadLayer();
-
-        if (pkRoadEnabled()) {
-
-            pkRoadRenderer?.repaint();
-            pkRoadRenderer?.restart();
-
-        }
-
-    });
-
-    select('pk-moda').addEventListener(
-        'change',
-        pkSyncRoadLayer
-    );
-
-    zoom.on('end.pk-road',() => {
-
-        pkRoadRenderer?.schedule();
-
-    });
 
     // =================================================
     // GEOMETRI HASIL ROUTING AKTUAL
@@ -11524,20 +11154,6 @@ button[aria-pressed="true"] {
             : fmt.format(n) + ' km';
     }
 
-    function pkSpatialPercent(value) {
-
-        const n = window.IASRoadLayer?.percent(value);
-
-        if (n == null) {
-            return 'Belum tersedia';
-        }
-
-        return new Intl.NumberFormat(
-            'id-ID',
-            {maximumFractionDigits: 2}
-        ).format(n) + '%';
-    }
-
     function pkSpatialStatus(status) {
 
         if (status === 'DALAM_RADIUS') {
@@ -11578,10 +11194,6 @@ button[aria-pressed="true"] {
         return `<button type="button" class="pk-detail-map-focus" data-pk-map-focus="${key}" title="Fokus pada peta">${esc(label)} <span aria-hidden="true">↗</span></button>`;
     }
 
-    function pkRoadFocusButton(label, candidate) {
-        return pkFocusButton(label, candidate?.coordinates, 'road', candidate?.properties);
-    }
-
     function pkFacilityFocusButton(label, facility) {
         const f = pkFacilityData.find(item => String(item.id) === String(facility?.id));
         return pkFocusButton(label, f ? [[f.lon, f.lat]] : [], 'facility', f);
@@ -11613,115 +11225,11 @@ button[aria-pressed="true"] {
                 .attr('stroke', '#0e7490').attr('stroke-width', 4).attr('vector-effect', 'non-scaling-stroke');
         }
         // Reuse the existing zoom; do not change filters or selected route.
-        // Bounds corners avoid spreading potentially large road coordinate arrays.
+        // Bounds corners avoid spreading large coordinate arrays.
         const x = d3.extent(coords, c => c[0]);
         const y = d3.extent(coords, c => c[1]);
         fokusKoordinat([[x[0], y[0]], [x[1], y[1]]], 12);
     });
-
-    function pkSpatialEndpoint(label, access) {
-
-        const nearest = access?.nearest;
-        const p = nearest?.properties || {};
-
-        return `
-
-            <div class="pk-spatial-endpoint">
-
-                <small>${esc(label)}</small>
-
-                <h4>
-                    ${pkRoadFocusButton(p.link_name || 'Ruas belum ditemukan', nearest)}
-                </h4>
-
-                <div class="pk-spatial-distance">
-
-                    <span class="pk-spatial-state"
-                        data-status="${esc(access?.status || '')}">
-
-                        ${esc(pkSpatialStatus(access?.status))}
-
-                    </span>
-
-                    <strong>
-                        ${esc(pkSpatialDistance(nearest?.distance))}
-                    </strong>
-
-                </div>
-
-                ${!access?.complete && nearest ? `
-                    <p class="pk-spatial-warning">
-                        Kandidat sementara.
-                        Pencarian belum lengkap.
-                    </p>
-                ` : ''}
-
-                <div class="pk-spatial-grid">
-
-                    <div>
-                        <small>Kelas jalan</small>
-                        <b>${esc(p.road_class || '-')}</b>
-                    </div>
-
-                    <div>
-                        <small>Kemantapan ruas</small>
-                        <b>
-                            ${esc(pkSpatialPercent(p.mantap_psn))}
-                        </b>
-                    </div>
-
-                    <div>
-                        <small>Kode ruas</small>
-                        <b>${esc(p.linkid ?? '-')}</b>
-                    </div>
-
-                    <div>
-                        <small>Kabupaten/Kota ruas</small>
-                        <b>${esc(p.city_regency || '-')}</b>
-                    </div>
-
-                </div>
-
-            </div>
-
-        `;
-    }
-
-    function pkSpatialCandidates(label, access) {
-
-        const candidates = access?.candidates || [];
-
-        return `
-
-            <h4>${esc(label)}</h4>
-
-            ${candidates.length ? candidates.slice(0,3)
-                .map((candidate,index) => `
-
-                    <div class="pk-spatial-candidate">
-
-                        <strong>
-
-                            ${pkRoadFocusButton((index + 1) + '. ' + (candidate.properties?.link_name || '-'), candidate)}
-
-                        </strong>
-
-                        <small>
-
-                            ${esc(pkSpatialDistance(candidate.distance))}
-                            · Kelas ${esc(candidate.properties?.road_class || '-')}
-                            · Kemantapan ${esc(pkSpatialPercent(
-                                candidate.properties?.mantap_psn
-                            ))}
-
-                        </small>
-
-                    </div>
-
-                `).join('') : '<p>Data ruas belum tersedia.</p>'}
-
-        `;
-    }
 
     function pkSpatialLandHtml(route,result) {
 
@@ -11786,28 +11294,6 @@ button[aria-pressed="true"] {
         return pkLandEngine;
     }
 
-    function pkSpatialGetRoadEngine() {
-
-        if (!pkRoadApiAvailable) {
-            return null;
-        }
-
-        if (!pkRoadEngine && window.IASRoadAnalysis) {
-
-            pkRoadEngine = window.IASRoadAnalysis.create({
-
-                manifestUrl:
-                    @json(route('peta.geospasial.jalan.manifest')),
-
-                geometryBase:
-                    @json(url('/peta-geospasial/jalan-pu'))
-
-            });
-        }
-
-        return pkRoadEngine;
-    }
-
     function pkSpatialAnalyze(route,radius) {
 
         const key = JSON.stringify([
@@ -11829,46 +11315,17 @@ button[aria-pressed="true"] {
 
             const landEngine = pkSpatialGetLandEngine();
 
-            const roadEngine = pkSpatialGetRoadEngine();
-
             const results = await Promise.allSettled([
-
-                landEngine
-                    ? landEngine.analyze(route)
-                    : Promise.resolve(null),
-
-                Number(route.moda) === 1 && roadEngine
-                    ? roadEngine.analyzeRoute(route,radius)
-                    : Promise.resolve(null)
-
+                landEngine ? landEngine.analyze(route) : Promise.resolve(null)
             ]);
-
-            return {
-
-                land: results[0].status === 'fulfilled'
-                    ? results[0].value
-                    : null,
-
-                road: results[1].status === 'fulfilled'
-                    ? results[1].value
-                    : null
-
-            };
+            return { land: results[0].status === 'fulfilled' ? results[0].value : null };
         });
 
         pkSpatialJobs.set(key,job);
 
         job.then(result => {
 
-            if (
-                !result.land ||
-                (Number(route.moda) === 1 &&
-                    (
-                        !result.road ||
-                        !result.road.asal?.complete ||
-                        !result.road.tujuan?.complete
-                    ))
-            ) {
+            if (!result.land) {
                 pkSpatialJobs.delete(key);
             }
 
@@ -12623,6 +12080,88 @@ function pkHybridFacilities(region,radius){
 
     }
 
+    // IAS V76E1: reference only, independent from routing.
+    let pkJdihReferencePromise;
+    let pkJdihActiveFilter = null;
+    let pkJdihFilterSequence = 0;
+    document.addEventListener('change', event => {
+        const input = event.target;
+        if (!(input instanceof HTMLSelectElement) || !input.matches('[data-jdih-mode]')) return;
+        const active = pkJdihActiveFilter;
+        if (!active || input.closest('[data-jdih-card]')?.dataset.jdihCard !== active.key || !active.card.isConnected || selected !== active.route) return;
+        active.draw(input.value);
+    }, true);
+    function pkJdihReferenceCard(r, detail) {
+        const card = document.createElement('section');
+        card.className = 'pk-spatial-card';
+        const filterKey = String(++pkJdihFilterSequence);
+        card.dataset.jdihCard = filterKey;
+        card.innerHTML = '<h3>Referensi Layanan JDIH</h3><p>Memuat referensi...</p>';
+        detail.appendChild(card);
+        const norm = s => String(s ?? '').toLowerCase().trim().replace(/^(kabupaten|kota)\s+/, '').replace(/[^\p{L}\p{N}]/gu, '');
+        const ids = [r.asal, r.tujuan].map(String);
+        const names = ids.map(id => norm(points.find(p => String(p.id) === id)?.nama));
+        // Explicit local alias, text evidence only; never changes facility identity.
+        const aliases = names.map(n => new Set(n === 'telukbintuni' ? [n, 'bintuni'] : [n]));
+        const facilityRegions = new Map(pkFacilityData.map(f => [String(f.id), String(f.id_kab_kota)]));
+        if (!pkJdihReferencePromise) {
+            pkJdihReferencePromise = fetch(@json(route('jdih.reference.map')), {cache: 'no-store', credentials: 'same-origin'})
+                .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+                .then(data => { if (data.version !== 'V77B' || data.routing_eligible !== false || !Array.isArray(data.routes)) throw new Error('Invalid reference'); return data.routes; })
+                .finally(() => { pkJdihReferencePromise = null; });
+        }
+        pkJdihReferencePromise.then(rows => {
+            if (!card.isConnected || selected !== r) return;
+            const matches = [];
+            for (const row of rows) {
+                if (row.routing_eligible !== false) continue;
+                const evidence = ids.map((id,i) => {
+                    const found = new Set();
+                    for (const p of row.points) {
+                        if ((p.provider === 'MASTER_WILAYAH' && String(p.id) === id) ||
+                            (p.provider === 'DATABASE' && facilityRegions.get(String(p.id)) === id)) found.add('ID wilayah indikatif');
+                        if (p.provider === 'MASTER_WILAYAH_ADMIN' && String(p.id) === id) found.add('Padanan master wilayah admin');
+                        const name = norm(p.name);
+                        if (name && names[i] && aliases[i].has(name)) found.add(name === names[i] ? 'Nama wilayah' : 'Padanan nama Bintuni');
+                    }
+                    return [...found];
+                });
+                const hits = evidence.map(e => e.length > 0);
+                if (hits.some(Boolean)) matches.push({row, hits, evidence, score: Number(hits[0])+Number(hits[1])});
+            }
+            matches.sort((a,b) => b.score-a.score || Number(a.row.historical)-Number(b.row.historical));
+            const modes = {darat:'Darat',penyeberangan:'Penyeberangan',pelayaran:'Laut',penerbangan:'Udara',perkeretaapian:'Kereta Api'};
+            const render = ({row,hits,evidence}) => {
+                const name = String(row.name || '-');
+                const short = name.length > 100 ? name.slice(0,97)+'…' : name;
+                const label = hits[0] && hits[1] ? 'Kedua wilayah' : hits[0] ? 'Wilayah asal' : 'Wilayah tujuan';
+                const proof = evidence.map((e,i) => e.length ? (i===0?'Asal: ':'Tujuan: ')+e.join(', ') : '').filter(Boolean).join(' · ');
+                return `<div style="margin:8px 0;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.2)"><strong>${esc(short)}</strong>${short!==name?`<details class="pk-spatial-fold"><summary>Lintasan lengkap</summary><p>${esc(name)}</p></details>`:''}<br><small>${esc(modes[row.mode] || row.mode)} · ${esc(String(row.year))} · ${esc(label)}<br>${row.distance!=null?'Jarak dokumen: '+esc(String(row.distance)+' '+row.unit)+' · ':''}${row.trip!=null?esc(String(row.trip))+' target trip · ':''}${esc(typeof row.source==='string'?row.source:row.dataset)}${row.page!=null?' · Hal. '+esc(String(row.page)):''}${row.admin_revision?' | Revisi admin, perlu audit':row.transcription?' · Transkripsi perlu audit':''}<br>${esc(proof)}</small></div>`;
+            };
+            card.innerHTML = `<h3>Referensi Layanan JDIH</h3><small>Kecocokan nama atau ID wilayah bersifat indikatif. Kedua wilayah dalam satu lintasan bukan bukti layanan langsung atau operasional. Jarak dokumen bukan jarak antarwilayah pengajuan.</small><p><label>Moda <select data-jdih-mode style="max-width:100%"><option value="">Semua Moda</option>${Object.entries(modes).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></p><div data-jdih-results></div>`;
+            const filter = card.querySelector('[data-jdih-mode]');
+            const results = card.querySelector('[data-jdih-results]');
+            const draw = (mode = '') => {
+                if (!card.isConnected || selected !== r) return;
+                if (mode && !Object.prototype.hasOwnProperty.call(modes, mode)) mode = '';
+                filter.value = mode;
+                for (const option of filter.options) {
+                    option.toggleAttribute('selected', option.value === mode);
+                }
+                const visible = matches.filter(x => !mode || x.row.mode === mode);
+                const groups = [
+                    ['2026 – Kedua wilayah', visible.filter(x => !x.row.historical && x.score===2)],
+                    ['2026 – Wilayah asal atau tujuan', visible.filter(x => !x.row.historical && x.score===1)],
+                    ['Historis', visible.filter(x => x.row.historical)]
+                ];
+                results.innerHTML = `<p>${visible.length} referensi terkait.</p>` + groups.filter(([,v])=>v.length).map(([title,v])=>`<h4>${esc(title)} (${v.length})</h4>${v.slice(0,3).map(render).join('')}${v.length>3?`<details class="pk-spatial-fold"><summary>Lihat ${v.length-3} lainnya</summary>${v.slice(3).map(render).join('')}</details>`:''}`).join('') + (!visible.length?'<p>Belum ada referensi yang cocok.</p>':'');
+                iasInteractiveCard?.schedule();
+            };
+            pkJdihActiveFilter = {key: filterKey, card, route: r, draw};
+            draw();
+            iasInteractiveCard?.schedule();
+        }).catch(error => { if (card.isConnected) card.innerHTML = '<h3>Referensi Layanan JDIH</h3><p>Referensi belum berhasil dimuat.</p>'; console.warn('[IAS JDIH]',error); });
+    }
     function pkPopulateSpatialDetail(r) {
 
         const route = pkSpatialIndex.get(
@@ -12636,6 +12175,8 @@ function pkHybridFacilities(region,radius){
         const detail = select('pk-detail');
 
         detail.appendChild(host);
+
+        if (route) pkJdihReferenceCard(r, detail);
 
         if (!route) {
 
@@ -12686,7 +12227,7 @@ function pkHybridFacilities(region,radius){
 
             <small>Radius analisis: ${radius} km</small>
 
-            <p>Memeriksa referensi geografis dan ruas jalan...</p>
+            <p>Memeriksa referensi geografis dan fasilitas transportasi...</p>
 
         `;
 
@@ -12715,59 +12256,6 @@ function pkHybridFacilities(region,radius){
     ${pkSpatialLandHtml(route,result.land)}
 
 </div>
-
-                    ${result.road ? `
-
-                        <h4>Analisis akses jalan nasional</h4>
-
-                        ${pkSpatialEndpoint(
-                            'Akses wilayah asal',
-                            result.road.asal
-                        )}
-
-                        ${pkSpatialEndpoint(
-                            'Akses wilayah tujuan',
-                            result.road.tujuan
-                        )}
-
-                        <details class="pk-spatial-fold">
-
-                            <summary>
-                                Tiga kandidat ruas terdekat
-                            </summary>
-
-                            ${pkSpatialCandidates(
-                                'Wilayah asal',
-                                result.road.asal
-                            )}
-
-                            ${pkSpatialCandidates(
-                                'Wilayah tujuan',
-                                result.road.tujuan
-                            )}
-
-                        </details>
-
-                        <small class="pk-spatial-source">
-
-                            Sumber: Kementerian PU,
-                            2025 Semester 2.
-                            Jarak akses bukan jarak tempuh
-                            kendaraan. Keterhubungan antaruas
-                            belum diperiksa.
-
-                        </small>
-
-                    ` : `
-
-                        <p class="pk-spatial-warning">
-
-                            Analisis jalan belum tersedia
-                            atau layanan tidak aktif.
-
-                        </p>
-
-                    `}
 
                     ${pkFacilityRecommendationHtml(
                         route,
@@ -18197,7 +17685,6 @@ function pkHybridFacilities(region,radius){
 
         pkRenderSpatialRadius();
 
-        pkSyncRoadLayer();
 
         const routingRoute = pkSelectedRoutingRoute();
 
@@ -20174,9 +19661,6 @@ function pkHybridFacilities(region,radius){
             const facilitySource =
                 select('pk-facility-source');
 
-            const roadMode =
-                select('pk-road-mode');
-
             const spatialRadius =
                 select('pk-spatial-radius');
 
@@ -20193,16 +19677,6 @@ function pkHybridFacilities(region,radius){
             });
 
             facilityEnabled.dispatchEvent(
-                new Event('change', {
-                    bubbles: true
-                })
-            );
-
-            // RESET JARINGAN JALAN
-
-            roadMode.value = '';
-
-            roadMode.dispatchEvent(
                 new Event('change', {
                     bubbles: true
                 })

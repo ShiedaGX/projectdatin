@@ -347,6 +347,167 @@
             flex: 1;
         }
     }
+
+    /* IAS UI MASTER SATUAN V1 */
+
+    .ms-section.box {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(15, 35, 60, .035);
+    }
+
+    .ms-head h2 {
+        color: #172f4d;
+        font-size: 16px;
+        letter-spacing: -.2px;
+    }
+
+    .ms-counter {
+        background: #e8f5f2;
+        color: #0f766e;
+        border: 1px solid #cce9e2;
+    }
+
+    .ms-form .btn-new,
+    .ms-edit-buttons .btn-new {
+        background: #0f766e;
+        color: #fff;
+        border: 1px solid #0f766e;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 600;
+        transition: .2s ease;
+    }
+
+    .ms-form .btn-new:hover,
+    .ms-edit-buttons .btn-new:hover {
+        background: #115e59;
+        border-color: #115e59;
+    }
+
+    .ms-field input {
+        border-color: #cbd5e1;
+        border-radius: 8px;
+    }
+
+    .ms-field input:focus {
+        border-color: #0f766e;
+        box-shadow: 0 0 0 3px rgba(15,118,110,.12);
+    }
+
+    .table-satuan thead th {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .35px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #dbe3ec;
+    }
+
+    .table-satuan tbody td {
+        padding-top: 13px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #edf0f4;
+    }
+
+    .table-satuan tbody tr:not(.ms-edit-row):hover {
+        background: #f8fafc;
+    }
+
+    .table-satuan .acts .act {
+        width: 36px;
+        height: 36px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: #f1f5f9;
+        transition: .18s ease;
+    }
+
+    .table-satuan .acts .act-edit {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .table-satuan .acts .act-edit:hover {
+        background: #dbeafe;
+    }
+
+    .table-satuan .acts .ms-act-toggle {
+        color: #b7791f;
+        background: #fff7e8;
+    }
+
+    .table-satuan .acts .ms-act-toggle:hover {
+        background: #fef0cf;
+    }
+
+    .table-satuan .acts .ms-act-enable {
+        color: #15803d;
+        background: #ecfdf3;
+    }
+
+    .table-satuan .acts .ms-act-enable:hover {
+        background: #dcfce7;
+    }
+
+    .table-satuan .acts .act-del {
+        color: #dc2626;
+        background: #fef2f2;
+    }
+
+    .table-satuan .acts .act-del:disabled {
+        color: #94a3b8;
+        background: #f1f5f9;
+        opacity: .65;
+    }
+
+    .table-satuan .acts .act:not(:disabled):hover {
+        border-color: currentColor;
+    }
+
+    .table-satuan .acts .act:focus-visible,
+    .ms-form .btn:focus-visible,
+    .ms-edit-buttons .btn:focus-visible {
+        outline: 2px solid #0f766e;
+        outline-offset: 3px;
+    }
+
+    .table-satuan .ms-edit-row td {
+        background: #f0fdfa;
+        border-bottom-color: #cce9e2;
+    }
+
+    .ms-edit-title {
+        color: #134e4a;
+    }
+
+    .ms-edit-title svg {
+        color: #0f766e;
+    }
+
+    .ms-edit-buttons .btn-outline {
+        border-radius: 8px;
+    }
+
+    .ms-table-note {
+        color: #64748b;
+    }
+
+    @media(max-width:768px) {
+        .table-satuan .acts {
+            gap: 6px;
+        }
+
+        .table-satuan .acts .act {
+            width: 34px;
+            height: 34px;
+        }
+
+        .ms-counter {
+            align-self: flex-start;
+        }
+    }
 </style>
 
 

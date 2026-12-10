@@ -6,6 +6,7 @@
 @section('search_placeholder', 'Cari nama fasilitas...')
 
 @section('content')
+@include('fasilitas._tabs')
 
 @php
     /*
@@ -650,6 +651,191 @@
         }
 
     }
+
+
+    /* =====================================================
+       IAS FACILITY UI V79
+       Konsistensi dengan Master Satuan Data
+    ===================================================== */
+
+    .ft-filter,
+    .ft-table-section {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 11px;
+        box-shadow: 0 2px 9px rgba(15,23,42,.035);
+    }
+
+    .ft-filter-header h2,
+    .ft-table-heading h2 {
+        color: #18324f;
+        font-weight: 700;
+    }
+
+    .ft-filter-header p,
+    .ft-table-heading p {
+        color: #64748b;
+    }
+
+    .ft-filter-header {
+        border-bottom-color: #e5ebf1;
+    }
+
+    .ft-field label {
+        color: #334155;
+        font-weight: 600;
+    }
+
+    .ft-field input,
+    .ft-field select {
+        border-color: #d4dee8;
+        border-radius: 7px;
+        color: #1e293b;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .ft-field input:focus,
+    .ft-field select:focus {
+        border-color: #0d9488;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(13,148,136,.10);
+    }
+
+    .ft-heading-actions .btn-new,
+    .ft-actions-compact .btn-outline {
+        background: #087f83;
+        border: 1px solid #087f83;
+        border-radius: 7px;
+        color: #fff;
+        transition: background .2s, border-color .2s;
+    }
+
+    .ft-heading-actions .btn-new:hover,
+    .ft-actions-compact .btn-outline:hover {
+        background: #076c70;
+        border-color: #076c70;
+    }
+
+    .ft-notice {
+        border-radius: 8px;
+    }
+
+    .ft-table-section {
+        padding: 20px !important;
+    }
+
+    .ft-table-heading {
+        padding-bottom: 14px;
+        border-bottom: 1px solid #e5ebf1;
+    }
+
+    .table-fasilitas {
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table-fasilitas thead th {
+        background: #f4f7fa;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .table-fasilitas tbody td {
+        color: #475569;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 12px;
+    }
+
+    .table-fasilitas tbody tr:hover {
+        background: #f8fbfc;
+    }
+
+    .ft-nama {
+        color: #18324f;
+        font-weight: 700;
+    }
+
+    .ft-lokasi {
+        color: #334155;
+        font-weight: 600;
+    }
+
+    .ft-sumber,
+    .ft-provinsi {
+        color: #8391a5;
+    }
+
+    .ft-status {
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .ft-status::before {
+        width: 6px;
+        height: 6px;
+    }
+
+    .ft-status.aktif {
+        color: #15803d;
+        background: #ecfdf3;
+    }
+
+    .ft-status.nonaktif {
+        color: #a16207;
+        background: #fef9c3;
+    }
+
+    .table-fasilitas .acts .act {
+        width: 32px;
+        height: 32px;
+        border-radius: 7px;
+        transition: background .2s;
+    }
+
+    .table-fasilitas .acts .act-edit:hover {
+        background: #eaf2ff;
+    }
+
+    .table-fasilitas .acts .act-del:hover {
+        background: #fef2f2;
+    }
+
+    .ft-table-total,
+    .ft-filter-actions .count {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .ft-info-dropdown summary {
+        color: #64748b;
+    }
+
+    .ft-info-dropdown summary:hover,
+    .ft-info-dropdown[open] summary {
+        color: #087f83;
+    }
+
+    .ft-info-dropdown .ft-info {
+        box-shadow: 0 8px 24px rgba(15,23,42,.10);
+    }
+
+    .ft-notice {
+        color: #166534;
+        background: #ecfdf5;
+        border-color: #bbf7d0;
+    }
+
+    @media (max-width: 650px) {
+        .ft-table-section {
+            padding: 14px !important;
+        }
+    }
+
+    /* END IAS FACILITY UI V79 */
 
 </style>
 
