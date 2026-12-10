@@ -110,10 +110,6 @@
                 <span>Data Pengajuan</span>
             </a>
 
-            
-
-            
-
             <a href="{{ route('fasilitas.index') }}"
                    class="nav-link {{ request()->routeIs('fasilitas.*') ? 'active' : '' }}">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
@@ -124,7 +120,7 @@
                     <span>Fasilitas Transportasi</span>
                 </a>
 
-            <a href="{{ route('admin.sektor.index') }}"
+<a href="{{ route('admin.sektor.index') }}"
                    class="nav-link {{ request()->routeIs('admin.sektor.*', 'admin.komoditas.*') ? 'active' : '' }}">
 
                     <svg viewBox="0 0 24 24" width="20" height="20"
@@ -189,8 +185,17 @@
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
             </a> --}}
+            <a href="{{ route('fasilitas.index') }}"
+                   class="nav-link {{ request()->routeIs('fasilitas.*') ? 'active' : '' }}">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-7h6v7"/>
+                        <circle cx="12" cy="10" r="1"/>
+                    </svg>
+                    <span>Fasilitas Transportasi</span>
+                </a>
 
-            <a href="{{ route('dashboard') }}"
+<a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
 
                 <svg viewBox="0 0 24 24" width="20" height="20"
@@ -279,8 +284,16 @@
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
             </a> --}}
-
-            <a href="{{ route('dashboard') }}"
+                        <a href="{{ route('fasilitas.index') }}"
+               class="nav-link {{ request()->routeIs('fasilitas.*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-7h6v7"/>
+                    <circle cx="12" cy="10" r="1"/>
+                </svg>
+                <span>Fasilitas Transportasi</span>
+            </a>
+<a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
 
                 <svg viewBox="0 0 24 24" width="20" height="20"
@@ -381,7 +394,6 @@
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
             </a> --}}
-
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
 
@@ -455,7 +467,6 @@
                 </svg>
                 <span>Peta Jaringan Transportasi</span>
             </a> --}}
-
             <a href="{{ route('dashboard') }}"
                class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
 
@@ -577,7 +588,7 @@
                     <small>INTRAM</small>
                 @else
                     <small title="{{ auth()->user()->kabKota?->nama_lengkap ?? 'Pemda' }}">
-                        Pemda{{ auth()->user()->kabKota?->nama_lengkap ? ' · ' . auth()->user()->kabKota->nama_lengkap : '' }}
+                        Pemda{{ auth()->user()->kabKota?->nama_lengkap ? ' Ãƒâ€šÃ‚Â· ' . auth()->user()->kabKota->nama_lengkap : '' }}
                     </small>
                 @endif
             </a>

@@ -6857,6 +6857,132 @@
 
 /* END IAS FILTER ALIGNMENT V13 */
 
+/* IAS JDIH COMPACT UI V2 */
+
+#pk-filterbar .pk-fb-more > .pk-jdih-reference-field {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-self: start;
+    gap: 7px;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+#pk-filterbar .pk-jdih-reference-field > label:first-child {
+    display: block;
+    margin: 0 0 2px;
+    color: #52677d;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#pk-filterbar .pk-jdih-reference-field > label:not(:first-child) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 9px;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+    background: #fff;
+    color: #183a5c;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+#pk-filterbar .pk-jdih-reference-field input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    min-height: 15px;
+    flex: 0 0 15px;
+    margin: 0;
+    accent-color: #087f83;
+}
+
+#pk-filterbar .pk-jdih-reference-field details {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid #dce5ee;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+}
+
+#pk-filterbar .pk-jdih-reference-field summary {
+    padding: 9px 10px;
+    color: #183a5c;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+#pk-filterbar .pk-jdih-reference-field summary:hover {
+    background: #f0f8f8;
+}
+
+#pk-filterbar .pk-jdih-reference-field details[open] summary {
+    border-bottom: 1px solid #e2e8f0;
+    background: #f7fafc;
+}
+
+#pk-filterbar .pk-jdih-reference-field input[type="search"] {
+    display: block;
+    box-sizing: border-box;
+    width: calc(100% - 16px);
+    height: 32px;
+    min-height: 32px;
+    margin: 8px;
+    padding: 5px 9px;
+    border: 1px solid #dce5ee;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+#pk-filterbar .pk-jdih-reference-field details > div {
+    max-height: 145px;
+    overflow-y: auto;
+    padding: 0 8px 8px;
+}
+
+#pk-filterbar .pk-jdih-reference-field details > div p {
+    margin: 0;
+    padding: 6px 4px;
+    border-bottom: 1px solid #edf1f5;
+    color: #40566c;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+#pk-filterbar .pk-jdih-reference-field > small {
+    display: block;
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1200px) {
+    #pk-filterbar .pk-fb-more > .pk-jdih-reference-field {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 768px) {
+    #pk-filterbar .pk-fb-more > .pk-jdih-reference-field {
+        grid-column: 1 / -1;
+    }
+}
+
+/* END IAS JDIH COMPACT UI V2 */
+
+
 
 
 /* ==================================================
@@ -7558,6 +7684,68 @@ button[aria-pressed="true"] {
 
 /* END IAS SUMMARY GRID V20 */
 
+/* IAS V82: compact scrollable filter workspace */
+/* IAS V83 tabs */
+#pk-filterbar .pk-v83-tabs {display:flex;gap:6px;padding:0 0 10px;border-bottom:1px solid #dce5ee;margin-bottom:10px;grid-column:1/-1;}
+#pk-filterbar .pk-v83-tabs button {flex:1;border:1px solid #cbd5e1;background:#f8fafc;color:#183a5c;border-radius:7px;padding:9px;font:inherit;font-weight:650;cursor:pointer;}
+#pk-filterbar .pk-v83-tabs button[aria-selected="true"] {background:#183a5c;color:white;border-color:#183a5c;}
+#pk-filterbar .pk-v83-hidden {display:none!important;}
+#pk-filterbar #pk-fb-more.pk-v83-other:not([hidden]) {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px;}
+#pk-filterbar #pk-fb-more.pk-v83-other > * {grid-column:1/-1!important;}
+#pk-filterbar #pk-jdih-v81 > div:last-child {max-height:min(34vh,280px)!important;overflow:auto;overscroll-behavior:contain;}
+#pk-filterbar #pk-jdih-v81 > div:last-child button {white-space:normal;line-height:1.5;}
+#pk-filterbar .pk-v83-tabs {position:sticky;top:0;background:white;z-index:5;}
+#pk-filterbar {
+    box-sizing: border-box;
+    max-height: min(70vh, calc(100% - 100px)) !important;
+    max-height: min(70dvh, calc(100% - 100px)) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 12px 14px;
+}
+#pk-filterbar .pk-fb-main {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    align-items: end;
+    gap: 8px 10px;
+}
+#pk-filterbar .pk-fb-main > .pk-fb-search,
+#pk-filterbar .pk-fb-main > .pk-fb-klas { grid-column: span 2; }
+#pk-filterbar .pk-fb-main > .pk-field:has(#pk-sektor),
+#pk-filterbar .pk-fb-main > .pk-field:has(#pk-komoditas) { grid-column: span 2; }
+#pk-filterbar .pk-fb-main .pk-field > label { min-height: 0; margin-bottom: 4px; }
+#pk-filterbar #pk-klas { display: flex; flex-wrap: wrap; gap: 4px; }
+#pk-filterbar #pk-klas .pk-toggle { flex: 1 1 auto; width: auto; min-width: 0; padding: 4px 6px; white-space: normal; }
+#pk-filterbar .pk-fb-more:not([hidden]) { align-items: start !important; grid-auto-flow: row; }
+#pk-filterbar .pk-fb-more > .pk-field { align-self: start; }
+#pk-filterbar .pk-fb-more > .pk-field.pk-facility-field { grid-column: 1 / -1; border: 1px solid #dce5ee; border-radius: 9px; background: #fff; padding: 10px; box-sizing: border-box; }
+#pk-filterbar #pk-facility-controls { grid-template-columns: minmax(140px,1fr) minmax(0,3fr); gap: 8px; }
+#pk-filterbar #pk-facility-controls > div:has(> #pk-facility-search-v80) { grid-column: 1 / -1; margin: 0 !important; }
+#pk-filterbar #pk-jdih-v81 { grid-column: 1 / -1; box-sizing: border-box; margin: 0 !important; background: #fff; }
+#pk-filterbar .pk-jdih-v82-bar { display: grid; grid-template-columns: minmax(120px,1fr) minmax(160px,2fr) auto auto; align-items: end; gap: 8px; margin: 8px 0; }
+#pk-filterbar .pk-jdih-v82-bar label { display: block; font-size: 11px; font-weight: 650; color: #475569; min-width: 0; }
+#pk-filterbar .pk-jdih-v82-bar label > select,
+#pk-filterbar .pk-jdih-v82-bar label > input { display: block; width: 100%; margin-top: 4px; box-sizing: border-box; }
+#pk-filterbar #pk-jdih-v81 button { border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #183a5c; font: inherit; font-size: 12px; cursor: pointer; padding: 8px 10px; }
+#pk-filterbar #pk-jdih-v81 button.pk-jdih-v82-load { background: #183a5c; color: #fff; border-color: #183a5c; }
+#pk-filterbar #pk-jdih-v81 button:disabled { opacity: .6; cursor: wait; }
+#pk-filterbar #pk-jdih-v81 button:not(:disabled):hover { outline: 1px solid #087f83; }
+#pk-filterbar #pk-jdih-v81 > strong { font-size: 13px; color: #183a5c; }
+#pk-filterbar .pk-jdih-v82-status { font-size: 11px; color: #64748b; margin-bottom: 5px; }
+@media (max-width: 900px) {
+    #pk-filterbar .pk-fb-main { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #pk-filterbar .pk-fb-main > .pk-field { grid-column: auto; }
+    #pk-filterbar .pk-fb-main > .pk-fb-search, #pk-filterbar .pk-fb-main > .pk-fb-klas { grid-column: 1 / -1; }
+    #pk-filterbar .pk-fb-more > .pk-field { grid-column: span 6 !important; }
+    #pk-filterbar .pk-fb-more > .pk-facility-field { grid-column: 1 / -1 !important; }
+    #pk-filterbar .pk-jdih-v82-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+    #pk-filterbar #pk-facility-controls, #pk-filterbar #pk-facility-options:not([hidden]), #pk-filterbar .pk-jdih-v82-bar { grid-template-columns: minmax(0,1fr); }
+    #pk-filterbar .pk-fb-more > .pk-field { grid-column: 1 / -1 !important; }
+}
 </style>
 
 
@@ -8078,6 +8266,35 @@ button[aria-pressed="true"] {
 
 </div>
 
+<!-- IAS JDIH REFERENCE LAYER V1 -->
+<div class="pk-field pk-jdih-reference-field">
+    <label>Referensi Angkutan JDIH</label>
+
+    <label>
+        <input type="checkbox" id="pk-jdih-terminal-enabled">
+        Terminal Tipe A (2026)
+    </label>
+
+    <details>
+        <summary>Referensi Jalan Perintis (313 rute)</summary>
+        <input type="search" id="pk-jdih-road-search"
+            placeholder="Cari rute atau provinsi...">
+        <div id="pk-jdih-road-results"></div>
+    </details>
+
+    <details>
+        <summary>Referensi Penyeberangan (265 rute)</summary>
+        <input type="search" id="pk-jdih-ferry-search"
+            placeholder="Cari lintasan atau provinsi...">
+        <div id="pk-jdih-ferry-results"></div>
+    </details>
+
+    <small>
+        Data referensi dokumen. Belum diverifikasi sebagai
+        layanan operasional dan tidak digunakan untuk routing.
+    </small>
+</div>
+<!-- END IAS JDIH REFERENCE LAYER V1 -->
 <div class="pk-field pk-facility-field">
 
     {{-- IAS PK FACILITY COMPACT FINAL --}}
@@ -9023,6 +9240,209 @@ button[aria-pressed="true"] {
     const projection = d3.geoMercator();
 
     const path = d3.geoPath(projection);
+    // IAS JDIH REFERENCE LAYER V1
+    const pkJdihTerminalLayer = root.append('g')
+        .attr('class', 'pk-jdih-terminal-layer')
+        .style('pointer-events', 'auto');
+
+    let pkJdihTerminalData = [];
+    let pkJdihTerminalLoaded = false;
+
+    const pkJdihTerminalAsset =
+        @json(asset('data/referensi-angkutan-jalan/terminal-tipe-a.json'));
+
+    const pkJdihRoadAsset =
+        @json(asset('data/referensi-angkutan-jalan/perintis-jalan-2026.json'));
+
+    const pkJdihFerryAsset =
+        @json(asset('data/referensi-angkutan-jalan/perintis-penyeberangan-2026.json'));
+
+    function pkJdihRenderTerminals() {
+        const enabled =
+            document.getElementById('pk-jdih-terminal-enabled')?.checked;
+
+        const items = enabled && geo ? pkJdihTerminalData : [];
+
+        const markers = pkJdihTerminalLayer
+            .selectAll('g.pk-jdih-terminal')
+            .data(items, d => d.no)
+            .join(
+                enter => {
+                    const g = enter.append('g')
+                        .attr('class', 'pk-jdih-terminal')
+                        .style('cursor', 'pointer');
+
+                    g.append('circle')
+                        .attr('r', 5)
+                        .attr('fill', '#0e7490')
+                        .attr('stroke', '#fff')
+                        .attr('stroke-width', 1.5)
+                        .attr('vector-effect', 'non-scaling-stroke');
+
+                    g.append('title');
+                    return g;
+                },
+                update => update,
+                exit => exit.remove()
+            );
+
+        markers.attr('transform', d => {
+            const p = projection([d.longitude, d.latitude]);
+            return Number.isFinite(p[0]) && Number.isFinite(p[1])
+                ? `translate(${p[0]},${p[1]})`
+                : 'translate(-9999,-9999)';
+        });
+
+        markers.select('title')
+            .text(d => `${d.name} | ${d.kabupaten_kota}, ${d.province}`);
+
+        markers.on('click.jdih', (event, d) => {
+            event.stopPropagation();
+
+            const detail = document.getElementById('pk-facility-detail');
+            if (!detail) return;
+
+            detail.replaceChildren();
+
+            const heading = document.createElement('strong');
+            heading.textContent = d.name;
+            detail.appendChild(heading);
+
+            [
+                ['Kabupaten/Kota', d.kabupaten_kota],
+                ['Provinsi', d.province],
+                ['Tipe', 'Terminal Tipe A'],
+                ['Koordinat', `${d.latitude}, ${d.longitude}`],
+                ['Status', d.operational_status],
+                ['Verifikasi', d.coordinate_check],
+                ['Sumber', d.source],
+                ['Halaman', d.page]
+            ].forEach(([label, value]) => {
+                const p = document.createElement('p');
+                p.textContent = `${label}: ${value ?? '-'}`;
+                detail.appendChild(p);
+            });
+        });
+    }
+
+    async function pkJdihLoadCatalog(url, expected, searchId, resultId, type) {
+        const search = document.getElementById(searchId);
+        const output = document.getElementById(resultId);
+
+        if (!search || !output) return;
+
+        try {
+            const response = await fetch(url, {
+                credentials: 'same-origin'
+            });
+
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+
+            const data = await response.json();
+            if (!Array.isArray(data.routes) || data.routes.length !== expected) {
+                throw new Error('Jumlah referensi tidak sesuai.');
+            }
+
+            function render() {
+                const query = search.value.trim().toLowerCase();
+
+                const matches = data.routes.filter(item => {
+                    const text = [
+                        item.route_name,
+                        item.province,
+                        item.region
+                    ].filter(Boolean).join(' ').toLowerCase();
+
+                    return text.includes(query);
+                });
+
+                output.replaceChildren();
+
+                const summary = document.createElement('p');
+                summary.textContent =
+                    `${matches.length} hasil dari ${expected} referensi.`;
+                output.appendChild(summary);
+
+                matches.slice(0, 30).forEach(item => {
+                    const p = document.createElement('p');
+                    const distance = type === 'road'
+                        ? `${item.distance_km_pp ?? '-'} km PP`
+                        : `${item.distance_mil ?? '-'} mil`;
+
+                    p.textContent =
+                        `${item.route_name} | ${item.province} | ${distance} | Hal. ${item.page}`;
+
+                    output.appendChild(p);
+                });
+
+                if (matches.length > 30) {
+                    const note = document.createElement('small');
+                    note.textContent = 'Gunakan pencarian untuk mempersempit hasil.';
+                    output.appendChild(note);
+                }
+            }
+
+            search.addEventListener('input', render);
+            render();
+
+        } catch (error) {
+            output.textContent = 'Referensi gagal dimuat: ' + error.message;
+            console.warn('[IAS JDIH]', error);
+        }
+    }
+
+    async function pkJdihInitialize() {
+        try {
+            const response = await fetch(pkJdihTerminalAsset, {
+                credentials: 'same-origin'
+            });
+
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+
+            const data = await response.json();
+
+            if (!Array.isArray(data.terminals) || data.terminals.length !== 128) {
+                throw new Error('Dataset terminal tidak sesuai.');
+            }
+
+            pkJdihTerminalData = data.terminals.filter(d => {
+                const lat = Number(d.latitude);
+                const lon = Number(d.longitude);
+
+                return Number.isFinite(lat) &&
+                    Number.isFinite(lon) &&
+                    lat >= -11 && lat <= 6 &&
+                    lon >= 94 && lon <= 142;
+            });
+
+            if (pkJdihTerminalData.length !== 122) {
+                throw new Error('Jumlah koordinat valid berubah.');
+            }
+
+            pkJdihTerminalLoaded = true;
+            pkJdihRenderTerminals();
+
+        } catch (error) {
+            console.warn('[IAS JDIH TERMINAL]', error);
+        }
+    }
+
+    document.getElementById('pk-jdih-terminal-enabled')
+        ?.addEventListener('change', pkJdihRenderTerminals);
+
+    pkJdihLoadCatalog(
+        pkJdihRoadAsset, 313,
+        'pk-jdih-road-search',
+        'pk-jdih-road-results', 'road'
+    );
+
+    pkJdihLoadCatalog(
+        pkJdihFerryAsset, 265,
+        'pk-jdih-ferry-search',
+        'pk-jdih-ferry-results', 'ferry'
+    );
+
+    pkJdihInitialize();
 
     // IAS DISTRICT DETAIL LAYER
 
@@ -9142,6 +9562,13 @@ button[aria-pressed="true"] {
         }
     }
 
+    // IAS V79: visual audit notes, not routing or coordinate overrides.
+    const pkFacilityAuditV79 = {"1862":["Terminal Remu","OSM: bangunan berbeda dalam kompleks terminal; bukan duplikat geometri."],"1863":["Terminal Remu","OSM: bangunan berbeda dalam kompleks terminal; bukan duplikat geometri."],"1864":["BUS DAMRI","OSM mencatat bus_station; fungsi dan layanan saat ini belum terkonfirmasi."],"1876":["Terminal Sorong Selatan","Objek terminal OSM terlihat; berada di Kota Sorong menurut database."],"329":["INANWATAN","Peta menunjukkan kawasan bandara; posisi fasilitas tepat belum terkonfirmasi."],"987":["Inawatan","Titik berada di perairan dekat kawasan Inanwatan; perlu cek dermaga."],"985":["Teminabuan","Titik dekat label Pelabuhan Teminabuan."],"294":["TEMINABUAN","Titik dekat jalan; posisi bandara belum terkonfirmasi."],"249":["MARINDA","Titik dekat jalan pesisir; perlu cek posisi bandara."],"980":["Saonek","Titik di perairan dekat label Port Of Saonek."],"982":["Waigama","Titik di perairan; dermaga belum terlihat jelas."],"983":["Waisai","Titik di perairan sekitar kawasan pelabuhan; perlu cek posisi dermaga."],"344":["AYAWASI","Titik dekat kawasan bandara; posisi tepat perlu cek."],"354":["WERUR","Titik dekat kawasan bandara; posisi tepat perlu cek."],"988":["Sausapor","Titik di perairan; posisi dermaga perlu cek."],"315":["KEBAR","Titik dekat label bandara; batas administrasi dan posisi tepat perlu cek."],"984":["Sorong","Titik di kawasan pesisir dekat pelabuhan; posisi tepat perlu cek."],"981":["Fani","Citra menunjukkan struktur menyerupai dermaga; identitas fasilitas belum terkonfirmasi. Kandidat 1.046117, 131.258067 bukan koordinat final."],"986":["Seget","Kandidat baru menjauhi dermaga; pertahankan koordinat sumber sambil menunggu verifikasi."],"394":["DOMINE EDUARD OSOK","Titik terlihat dalam kawasan bandara; database mencatat Kabupaten Sorong, peta menunjukkan Kota Sorong. Perlu audit administrasi."]};
+    function pkFacilityAuditNoteV79(f) {
+        const item = pkFacilityAuditV79[String(f.id)];
+        return item && String(f.nama || '').trim().toLowerCase() === item[0].toLowerCase() ? item[1] : '';
+    }
+
     function pkShowFacilityDetail(f) {
 
         const detail = select('pk-facility-detail');
@@ -9154,6 +9581,12 @@ button[aria-pressed="true"] {
             ['Longitude', f.lon],
             ['Sumber', f.sumber]
         ];
+
+        const auditNoteV79 = pkFacilityAuditNoteV79(f);
+        if (auditNoteV79) {
+            rows.push(['Audit visual (10 Des 2026)', auditNoteV79]);
+            rows.push(['Status audit', 'Indikatif - belum verifikasi operasional']);
+        }
 
         if (f.tipe_terminal) {
             rows.push(['Tipe terminal', f.tipe_terminal]);
@@ -9210,6 +9643,235 @@ button[aria-pressed="true"] {
         // Detail fasilitas menggunakan panel compact.
     }
 
+    // IAS Facility Interaction V80
+    function pkFacilityPopupV80(f) {
+        let box = document.getElementById('pk-facility-popup-v80');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'pk-facility-popup-v80';
+            box.style.cssText = 'position:fixed;right:20px;bottom:80px;z-index:2147483000;width:320px;max-width:calc(100vw - 40px);max-height:65vh;overflow:auto;background:white;color:#17334a;border:1px solid #cbd5e1;border-radius:12px;padding:16px;box-shadow:0 8px 30px #0003;font:13px/1.5 sans-serif;';
+        }
+        const host = document.fullscreenElement || document.body;
+        host.appendChild(box);
+        box.replaceChildren();
+        const close = document.createElement('button');
+        close.type = 'button'; close.textContent = 'Tutup';
+        close.style.cssText = 'float:right;cursor:pointer';
+        close.onclick = () => box.remove();
+        box.appendChild(close);
+        const heading = document.createElement('h3');
+        heading.textContent = f.nama || 'Fasilitas';
+        heading.style.margin = '0 0 12px'; box.appendChild(heading);
+        const region = points.find(p => String(p.id) === String(f.id_kab_kota));
+        const fields = [['ID fasilitas', f.id], ['Wilayah', region?.nama || f.id_kab_kota], ['Sumber', f.sumber], ['Koordinat', `${f.lat}, ${f.lon}`], ['Tipe terminal', f.tipe_terminal], ['Status verifikasi', f.status_verifikasi], ['Audit visual', pkFacilityAuditNoteV79(f)], ['Keterangan', 'Referensi lokasi; bukan bukti layanan operasional.']];
+        fields.forEach(([label,value]) => {
+            if (value == null || value === '') return;
+            const line = document.createElement('div');
+            line.style.marginBottom = '7px';
+            const strong = document.createElement('strong'); strong.textContent = label + ': ';
+            line.append(strong, document.createTextNode(String(value))); box.appendChild(line);
+        });
+        if (Number.isFinite(f.lat) && Number.isFinite(f.lon)) {
+            const link = document.createElement('a');
+            link.href = 'https://www.google.com/maps?q=' + encodeURIComponent(f.lat + ',' + f.lon);
+            link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Buka koordinat di Google Maps'; box.appendChild(link);
+        }
+    }
+
+    function pkFacilitySearchV80() {
+        const controls = select('pk-facility-controls');
+        if (!controls || document.getElementById('pk-facility-search-v80')) return;
+        const panel = document.createElement('div'); panel.style.cssText = 'width:100%;margin:8px 0;';
+        const label = document.createElement('label'); label.textContent = 'Cari fasilitas'; label.htmlFor = 'pk-facility-search-v80';
+        const input = document.createElement('input'); input.id = 'pk-facility-search-v80'; input.type = 'search'; input.placeholder = 'Contoh: Fani, Seget, Remu'; input.style.cssText = 'display:block;width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:7px;';
+        const results = document.createElement('div'); results.style.cssText = 'max-height:150px;overflow:auto;';
+        panel.append(label,input,results); controls.appendChild(panel);
+        input.addEventListener('input', () => {
+            results.replaceChildren();
+            const q = input.value.trim().toLowerCase(); if (!q) return;
+            const matches = pkFacilities.filter(f => String(f.nama || '').toLowerCase().includes(q));
+            matches.slice(0,20).forEach(f => {
+                const button = document.createElement('button'); button.type = 'button'; button.style.cssText = 'display:block;width:100%;text-align:left;padding:6px;cursor:pointer;';
+                button.textContent = `${f.nama} | ${f.sumber || ''} | ID ${f.id}`;
+                button.onclick = () => {
+                    select('pk-facility-enabled').checked = true;
+                    const mode = controls.querySelector('[data-pk-facility-mode="' + Number(f.id_moda) + '"]');
+                    if (mode) mode.checked = true;
+                    pkRenderFacilities();
+                    const marker = pkFacilityLayer.selectAll('g.pk-facility-point').filter(d => String(d.id) === String(f.id)).node();
+                    // IAS V80A: use native geographic projection and map focus.
+                    if (marker && geo && Number.isFinite(f.lat) && Number.isFinite(f.lon)) {
+                        const toggle = Array.from(document.querySelectorAll('button')).find(b => b.getClientRects().length && b.textContent.trim().toLowerCase() === 'tutup filter');
+                        if (toggle) toggle.click();
+                        requestAnimationFrame(() => requestAnimationFrame(() => {
+                            // IAS V80B: center the actual rendered marker in the visible SVG.
+                            const root = svg.node();
+                            const targetMarker = pkFacilityLayer.selectAll('g.pk-facility-point').filter(d => String(d.id) === String(f.id)).select('circle.pk-facility-marker').node();
+                            if (!root || !targetMarker) return;
+                            const matrix = root.getScreenCTM();
+                            const markerMatrix = targetMarker.getScreenCTM();
+                            if (!matrix || !markerMatrix) return;
+                            const inv = matrix.inverse();
+                            const p = root.createSVGPoint();
+                            p.x = targetMarker.cx.baseVal.value;
+                            p.y = targetMarker.cy.baseVal.value;
+                            const pos = p.matrixTransform(markerMatrix).matrixTransform(inv);
+                            const world = d3.zoomTransform(root).invert([pos.x, pos.y]);
+                            const rect = root.getBoundingClientRect();
+                            p.x = (Math.max(0,rect.left) + Math.min(window.innerWidth,rect.right)) / 2;
+                            p.y = (Math.max(0,rect.top) + Math.min(window.innerHeight,rect.bottom)) / 2;
+                            const center = p.matrixTransform(inv);
+                            const extent = zoom.scaleExtent();
+                            const k = Math.max(extent[0], Math.min(extent[1], 32));
+                            if (![...world,center.x,center.y,k].every(Number.isFinite)) return;
+                            svg.interrupt().transition().duration(650).call(zoom.transform,
+                                d3.zoomIdentity.translate(center.x,center.y).scale(k).translate(-world[0],-world[1]));
+                            pkFacilityLayer.selectAll('g.pk-facility-point').selectAll('circle.pk-facility-focus-v80a').remove();
+                            const selectedMarker = pkFacilityLayer.selectAll('g.pk-facility-point').filter(d => String(d.id) === String(f.id));
+                            selectedMarker.append('circle').attr('class','pk-facility-focus-v80a')
+                                .attr('cx', selectedMarker.select('circle.pk-facility-marker').attr('cx') || 0)
+                                .attr('cy', selectedMarker.select('circle.pk-facility-marker').attr('cy') || 0)
+                                .attr('r', 10 / Math.max(1,currentZoom)).attr('fill','none')
+                                .attr('stroke','#f59e0b').attr('stroke-width',2)
+                                .attr('vector-effect','non-scaling-stroke').style('pointer-events','none');
+                        }));
+                    }
+                    pkFacilityPopupV80(f);
+                    if (!marker) { const note = document.createElement('div'); note.textContent = 'Marker tidak terlihat: periksa filter sumber fasilitas.'; document.getElementById('pk-facility-popup-v80')?.appendChild(note); }
+                    results.replaceChildren(); input.value = f.nama;
+                };
+                results.appendChild(button);
+            });
+            if (!matches.length) results.textContent = 'Fasilitas tidak ditemukan.';
+        });
+    }
+    document.addEventListener('fullscreenchange', () => {
+        const popup = document.getElementById('pk-facility-popup-v80');
+        if (popup) (document.fullscreenElement || document.body).appendChild(popup);
+    });
+    // Run after the map script has initialized.
+    window.addEventListener('load', pkFacilitySearchV80, {once:true});
+    if (document.readyState === 'complete') pkFacilitySearchV80();
+
+    // IAS V81: independent, indicative JDIH route explorer.
+    function pkJdihExplorerV81() {
+        const controls = select('pk-facility-controls');
+        if (!controls || document.getElementById('pk-jdih-v81')) return;
+        const panel = document.createElement('div');
+        panel.id = 'pk-jdih-v81';
+        panel.style.cssText = 'width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:8px;';
+        const make = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+        const title = make('strong','Eksplorasi trayek JDIH - seluruh moda');
+        const mode = make('select');
+        const modes = {darat:'Jalan',penyeberangan:'Penyeberangan',pelayaran:'Pelayaran',penerbangan:'Penerbangan',perkeretaapian:'Kereta api'};
+        for (const [v,t] of [['','Semua moda'],...Object.entries(modes)]) { const o=make('option',t); o.value=v; mode.append(o); }
+        const query=make('input'); query.type='search'; query.placeholder='Cari trayek / titik singgah';
+        const load=make('button','Muat referensi'); load.type='button';
+        const clear=make('button','Hapus trayek dari peta'); clear.type='button';
+        const status=make('div','Referensi dokumen, bukan jalur operasional.');
+        const results=make('div'); results.style.cssText='max-height:160px;overflow:auto;';
+        const bar=make('div'); bar.className='pk-jdih-v82-bar';
+        const modeLabel=make('label','Moda trayek'); modeLabel.append(mode);
+        const queryLabel=make('label','Cari nama trayek / titik lintasan'); queryLabel.append(query);
+        query.placeholder='Contoh: Sorong, Waisai, Seget';
+        load.textContent='Cari referensi'; load.className='pk-jdih-v82-load';
+        clear.textContent='Hapus dari peta'; status.className='pk-jdih-v82-status';
+        bar.append(modeLabel,queryLabel,load,clear);
+        panel.append(title,bar,status,results); select('pk-fb-more').append(panel);
+        query.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();load.click();}});
+        let rows=[], selectedRow=null, layer=null;
+        const facilities=new Map(pkFacilities.map(f=>[String(f.id),f]));
+        const regions=new Map(points.map(p=>[String(p.id),p]));
+        function resolve(p) {
+            const obj=p.provider==='DATABASE'?facilities.get(String(p.id)):
+                ['MASTER_WILAYAH','MASTER_WILAYAH_ADMIN'].includes(p.provider)?regions.get(String(p.id)):null;
+            if (!obj || obj.lat==null || obj.lon==null || obj.lat==='' || obj.lon==='') return null;
+            const lat=Number(obj.lat),lon=Number(obj.lon);
+            if (!Number.isFinite(lat)||!Number.isFinite(lon)||lat < -12||lat > 7||lon < 94||lon > 142) return null;
+            return {lat,lon,kind:p.provider==='DATABASE'?'Kandidat fasilitas':'Padanan wilayah'};
+        }
+        function popup(row) {
+            document.getElementById('pk-jdih-popup-v81')?.remove();
+            const box=make('div'); box.id='pk-jdih-popup-v81'; box.style.cssText='position:fixed;right:18px;bottom:60px;z-index:9999;width:min(330px,85vw);max-height:65vh;overflow:auto;background:white;color:#172b42;border:1px solid #cbd5e1;border-radius:10px;padding:14px;box-shadow:0 4px 18px #0002;font-size:12px;';
+            const close=make('button','Tutup'); close.type='button'; close.style.float='right'; close.onclick=()=>box.remove(); box.append(close,make('strong',row.name||row.id));
+            const add=(s)=>{const e=make('div',s);e.style.marginTop='7px';box.append(e);};
+            add(`${modes[row.mode]||row.mode} | ${row.year||'-'}${row.historical?' | Historis':''}`);
+            add('Regulasi: '+(typeof row.source==='string'?row.source:row.dataset||'-')+(row.page!=null?' | Hal. '+row.page:''));
+            if(row.distance!=null) add('Jarak dokumen: '+row.distance+' '+(row.unit||''));
+            if(row.trip!=null) add('Target trip: '+row.trip);
+            if(row.code) add('Kode: '+row.code);
+            if(row.service) add('Layanan: '+row.service);
+            add('Lintasan (urutan dokumen):');
+            (row.points||[]).forEach((p,i)=>add(`${i+1}. ${p.name} - ${resolve(p)?.kind||'Tekstual / belum dipetakan'}`));
+            add('Garis putus-putus hanya skema antar titik berurutan, bukan jalur perjalanan. Tidak digunakan untuk routing.');
+            (document.fullscreenElement||document.body).append(box);
+        }
+        function draw(focus=false) {
+            if (!geo || !selectedRow) return;
+            if (!layer || !layer.node()?.isConnected) layer=d3.select(pkFacilityLayer.node().parentNode).append('g').attr('class','pk-jdih-layer-v81');
+            layer.selectAll('*').remove(); layer.raise();
+            const mapped=(selectedRow.points||[]).map((p,i)=>{const c=resolve(p);const xy=c?projection([c.lon,c.lat]):null;return {p,i,xy:xy&&xy.every(Number.isFinite)?xy:null};});
+            const valid=mapped.filter(p=>p.xy); const k=Math.max(1,currentZoom);
+            const color={darat:'#b45309',penyeberangan:'#0891b2',pelayaran:'#2563eb',penerbangan:'#7c3aed',perkeretaapian:'#15803d'}[selectedRow.mode]||'#475569';
+            for(let i=1;i<mapped.length;i++){const a=mapped[i-1],b=mapped[i];if(!a.xy||!b.xy||a.xy.join()===b.xy.join())continue;layer.append('line').attr('x1',a.xy[0]).attr('y1',a.xy[1]).attr('x2',b.xy[0]).attr('y2',b.xy[1]).attr('stroke',color).attr('stroke-width',2).attr('vector-effect','non-scaling-stroke').attr('stroke-dasharray','5 5').style('pointer-events','none');}
+            const g=layer.selectAll('g.pk-jdih-stop-v81').data(valid).join('g').attr('class','pk-jdih-stop-v81').attr('transform',d=>`translate(${d.xy.join(',')})`).style('cursor','pointer').on('click',(event)=>{event.stopPropagation();popup(selectedRow);});
+            g.append('circle').attr('r',6/k).attr('fill',color).attr('stroke','#fff').attr('stroke-width',1.5).attr('vector-effect','non-scaling-stroke');
+            g.append('title').text(d=>`${d.i+1}. ${d.p.name} | Indikatif JDIH`);
+            status.textContent=`${valid.length}/${mapped.length} titik dapat dipetakan; sisanya tekstual. Garis skematis.`;
+            if(focus&&valid.length) fokusKoordinat(valid.map(p=>p.xy),12);
+        }
+        function list() {
+            results.replaceChildren(); const q=query.value.trim().toLowerCase();
+            const hits=rows.filter(r=>(!mode.value||r.mode===mode.value)&&(!q||[r.name,r.code,...(r.points||[]).map(p=>p.name)].join(' ').toLowerCase().includes(q)));
+            status.textContent=`${hits.length} trayek referensi; tampil maksimal 50 hasil. Pilih satu trayek.`;
+            hits.slice(0,50).forEach(r=>{const b=make('button',`${modes[r.mode]||r.mode} | ${r.name||r.id}`);b.type='button';b.style.cssText='display:block;width:100%;text-align:left;padding:6px;margin:2px 0;';b.onclick=()=>{selectedRow=r;aturFilter(false);requestAnimationFrame(()=>{draw(true);popup(r);});};results.append(b);});
+        }
+        load.onclick=async()=>{load.disabled=true;status.textContent='Memuat referensi...';try{const res=await fetch(@json(route('jdih.reference.map')), {cache:'no-store',credentials:'same-origin'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(data.version!=='V77B'||data.routing_eligible!==false||!Array.isArray(data.routes))throw Error('Format referensi tidak cocok');rows=data.routes.filter(r=>r.routing_eligible===false&&Array.isArray(r.points));list();}catch(e){status.textContent='Gagal memuat: '+e.message;}finally{load.disabled=false;}};
+        query.addEventListener('input',list); mode.addEventListener('change',list);
+        clear.onclick=()=>{selectedRow=null;layer?.remove();layer=null;document.getElementById('pk-jdih-popup-v81')?.remove();list();};
+        zoom.on('zoom.jdihV81',event=>{if(layer)layer.selectAll('circle').attr('r',6/Math.max(1,event.transform.k));});
+        document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('pk-jdih-popup-v81');if(b)(document.fullscreenElement||document.body).append(b);if(selectedRow)requestAnimationFrame(()=>draw(false));});
+        window.addEventListener('resize',()=>{if(selectedRow)requestAnimationFrame(()=>draw(false));});
+    }
+    window.addEventListener('load',pkJdihExplorerV81,{once:true});
+    if(document.readyState==='complete') pkJdihExplorerV81();
+
+    // IAS V83 tabs: keep original controls and listeners in their original parents.
+    function pkFilterTabsV83() {
+        const root = select('pk-filterbar'), more = select('pk-fb-more');
+        const main = root?.querySelector('.pk-fb-main');
+        const facility = more?.querySelector('.pk-facility-field');
+        const explorer = select('pk-jdih-v81');
+        if (!root || !more || !main || !facility || !explorer || root.querySelector('.pk-v83-tabs')) return;
+        // Locate the legacy reference field by its visible label, without moving controls.
+        const legacy = [...more.children].find(el => el !== facility && el !== explorer && /Referensi Angkutan JDIH/i.test(el.textContent));
+        const nav = document.createElement('div'); nav.className='pk-v83-tabs'; nav.setAttribute('role','tablist');
+        main.parentNode.insertBefore(nav,main);
+        let active='pengajuan', previousMore=more.hidden;
+        const buttons=[];
+        const hide=(el,yes)=>el?.classList.toggle('pk-v83-hidden',yes);
+        function activate(key) {
+            if(active==='pengajuan' && key!=='pengajuan') previousMore=more.hidden;
+            active=key;
+            hide(main,key!=='pengajuan');
+            more.classList.toggle('pk-v83-other',key!=='pengajuan');
+            for(const el of more.children) {
+                const group=el===facility?'fasilitas':(el===explorer||el===legacy?'jdih':'pengajuan');
+                hide(el,group!==key);
+            }
+            more.hidden=key==='pengajuan'?previousMore:false;
+            moreButton.setAttribute('aria-expanded',String(!more.hidden));
+            moreButton.classList.toggle('is-open',!more.hidden);
+            buttons.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===key)));
+            root.scrollTop=0;
+        }
+        for(const [key,label] of [['pengajuan','Pengajuan'],['fasilitas','Fasilitas'],['jdih','Trayek JDIH']]) {
+            const b=document.createElement('button'); b.type='button';b.dataset.tab=key;b.textContent=label;b.setAttribute('role','tab');b.onclick=()=>activate(key);buttons.push(b);nav.append(b);
+        }
+        activate('pengajuan');
+    }
+    window.addEventListener('load',pkFilterTabsV83,{once:true});
+    if(document.readyState==='complete') queueMicrotask(pkFilterTabsV83);
     function pkResizeFacilityMarkers() {
 
         const scale = Math.max(1, currentZoom);
@@ -9217,6 +9879,7 @@ button[aria-pressed="true"] {
         pkFacilityLayer
             .selectAll('circle.pk-facility-marker')
             .attr('r', 2.8 / scale);
+        pkFacilityLayer.selectAll('circle.pk-facility-focus-v80a').attr('r', 10 / scale);
     }
 
     function pkRenderFacilities() {
@@ -9279,13 +9942,14 @@ button[aria-pressed="true"] {
             .attr('stroke-width', 1.2);
 
         markers.select('title')
-            .text(f => `${f.nama} - ${f.sumber || ''}`);
+            .text(f => `${f.nama} - ${f.sumber || ''}${pkFacilityAuditNoteV79(f) ? ' | Audit visual: indikatif' : ''}`);
 
         markers.on('click.facility', (event, f) => {
 
             event.stopPropagation();
 
             pkShowFacilityDetail(f);
+            pkFacilityPopupV80(f);
         });
 
         pkResizeFacilityMarkers();
@@ -9301,6 +9965,7 @@ button[aria-pressed="true"] {
             select('pk-facility-detail').textContent = '';
 
             pkRenderFacilities();
+        pkJdihRenderTerminals();
         }
     );
 
@@ -17620,6 +18285,7 @@ function pkHybridFacilities(region,radius){
             pkClearDetailFocus();
         }
         pkRenderFacilities();
+        pkJdihRenderTerminals();
 
         iasInteractiveCard?.schedule();
 
